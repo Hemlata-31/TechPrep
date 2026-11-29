@@ -57,7 +57,7 @@ async function handlePdfUpload(e) {
 
     try {
         const token = localStorage.getItem('token');
-        const resp = await fetch('http://localhost:8080/api/admin/study-notes', {
+        const resp = await fetch('/api/admin/study-notes', {
             method: 'POST',
             headers: { 'Authorization': `Bearer ${token}` },
             body: fd
@@ -202,3 +202,4 @@ function prefillCodeTemplates() {
 function escapeHtml(str) {
     return String(str ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 }
+

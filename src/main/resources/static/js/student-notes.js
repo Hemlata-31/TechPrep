@@ -94,7 +94,7 @@ async function openPdf(id, url, fileName, download) {
 
     try {
         const token = localStorage.getItem('token');
-        const resp = await fetch(`http://localhost:8080${url}`, {
+        const resp = await fetch(url, {
             headers: { 'Authorization': `Bearer ${token}` }
         });
         if (!resp.ok) throw new Error('Failed to fetch PDF');
