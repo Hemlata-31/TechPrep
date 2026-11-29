@@ -195,6 +195,7 @@ function initStudentSidebar() {
         { href: '/student/dashboard.html', icon: 'fas fa-home', label: 'Dashboard', active: path.includes('/dashboard.html') },
         { href: '/student/categories.html', icon: 'fas fa-th-list', label: 'Categories', active: isCategoriesActive },
         { href: '/student/coding.html', icon: 'fas fa-code', label: 'Coding Arena', active: isCodingActive },
+        { href: '/student/company-prep.html', icon: 'fas fa-building', label: 'Company Prep', active: path.includes('/company-prep.html') },
         { href: '/student/notes.html', icon: 'fas fa-book-open', label: 'Study Notes', active: path.includes('/notes.html') },
         { href: '/student/mistakes.html', icon: 'fas fa-redo-alt', label: 'Mistake Journal', active: path.includes('/mistakes.html') },
         { href: '/student/progress.html', icon: 'fas fa-chart-line', label: 'Progress', active: path.includes('/progress.html') },
