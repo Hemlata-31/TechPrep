@@ -82,29 +82,101 @@ function initLogoutBtn() {
     });
 }
 
-// Theme Management
+// Theme Management (Crisp Light, Midnight Slate, Warm Sand, Ocean Blue)
+const APP_THEMES = [
+    { id: 'light', label: 'Crisp Light', icon: 'fa-sun', dot: '#14b8a6' },
+    { id: 'dark', label: 'Midnight Slate', icon: 'fa-moon', dot: '#2dd4bf' },
+    { id: 'sand', label: 'Warm Sand', icon: 'fa-feather-alt', dot: '#d97706' },
+    { id: 'ocean', label: 'Ocean Blue', icon: 'fa-water', dot: '#38bdf8' }
+];
+
+function applyTheme(themeId) {
+    document.body.classList.remove('dark-theme', 'sand-theme', 'ocean-theme');
+    if (themeId === 'dark') document.body.classList.add('dark-theme');
+    if (themeId === 'sand') document.body.classList.add('sand-theme');
+    if (themeId === 'ocean') document.body.classList.add('ocean-theme');
+    localStorage.setItem('theme', themeId);
+
+    const active = APP_THEMES.find(t => t.id === themeId) || APP_THEMES[0];
+
+    const triggerLabel = document.getElementById('topThemeLabel');
+    const triggerDot = document.getElementById('topThemeDot');
+    if (triggerLabel) triggerLabel.textContent = active.label;
+    if (triggerDot) triggerDot.style.background = active.dot;
+
+    document.querySelectorAll('.theme-option').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.theme === active.id);
+    });
+
+    const sideBtn = document.getElementById('themeToggleBtn');
+    if (sideBtn) updateThemeBtn(sideBtn);
+}
+
+function injectTopThemeSwitcher() {
+    if (document.getElementById('topThemeMenuWrap')) return;
+    const main = document.querySelector('.main-content');
+    if (!main) return;
+
+    const bar = document.createElement('div');
+    bar.className = 'top-theme-bar';
+    bar.innerHTML = `
+        <div class="theme-menu-wrap" id="topThemeMenuWrap">
+            <button type="button" class="theme-trigger-btn" id="topThemeTriggerBtn">
+                <span class="theme-dot" id="topThemeDot"></span>
+                <span id="topThemeLabel">Crisp Light</span>
+                <i class="fas fa-chevron-down" style="font-size:0.72rem; opacity:0.7;"></i>
+            </button>
+            <div class="theme-dropdown" id="topThemeDropdown">
+                ${APP_THEMES.map(t => `
+                    <button type="button" class="theme-option" data-theme="${t.id}">
+                        <span style="display:flex; align-items:center; gap:8px;">
+                            <span class="theme-dot" style="background:${t.dot};"></span>
+                            ${t.label}
+                        </span>
+                        <i class="fas ${t.icon}" style="font-size:0.8rem; opacity:0.75;"></i>
+                    </button>
+                `).join('')}
+            </div>
+        </div>
+    `;
+    main.insertBefore(bar, main.firstChild);
+
+    const trigger = document.getElementById('topThemeTriggerBtn');
+    const dropdown = document.getElementById('topThemeDropdown');
+    trigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        dropdown.classList.toggle('open');
+    });
+    document.addEventListener('click', () => dropdown.classList.remove('open'));
+    dropdown.querySelectorAll('.theme-option').forEach(opt => {
+        opt.addEventListener('click', () => {
+            applyTheme(opt.dataset.theme);
+            dropdown.classList.remove('open');
+        });
+    });
+}
+
 function initTheme() {
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'dark') {
-        document.body.classList.add('dark-theme');
-    }
-    
+    injectTopThemeSwitcher();
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    applyTheme(savedTheme);
+
     const themeBtn = document.getElementById('themeToggleBtn');
     if (themeBtn) {
-        updateThemeBtn(themeBtn);
         themeBtn.addEventListener('click', (e) => {
             e.preventDefault();
-            document.body.classList.toggle('dark-theme');
-            const isDark = document.body.classList.contains('dark-theme');
-            localStorage.setItem('theme', isDark ? 'dark' : 'light');
-            updateThemeBtn(themeBtn);
+            const curr = localStorage.getItem('theme') || 'light';
+            const idx = APP_THEMES.findIndex(t => t.id === curr);
+            const next = APP_THEMES[(idx + 1) % APP_THEMES.length].id;
+            applyTheme(next);
         });
     }
 }
 
 function updateThemeBtn(btn) {
-    const isDark = document.body.classList.contains('dark-theme');
-    btn.innerHTML = isDark ? '<i class="fas fa-sun"></i> Light Mode' : '<i class="fas fa-moon"></i> Dark Mode';
+    const curr = localStorage.getItem('theme') || 'light';
+    const active = APP_THEMES.find(t => t.id === curr) || APP_THEMES[0];
+    btn.innerHTML = `<i class="fas ${active.icon}"></i> Theme: ${active.label}`;
 }
 
 // Unified Student Sidebar across all /student/ pages

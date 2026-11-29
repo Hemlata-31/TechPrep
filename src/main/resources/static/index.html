@@ -25,6 +25,28 @@
             --text: #f1f5f9;
             --muted: #94a3b8;
             --border: #334155;
+            --primary: #2dd4bf;
+            --primary-dark: #14b8a6;
+        }
+        body.sand-theme {
+            --bg: #faf6f0;
+            --surface: #fffdf9;
+            --surface-soft: #f3ece1;
+            --text: #292524;
+            --muted: #78716c;
+            --border: #e7dec8;
+            --primary: #d97706;
+            --primary-dark: #b45309;
+        }
+        body.ocean-theme {
+            --bg: #091526;
+            --surface: #112240;
+            --surface-soft: #172a45;
+            --text: #e2e8f0;
+            --muted: #8892b0;
+            --border: #1d3557;
+            --primary: #38bdf8;
+            --primary-dark: #0ea5e9;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
         html { scroll-behavior: smooth; }
@@ -300,29 +322,42 @@
     </footer>
 
     <script>
-        // Sync theme with rest of app
-        const savedTheme = localStorage.getItem('theme');
-        const themeBtn = document.getElementById('landingThemeBtn');
-        if (savedTheme === 'dark') {
-            document.body.classList.add('dark-theme');
-            themeBtn.innerHTML = '<i class="fas fa-sun"></i>';
+        // Sync 4 themes (light, dark, sand, ocean) with rest of app
+        const LANDING_THEMES = ['light', 'dark', 'sand', 'ocean'];
+        const LANDING_ICONS = { light: 'fa-sun', dark: 'fa-moon', sand: 'fa-feather-alt', ocean: 'fa-water' };
+        function applyLandingTheme(t) {
+            document.body.classList.remove('dark-theme', 'sand-theme', 'ocean-theme');
+            if (t === 'dark') document.body.classList.add('dark-theme');
+            if (t === 'sand') document.body.classList.add('sand-theme');
+            if (t === 'ocean') document.body.classList.add('ocean-theme');
+            localStorage.setItem('theme', t);
+            const ic = `<i class="fas ${LANDING_ICONS[t] || 'fa-sun'}"></i>`;
+            const b1 = document.getElementById('landingThemeBtn');
+            const b2 = document.getElementById('landingThemeBtn2');
+            if (b1) b1.innerHTML = ic;
+            if (b2) b2.innerHTML = ic;
         }
-        themeBtn.addEventListener('click', () => {
-            document.body.classList.toggle('dark-theme');
-            const isDark = document.body.classList.contains('dark-theme');
-            localStorage.setItem('theme', isDark ? 'dark' : 'light');
-            themeBtn.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        applyLandingTheme(localStorage.getItem('theme') || 'light');
+        document.getElementById('landingThemeBtn').addEventListener('click', () => {
+            const curr = localStorage.getItem('theme') || 'light';
+            const next = LANDING_THEMES[(LANDING_THEMES.indexOf(curr) + 1) % LANDING_THEMES.length];
+            applyLandingTheme(next);
         });
 
         // If user already has a token, show "Go to Dashboard" button
         if (localStorage.getItem('token')) {
+            const curr = localStorage.getItem('theme') || 'light';
             document.getElementById('navActions').innerHTML = `
-                <button class="icon-btn" id="landingThemeBtn2" title="Toggle Dark Mode">
-                    <i class="fas ${document.body.classList.contains('dark-theme') ? 'fa-sun' : 'fa-moon'}"></i>
+                <button class="icon-btn" id="landingThemeBtn2" title="Switch Theme (Light / Midnight Slate / Warm Sand)">
+                    <i class="fas ${LANDING_ICONS[curr] || 'fa-sun'}"></i>
                 </button>
                 <a href="/student/dashboard.html" class="btn btn-primary"><i class="fas fa-home"></i> Go to Dashboard</a>
             `;
-            document.getElementById('landingThemeBtn2').addEventListener('click', () => themeBtn.click());
+            document.getElementById('landingThemeBtn2').addEventListener('click', () => {
+                const c = localStorage.getItem('theme') || 'light';
+                const next = LANDING_THEMES[(LANDING_THEMES.indexOf(c) + 1) % LANDING_THEMES.length];
+                applyLandingTheme(next);
+            });
         }
 
         function checkDemo(btn, isCorrect) {
