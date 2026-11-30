@@ -30,10 +30,10 @@ public class GeminiAIServiceImpl implements AIService {
     private final TopicRepository topicRepository;
     private final ObjectMapper objectMapper;
 
-    @Value("${gemini.api.key}")
+    @Value("${gemini.api.key:not-configured}")
     private String geminiApiKey;
 
-    @Value("${gemini.api.url}")
+    @Value("${gemini.api.url:https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent}")
     private String geminiApiUrl;
 
     // ========================
