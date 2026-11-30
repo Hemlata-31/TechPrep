@@ -151,23 +151,34 @@ public class QuestionBankSeeder implements CommandLineRunner {
 
     private void seedQuestions() {
         List<QSpec> specs = getPlacementQuestionSpecs();
-        int added = 0;
+
+        Map<String, Category> catMap = new HashMap<>();
+        categoryRepository.findAll().forEach(c -> catMap.put(c.getName(), c));
+
+        Map<String, SubCategory> subMap = new HashMap<>();
+        subCategoryRepository.findAll().forEach(s -> subMap.put(s.getCategory().getId() + "::" + s.getName(), s));
+
+        Map<String, Topic> topicMap = new HashMap<>();
+        topicRepository.findAll().forEach(t -> topicMap.put(t.getSubCategory().getId() + "::" + t.getName(), t));
+
+        Set<String> existingKeys = new HashSet<>();
+        questionRepository.findAll().forEach(q -> {
+            if (q.getTopic() != null && q.getQuestionText() != null) {
+                existingKeys.add(q.getTopic().getId() + "::" + q.getQuestionText().toLowerCase());
+            }
+        });
+
+        List<Question> toSave = new ArrayList<>();
         for (QSpec q : specs) {
-            Category cat = categoryRepository.findByName(q.categoryName).orElse(null);
+            Category cat = catMap.get(q.categoryName);
             if (cat == null) continue;
-
-            SubCategory sub = subCategoryRepository.findByNameAndCategoryId(q.subCategoryName, cat.getId()).orElse(null);
+            SubCategory sub = subMap.get(cat.getId() + "::" + q.subCategoryName);
             if (sub == null) continue;
-
-            Topic topic = topicRepository.findByNameAndSubCategoryId(q.topicName, sub.getId()).orElse(null);
+            Topic topic = topicMap.get(sub.getId() + "::" + q.topicName);
             if (topic == null) continue;
 
-            // Check if exact question already exists under topic to avoid duplicate imports
-            boolean exists = questionRepository.findByTopicIdAndActiveTrue(topic.getId(), org.springframework.data.domain.PageRequest.of(0, 100))
-                    .getContent().stream()
-                    .anyMatch(existing -> existing.getQuestionText().equalsIgnoreCase(q.questionText));
-
-            if (!exists) {
+            String key = topic.getId() + "::" + q.questionText.toLowerCase();
+            if (!existingKeys.contains(key)) {
                 Question question = new Question();
                 question.setTopic(topic);
                 question.setQuestionText(q.questionText);
@@ -180,11 +191,14 @@ public class QuestionBankSeeder implements CommandLineRunner {
                 question.setDifficulty(q.difficulty);
                 question.setMarks(q.marks);
                 question.setActive(true);
-                questionRepository.save(question);
-                added++;
+                toSave.add(question);
+                existingKeys.add(key);
             }
         }
-        System.out.println("QuestionBankSeeder: Added " + added + " new placement questions.");
+        if (!toSave.isEmpty()) {
+            questionRepository.saveAll(toSave);
+        }
+        System.out.println("QuestionBankSeeder: Added " + toSave.size() + " new placement questions.");
     }
 
     private static class QSpec {

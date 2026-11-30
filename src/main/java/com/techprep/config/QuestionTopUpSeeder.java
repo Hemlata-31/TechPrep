@@ -33,23 +33,45 @@ public class QuestionTopUpSeeder implements CommandLineRunner {
     public void run(String... args) {
         System.out.println("=== QuestionTopUpSeeder: Checking topic question counts ===");
         List<QSpec> specs = buildAllQuestions();
-        Map<Long, Integer> added = new HashMap<>();
-        Map<Long, String> topicNames = new HashMap<>();
 
+        Map<String, Category> catMap = new HashMap<>();
+        categoryRepository.findAll().forEach(c -> catMap.put(c.getName(), c));
+
+        Map<String, SubCategory> subMap = new HashMap<>();
+        subCategoryRepository.findAll().forEach(s -> subMap.put(s.getCategory().getId() + "::" + s.getName(), s));
+
+        Map<String, Topic> topicMap = new HashMap<>();
+        topicRepository.findAll().forEach(t -> topicMap.put(t.getSubCategory().getId() + "::" + t.getName(), t));
+
+        Map<Long, Long> topicCounts = new HashMap<>();
+        Set<String> existingKeys = new HashSet<>();
+        questionRepository.findAll().forEach(q -> {
+            if (q.getTopic() != null) {
+                Long tid = q.getTopic().getId();
+                if (q.isActive()) {
+                    topicCounts.merge(tid, 1L, Long::sum);
+                }
+                if (q.getQuestionText() != null) {
+                    existingKeys.add(tid + "::" + q.getQuestionText().toLowerCase());
+                }
+            }
+        });
+
+        List<Question> toSave = new ArrayList<>();
         for (QSpec q : specs) {
-            Category cat = categoryRepository.findByName(q.cat).orElse(null);
+            Category cat = catMap.get(q.cat);
             if (cat == null) continue;
-            SubCategory sub = subCategoryRepository.findByNameAndCategoryId(q.sub, cat.getId()).orElse(null);
+            SubCategory sub = subMap.get(cat.getId() + "::" + q.sub);
             if (sub == null) continue;
-            Topic topic = topicRepository.findByNameAndSubCategoryId(q.topic, sub.getId()).orElse(null);
+            Topic topic = topicMap.get(sub.getId() + "::" + q.topic);
             if (topic == null) continue;
 
-            topicNames.put(topic.getId(), q.topic);
-            long current = questionRepository.countByTopicIdAndActiveTrue(topic.getId());
-            int alreadyAdded = added.getOrDefault(topic.getId(), 0);
+            Long tid = topic.getId();
+            long current = topicCounts.getOrDefault(tid, 0L);
+            if (current >= TARGET) continue;
 
-            if (current + alreadyAdded >= TARGET) continue;
-            if (questionRepository.existsByTopicIdAndQuestionTextIgnoreCase(topic.getId(), q.text)) continue;
+            String key = tid + "::" + q.text.toLowerCase();
+            if (existingKeys.contains(key)) continue;
 
             Question question = new Question();
             question.setTopic(topic);
@@ -63,25 +85,17 @@ public class QuestionTopUpSeeder implements CommandLineRunner {
             question.setDifficulty(q.difficulty);
             question.setMarks(q.marks);
             question.setActive(true);
-            questionRepository.save(question);
-            added.merge(topic.getId(), 1, Integer::sum);
+            toSave.add(question);
+            existingKeys.add(key);
+            topicCounts.merge(tid, 1L, Long::sum);
         }
 
-        // Final report
-        System.out.println("\n=== QuestionTopUpSeeder Report ===");
-        int total = 0;
-        for (Map.Entry<Long, String> entry : topicNames.entrySet()) {
-            Long tid = entry.getKey();
-            long count = questionRepository.countByTopicIdAndActiveTrue(tid);
-            int addedCount = added.getOrDefault(tid, 0);
-            System.out.printf("  %-40s  prev=%-3d  added=%-3d  final=%d%n",
-                    entry.getValue(),
-                    count - addedCount,
-                    addedCount,
-                    count);
-            total += addedCount;
+        for (int i = 0; i < toSave.size(); i += 250) {
+            int end = Math.min(i + 250, toSave.size());
+            questionRepository.saveAll(toSave.subList(i, end));
         }
-        System.out.println("Total questions added: " + total);
+
+        System.out.println("Total questions added by QuestionTopUpSeeder: " + toSave.size());
         System.out.println("=== QuestionTopUpSeeder complete ===\n");
     }
 
