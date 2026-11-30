@@ -48,7 +48,7 @@ public class QuestionTopUpSeeder implements CommandLineRunner {
         questionRepository.findAll().forEach(q -> {
             if (q.getTopic() != null) {
                 Long tid = q.getTopic().getId();
-                if (q.isActive()) {
+                if (Boolean.TRUE.equals(q.getActive())) {
                     topicCounts.merge(tid, 1L, Long::sum);
                 }
                 if (q.getQuestionText() != null) {
