@@ -627,52 +627,138 @@ const TRACER_PRESETS = {
 
 let tracerSourceLines = [];
 let tracerLang = 'PYTHON';
+const CUSTOM_PRESETS_KEY = 'techprep_custom_presets_v1';
+
+function getCustomPresets() {
+    try {
+        return JSON.parse(localStorage.getItem(CUSTOM_PRESETS_KEY) || '{}');
+    } catch {
+        return {};
+    }
+}
+
+function getLangCustomPresets(lang) {
+    const all = getCustomPresets();
+    return all[lang] || {};
+}
+
+function populateTracerPresetDropdown(selectedValue = 'twoSum') {
+    const preSel = document.getElementById('tracerPreset');
+    if (!preSel) return;
+    const customMap = getLangCustomPresets(tracerLang);
+    const customOptions = Object.keys(customMap).map(name =>
+        `<option value="custom::${escapeHtmlViz(name)}">★ ${escapeHtmlViz(name)}</option>`
+    ).join('');
+
+    preSel.innerHTML = `
+        <option value="twoSum">Two Sum</option>
+        <option value="recursion">Factorial / Loop</option>
+        <option value="bubbleSort">Bubble Sort</option>
+        <option value="custom">Add Code (Custom)</option>
+        ${customOptions ? `<optgroup label="My Saved Presets">${customOptions}</optgroup>` : ''}
+    `;
+    preSel.value = selectedValue;
+    const delBtn = document.getElementById('deletePresetBtn');
+    if (delBtn) delBtn.style.display = String(selectedValue).startsWith('custom::') ? 'inline-flex' : 'none';
+}
 
 function initCodeTracer() {
     document.getElementById('controlsBar').innerHTML = `
         <label style="font-size:0.85rem; font-weight:600;">Language:
-            <select id="tracerLangSelect" onchange="loadTracerPreset()" style="padding:0.45rem 0.7rem; border-radius:7px; border:1px solid var(--border); background:var(--input-bg); color:var(--text-primary);">
+            <select id="tracerLangSelect" onchange="onTracerLangChange()" style="padding:0.45rem 0.7rem; border-radius:7px; border:1px solid var(--border); background:var(--input-bg); color:var(--text-primary);">
                 <option value="PYTHON">Python 3</option>
                 <option value="JAVA">Java</option>
                 <option value="CPP">C++</option>
             </select>
         </label>
         <label style="font-size:0.85rem; font-weight:600;">Preset:
-            <select id="tracerPreset" onchange="loadTracerPreset()" style="padding:0.45rem 0.7rem; border-radius:7px; border:1px solid var(--border); background:var(--input-bg); color:var(--text-primary);">
-                <option value="twoSum">Two Sum</option>
-                <option value="recursion">Factorial / Loop</option>
-                <option value="bubbleSort">Bubble Sort</option>
-                <option value="custom">Add Code (Custom)</option>
-            </select>
+            <select id="tracerPreset" onchange="loadTracerPreset()" style="padding:0.45rem 0.7rem; border-radius:7px; border:1px solid var(--border); background:var(--input-bg); color:var(--text-primary);"></select>
         </label>
+        <button class="btn btn-outline btn-small" id="deletePresetBtn" style="display:none; color:#ef4444; border-color:#ef4444;" onclick="deleteSelectedPreset()" title="Delete saved preset"><i class="fas fa-trash"></i></button>
         <button class="btn btn-small" id="runTraceBtn" onclick="runCodeTrace()"><i class="fas fa-bolt"></i> Visualize Execution</button>
         <button class="btn btn-outline btn-small" onclick="editTracerCode()"><i class="fas fa-edit"></i> Edit Code</button>
         ${dsaPlaybackButtons()}
     `;
     tracerLang = 'PYTHON';
+    populateTracerPresetDropdown('twoSum');
     showTracerEditor(TRACER_PRESETS.PYTHON.twoSum);
 }
 
-function loadTracerPreset() {
+function onTracerLangChange() {
     const langSel = document.getElementById('tracerLangSelect');
-    const preSel = document.getElementById('tracerPreset');
     tracerLang = langSel ? langSel.value : 'PYTHON';
+    populateTracerPresetDropdown('twoSum');
+    loadTracerPreset();
+}
+
+function loadTracerPreset() {
+    const preSel = document.getElementById('tracerPreset');
     const key = preSel ? preSel.value : 'twoSum';
+    const delBtn = document.getElementById('deletePresetBtn');
+    if (delBtn) delBtn.style.display = key.startsWith('custom::') ? 'inline-flex' : 'none';
+
+    if (key.startsWith('custom::')) {
+        const name = key.slice('custom::'.length);
+        const customMap = getLangCustomPresets(tracerLang);
+        showTracerEditor(customMap[name] || '', name);
+        return;
+    }
     const langMap = TRACER_PRESETS[tracerLang] || TRACER_PRESETS.PYTHON;
     showTracerEditor(langMap[key] || langMap.twoSum);
 }
 
-function showTracerEditor(codeText) {
+function showTracerEditor(codeText, presetName = '') {
     stopPlay();
     steps = [];
     document.getElementById('stageBox').innerHTML = `
         <div style="width:100%;">
-            <label style="font-size:0.85rem; font-weight:600; color:var(--text-secondary);">Write or paste <strong>${tracerLang}</strong> code below, then click <strong>Visualize Execution</strong>:</label>
-            <textarea id="tracerCodeInput" rows="12" style="width:100%; margin-top:8px; padding:0.85rem; border-radius:10px; border:1px solid var(--border); background:var(--input-bg); color:var(--text-primary); font-family:Consolas, monospace; font-size:0.9rem;">${escapeHtmlViz(codeText)}</textarea>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+                <label style="font-size:0.85rem; font-weight:600; color:var(--text-secondary);">Write or paste <strong>${tracerLang}</strong> code below:</label>
+                <div style="display:flex; gap:6px; align-items:center;">
+                    <input type="text" id="customPresetName" value="${escapeHtmlViz(presetName)}" placeholder="Name this code preset..." style="padding:0.4rem 0.7rem; border-radius:7px; border:1px solid var(--border); background:var(--input-bg); color:var(--text-primary); font-size:0.84rem; width:190px;">
+                    <button type="button" class="btn btn-outline btn-small" onclick="saveCustomPreset()"><i class="fas fa-save"></i> Save to Presets</button>
+                </div>
+            </div>
+            <textarea id="tracerCodeInput" rows="12" style="width:100%; padding:0.85rem; border-radius:10px; border:1px solid var(--border); background:var(--input-bg); color:var(--text-primary); font-family:Consolas, monospace; font-size:0.9rem;">${escapeHtmlViz(codeText)}</textarea>
         </div>
     `;
     document.getElementById('narrationBox').innerHTML =
-        `Select <strong>Python 3</strong>, <strong>Java</strong>, or <strong>C++</strong>, write your code, and click <strong>Visualize Execution</strong> to step through every line &amp; variable!`;
+        `Select <strong>Python 3</strong>, <strong>Java</strong>, or <strong>C++</strong>, write your code (or save it as a named preset), and click <strong>Visualize Execution</strong>!`;
+}
+
+function saveCustomPreset() {
+    const nameInput = document.getElementById('customPresetName');
+    const codeInput = document.getElementById('tracerCodeInput');
+    const name = nameInput ? nameInput.value.trim() : '';
+    const code = codeInput ? codeInput.value : '';
+    if (!name) {
+        alert('Please enter a name for your code preset.');
+        return;
+    }
+    if (!code.trim()) {
+        alert('Code cannot be empty.');
+        return;
+    }
+    const all = getCustomPresets();
+    if (!all[tracerLang]) all[tracerLang] = {};
+    all[tracerLang][name] = code;
+    localStorage.setItem(CUSTOM_PRESETS_KEY, JSON.stringify(all));
+    populateTracerPresetDropdown(`custom::${name}`);
+    document.getElementById('narrationBox').innerHTML =
+        `<strong style="color:#10b981;"><i class="fas fa-check-circle"></i> Saved!</strong> Preset <strong>"${escapeHtmlViz(name)}"</strong> (${tracerLang}) is now stored in your Preset list.`;
+}
+
+function deleteSelectedPreset() {
+    const preSel = document.getElementById('tracerPreset');
+    if (!preSel || !preSel.value.startsWith('custom::')) return;
+    const name = preSel.value.slice('custom::'.length);
+    const all = getCustomPresets();
+    if (all[tracerLang]) {
+        delete all[tracerLang][name];
+        localStorage.setItem(CUSTOM_PRESETS_KEY, JSON.stringify(all));
+    }
+    populateTracerPresetDropdown('twoSum');
+    loadTracerPreset();
 }
 
 function editTracerCode() {
