@@ -61,6 +61,15 @@ function stepForward() {
     }
 }
 
+function stepBackward() {
+    stopPlay();
+    updatePlayBtn(false);
+    if (stepIdx > 0) {
+        stepIdx--;
+        renderCurrentStep();
+    }
+}
+
 function resetSteps() {
     stopPlay();
     updatePlayBtn(false);
@@ -80,6 +89,7 @@ function updatePlayBtn(playing) {
 function dsaPlaybackButtons() {
     return `
         <button class="btn btn-small" id="playBtn" onclick="togglePlay()"><i class="fas fa-play"></i> Play</button>
+        <button class="btn btn-outline btn-small" onclick="stepBackward()"><i class="fas fa-step-backward"></i> Prev</button>
         <button class="btn btn-outline btn-small" onclick="stepForward()"><i class="fas fa-step-forward"></i> Step</button>
         <button class="btn btn-outline btn-small" onclick="resetSteps()"><i class="fas fa-undo"></i> Reset</button>
     `;
@@ -411,22 +421,42 @@ function renderCurrentStep() {
 }
 
 // ─────────────────────────────────────────────
-// 6. CODE STEP TRACER (ANY PYTHON CODE)
+// 6. CODE STEP TRACER (PYTHON, JAVA, C++)
 // ─────────────────────────────────────────────
 const TRACER_PRESETS = {
-    twoSum: `def two_sum(nums, target):\n    seen = {}\n    for i, x in enumerate(nums):\n        need = target - x\n        if need in seen:\n            return [seen[need], i]\n        seen[x] = i\n    return []\n\nans = two_sum([2, 7, 11, 15], 9)\nprint("Result:", ans)`,
-    recursion: `def fact(n):\n    if n <= 1:\n        return 1\n    sub = fact(n - 1)\n    return n * sub\n\nres = fact(4)\nprint("4! =", res)`,
-    bubbleSort: `arr = [5, 1, 4, 2]\nn = len(arr)\nfor i in range(n):\n    for j in range(0, n - i - 1):\n        if arr[j] > arr[j + 1]:\n            arr[j], arr[j + 1] = arr[j + 1], arr[j]\nprint("Sorted:", arr)`
+    PYTHON: {
+        twoSum: `def two_sum(nums, target):\n    seen = {}\n    for i, x in enumerate(nums):\n        need = target - x\n        if need in seen:\n            return [seen[need], i]\n        seen[x] = i\n    return []\n\nans = two_sum([2, 7, 11, 15], 9)\nprint("Result:", ans)`,
+        recursion: `def fact(n):\n    if n <= 1:\n        return 1\n    sub = fact(n - 1)\n    return n * sub\n\nres = fact(4)\nprint("4! =", res)`,
+        bubbleSort: `arr = [5, 1, 4, 2]\nn = len(arr)\nfor i in range(n):\n    for j in range(0, n - i - 1):\n        if arr[j] > arr[j + 1]:\n            arr[j], arr[j + 1] = arr[j + 1], arr[j]\nprint("Sorted:", arr)`
+    },
+    JAVA: {
+        twoSum: `public class Main {\n    public static void main(String[] args) {\n        int[] nums = {2, 7, 11, 15};\n        int target = 9;\n        int ans1 = -1;\n        int ans2 = -1;\n        for (int i = 0; i < nums.length; i++) {\n            for (int j = i + 1; j < nums.length; j++) {\n                if (nums[i] + nums[j] == target) {\n                    ans1 = i;\n                    ans2 = j;\n                }\n            }\n        }\n        System.out.println("Indices: " + ans1 + ", " + ans2);\n    }\n}`,
+        recursion: `public class Main {\n    public static void main(String[] args) {\n        int n = 5;\n        int fact = 1;\n        for (int i = 1; i <= n; i++) {\n            fact = fact * i;\n        }\n        System.out.println("5! = " + fact);\n    }\n}`,
+        bubbleSort: `public class Main {\n    public static void main(String[] args) {\n        int[] arr = {5, 1, 4, 2};\n        int n = arr.length;\n        for (int i = 0; i < n; i++) {\n            for (int j = 0; j < n - i - 1; j++) {\n                if (arr[j] > arr[j + 1]) {\n                    int tmp = arr[j];\n                    arr[j] = arr[j + 1];\n                    arr[j + 1] = tmp;\n                }\n            }\n        }\n        System.out.println("Done sorting!");\n    }\n}`
+    },
+    CPP: {
+        twoSum: `using namespace std;\nint main() {\n    vector<int> nums = {2, 7, 11, 15};\n    int target = 9;\n    int ans1 = -1;\n    int ans2 = -1;\n    for (int i = 0; i < (int)nums.size(); i++) {\n        for (int j = i + 1; j < (int)nums.size(); j++) {\n            if (nums[i] + nums[j] == target) {\n                ans1 = i;\n                ans2 = j;\n            }\n        }\n    }\n    cout << "Indices: " << ans1 << ", " << ans2 << endl;\n    return 0;\n}`,
+        recursion: `using namespace std;\nint main() {\n    int n = 5;\n    int fact = 1;\n    for (int i = 1; i <= n; i++) {\n        fact = fact * i;\n    }\n    cout << "5! = " << fact << endl;\n    return 0;\n}`,
+        bubbleSort: `using namespace std;\nint main() {\n    vector<int> arr = {5, 1, 4, 2};\n    int n = arr.size();\n    for (int i = 0; i < n; i++) {\n        for (int j = 0; j < n - i - 1; j++) {\n            if (arr[j] > arr[j + 1]) {\n                int tmp = arr[j];\n                arr[j] = arr[j + 1];\n                arr[j + 1] = tmp;\n            }\n        }\n    }\n    cout << "Done sorting!" << endl;\n    return 0;\n}`
+    }
 };
 
 let tracerSourceLines = [];
+let tracerLang = 'PYTHON';
 
 function initCodeTracer() {
     document.getElementById('controlsBar').innerHTML = `
+        <label style="font-size:0.85rem; font-weight:600;">Language:
+            <select id="tracerLangSelect" onchange="loadTracerPreset()" style="padding:0.45rem 0.7rem; border-radius:7px; border:1px solid var(--border); background:var(--input-bg); color:var(--text-primary);">
+                <option value="PYTHON">Python 3</option>
+                <option value="JAVA">Java</option>
+                <option value="CPP">C++</option>
+            </select>
+        </label>
         <label style="font-size:0.85rem; font-weight:600;">Preset:
             <select id="tracerPreset" onchange="loadTracerPreset()" style="padding:0.45rem 0.7rem; border-radius:7px; border:1px solid var(--border); background:var(--input-bg); color:var(--text-primary);">
-                <option value="twoSum">Two Sum (HashMap)</option>
-                <option value="recursion">Recursion (Factorial)</option>
+                <option value="twoSum">Two Sum</option>
+                <option value="recursion">Factorial / Loop</option>
                 <option value="bubbleSort">Bubble Sort</option>
             </select>
         </label>
@@ -434,12 +464,17 @@ function initCodeTracer() {
         <button class="btn btn-outline btn-small" onclick="editTracerCode()"><i class="fas fa-edit"></i> Edit Code</button>
         ${dsaPlaybackButtons()}
     `;
-    showTracerEditor(TRACER_PRESETS.twoSum);
+    tracerLang = 'PYTHON';
+    showTracerEditor(TRACER_PRESETS.PYTHON.twoSum);
 }
 
 function loadTracerPreset() {
-    const key = document.getElementById('tracerPreset').value;
-    showTracerEditor(TRACER_PRESETS[key] || TRACER_PRESETS.twoSum);
+    const langSel = document.getElementById('tracerLangSelect');
+    const preSel = document.getElementById('tracerPreset');
+    tracerLang = langSel ? langSel.value : 'PYTHON';
+    const key = preSel ? preSel.value : 'twoSum';
+    const langMap = TRACER_PRESETS[tracerLang] || TRACER_PRESETS.PYTHON;
+    showTracerEditor(langMap[key] || langMap.twoSum);
 }
 
 function showTracerEditor(codeText) {
@@ -447,22 +482,25 @@ function showTracerEditor(codeText) {
     steps = [];
     document.getElementById('stageBox').innerHTML = `
         <div style="width:100%;">
-            <label style="font-size:0.85rem; font-weight:600; color:var(--text-secondary);">Write or paste any Python code below, then click <strong>Visualize Execution</strong>:</label>
-            <textarea id="tracerCodeInput" rows="11" style="width:100%; margin-top:8px; padding:0.85rem; border-radius:10px; border:1px solid var(--border); background:var(--input-bg); color:var(--text-primary); font-family:Consolas, monospace; font-size:0.9rem;">${escapeHtmlViz(codeText)}</textarea>
+            <label style="font-size:0.85rem; font-weight:600; color:var(--text-secondary);">Write or paste <strong>${tracerLang}</strong> code below, then click <strong>Visualize Execution</strong>:</label>
+            <textarea id="tracerCodeInput" rows="12" style="width:100%; margin-top:8px; padding:0.85rem; border-radius:10px; border:1px solid var(--border); background:var(--input-bg); color:var(--text-primary); font-family:Consolas, monospace; font-size:0.9rem;">${escapeHtmlViz(codeText)}</textarea>
         </div>
     `;
     document.getElementById('narrationBox').innerHTML =
-        'Paste any Python code (loops, recursion, arrays, dicts) and click <strong>Visualize Execution</strong> to step through every line & variable!';
+        `Select <strong>Python 3</strong>, <strong>Java</strong>, or <strong>C++</strong>, write your code, and click <strong>Visualize Execution</strong> to step through every line &amp; variable!`;
 }
 
 function editTracerCode() {
-    const existing = tracerSourceLines.length ? tracerSourceLines.join('\n') : TRACER_PRESETS.twoSum;
+    const langMap = TRACER_PRESETS[tracerLang] || TRACER_PRESETS.PYTHON;
+    const existing = tracerSourceLines.length ? tracerSourceLines.join('\n') : langMap.twoSum;
     showTracerEditor(existing);
 }
 
 async function runCodeTrace() {
     const ta = document.getElementById('tracerCodeInput');
     const code = ta ? ta.value : tracerSourceLines.join('\n');
+    const langSel = document.getElementById('tracerLangSelect');
+    if (langSel) tracerLang = langSel.value;
     if (!code.trim()) return;
 
     const btn = document.getElementById('runTraceBtn');
@@ -470,7 +508,7 @@ async function runCodeTrace() {
     btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Tracing...';
 
     try {
-        const res = await api.post('/visualizer/trace', { code, stdin: '' });
+        const res = await api.post('/visualizer/trace', { language: tracerLang, code, stdin: '' });
         if (res.error) {
             document.getElementById('narrationBox').innerHTML = `<span style="color:#ef4444;"><strong>Error:</strong> ${escapeHtmlViz(res.error)}</span>`;
             return;
