@@ -65,6 +65,33 @@
         }
         .tc-pass { background: #dcfce7; color: #166534; }
         .tc-fail { background: #fee2e2; color: #991b1b; }
+
+        /* Understand This Problem + Progressive Hints */
+        .guide-box {
+            margin-top: 1.15rem; border: 1px solid var(--border); border-radius: 10px;
+            background: var(--bg-main); padding: 1rem;
+        }
+        .guide-header {
+            display: flex; justify-content: space-between; align-items: center; gap: 8px;
+            margin-bottom: 0.65rem; flex-wrap: wrap;
+        }
+        .lang-pill-group { display: inline-flex; border: 1px solid var(--border); border-radius: 7px; overflow: hidden; }
+        .lang-pill-btn {
+            border: none; background: transparent; color: var(--text-secondary);
+            padding: 3px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+        }
+        .lang-pill-btn.active { background: var(--primary); color: #fff; }
+        .hint-btn {
+            width: 100%; text-align: left; padding: 0.55rem 0.85rem; margin-top: 0.5rem;
+            border: 1px dashed var(--border); border-radius: 8px; background: var(--bg-card);
+            color: var(--text-primary); font-size: 0.85rem; font-weight: 600; cursor: pointer;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .hint-body {
+            display: none; padding: 0.65rem 0.85rem; font-size: 0.86rem;
+            color: var(--text-secondary); background: var(--bg-card);
+            border: 1px solid var(--border); border-top: none; border-radius: 0 0 8px 8px;
+        }
     </style>
 </head>
 <body>
@@ -100,6 +127,23 @@
                 </div>
 
                 <div id="problemDescription" style="margin-top:1rem; line-height:1.65; color:#334155; white-space:pre-line;"></div>
+
+                <!-- Understand This Problem (Simple English / Hinglish + Hints) -->
+                <div id="understandBox" class="guide-box" style="display:none;">
+                    <div class="guide-header">
+                        <strong style="font-size:0.9rem; color:var(--primary);">
+                            <i class="fas fa-lightbulb"></i> Understand This Problem Simply
+                        </strong>
+                        <div class="lang-pill-group">
+                            <button type="button" class="lang-pill-btn active" id="guideLangEn" onclick="setGuideLang('en')">English</button>
+                            <button type="button" class="lang-pill-btn" id="guideLangHi" onclick="setGuideLang('hinglish')">Hinglish</button>
+                        </div>
+                    </div>
+                    <div id="guideSimpleText" style="font-size:0.9rem; color:var(--text-primary); line-height:1.55;"></div>
+                    <div id="guideAnalogyText" style="font-size:0.84rem; color:var(--text-secondary); margin-top:6px;"></div>
+
+                    <div id="progressiveHintsContainer" style="margin-top:0.75rem;"></div>
+                </div>
 
                 <div id="sampleCasesContainer" style="margin-top:1.25rem;"></div>
 
@@ -150,6 +194,7 @@
     </div>
 
     <script src="/js/api.js"></script>
+    <script src="/js/coding-guides.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.44.0/min/vs/loader.min.js"></script>
     <script src="/js/student-coding-problem.js"></script>
 </body>

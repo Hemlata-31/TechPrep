@@ -1,6 +1,7 @@
 let problemData = null;
 let editor = null;
 let currentLang = 'JAVA';
+let guideLang = 'en';
 
 const MONACO_LANG = {
     JAVA: 'java',
@@ -56,6 +57,7 @@ async function loadProblem(slug) {
         }
 
         document.getElementById('problemDescription').textContent = problemData.description;
+        renderUnderstandGuide(problemData.slug);
 
         if (problemData.constraintsText) {
             document.getElementById('constraintsBox').style.display = 'block';
@@ -223,5 +225,45 @@ async function loadSubmissions() {
 
 function escapeHtml(str) {
     return String(str ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+function renderUnderstandGuide(slug) {
+    const box = document.getElementById('understandBox');
+    if (!box || typeof CODING_GUIDES === 'undefined' || !CODING_GUIDES[slug]) return;
+    const g = CODING_GUIDES[slug];
+    box.style.display = 'block';
+    updateGuideText(g);
+
+    const hintsEl = document.getElementById('progressiveHintsContainer');
+    const labels = ['Hint 1: Thought Process', 'Hint 2: Pattern / Data Structure', 'Hint 3: Key Formula / Edge Case'];
+    hintsEl.innerHTML = (g.hints || []).map((h, i) => `
+        <div>
+            <button type="button" class="hint-btn" onclick="toggleHint(${i})">
+                <span><i class="fas fa-key" style="color:#f59e0b; margin-right:6px;"></i> ${labels[i] || `Hint ${i + 1}`}</span>
+                <i class="fas fa-chevron-down" id="hintIcon-${i}"></i>
+            </button>
+            <div class="hint-body" id="hintBody-${i}">${escapeHtml(h)}</div>
+        </div>
+    `).join('');
+}
+
+function setGuideLang(lang) {
+    guideLang = lang;
+    document.getElementById('guideLangEn').classList.toggle('active', lang === 'en');
+    document.getElementById('guideLangHi').classList.toggle('active', lang === 'hinglish');
+    if (problemData && typeof CODING_GUIDES !== 'undefined' && CODING_GUIDES[problemData.slug]) {
+        updateGuideText(CODING_GUIDES[problemData.slug]);
+    }
+}
+
+function updateGuideText(g) {
+    document.getElementById('guideSimpleText').textContent = guideLang === 'hinglish' ? g.hinglish : g.en;
+    document.getElementById('guideAnalogyText').innerHTML = `<strong><i class="fas fa-compass"></i> Analogy:</strong> ${escapeHtml(g.analogy)}`;
+}
+
+function toggleHint(idx) {
+    const body = document.getElementById(`hintBody-${idx}`);
+    const isOpen = body.style.display === 'block';
+    body.style.display = isOpen ? 'none' : 'block';
 }
 
