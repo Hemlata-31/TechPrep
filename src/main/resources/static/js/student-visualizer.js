@@ -23,6 +23,7 @@ function selectMode(mode, btn) {
     else if (mode === 'kadane') initKadane();
     else if (mode === 'stack') initStack();
     else if (mode === 'train') initTrain();
+    else if (mode === 'codeTracer') initCodeTracer();
 }
 
 function stopPlay() {
@@ -404,5 +405,143 @@ function renderCurrentStep() {
                     <div class="stack-bucket">${stackHtml}</div>
                 </div>
             </div>`;
+    } else if (currentMode === 'codeTracer') {
+        renderTracerStep(s);
     }
 }
+
+// ─────────────────────────────────────────────
+// 6. CODE STEP TRACER (ANY PYTHON CODE)
+// ─────────────────────────────────────────────
+const TRACER_PRESETS = {
+    twoSum: `def two_sum(nums, target):\n    seen = {}\n    for i, x in enumerate(nums):\n        need = target - x\n        if need in seen:\n            return [seen[need], i]\n        seen[x] = i\n    return []\n\nans = two_sum([2, 7, 11, 15], 9)\nprint("Result:", ans)`,
+    recursion: `def fact(n):\n    if n <= 1:\n        return 1\n    sub = fact(n - 1)\n    return n * sub\n\nres = fact(4)\nprint("4! =", res)`,
+    bubbleSort: `arr = [5, 1, 4, 2]\nn = len(arr)\nfor i in range(n):\n    for j in range(0, n - i - 1):\n        if arr[j] > arr[j + 1]:\n            arr[j], arr[j + 1] = arr[j + 1], arr[j]\nprint("Sorted:", arr)`
+};
+
+let tracerSourceLines = [];
+
+function initCodeTracer() {
+    document.getElementById('controlsBar').innerHTML = `
+        <label style="font-size:0.85rem; font-weight:600;">Preset:
+            <select id="tracerPreset" onchange="loadTracerPreset()" style="padding:0.45rem 0.7rem; border-radius:7px; border:1px solid var(--border); background:var(--input-bg); color:var(--text-primary);">
+                <option value="twoSum">Two Sum (HashMap)</option>
+                <option value="recursion">Recursion (Factorial)</option>
+                <option value="bubbleSort">Bubble Sort</option>
+            </select>
+        </label>
+        <button class="btn btn-small" id="runTraceBtn" onclick="runCodeTrace()"><i class="fas fa-bolt"></i> Visualize Execution</button>
+        <button class="btn btn-outline btn-small" onclick="editTracerCode()"><i class="fas fa-edit"></i> Edit Code</button>
+        ${dsaPlaybackButtons()}
+    `;
+    showTracerEditor(TRACER_PRESETS.twoSum);
+}
+
+function loadTracerPreset() {
+    const key = document.getElementById('tracerPreset').value;
+    showTracerEditor(TRACER_PRESETS[key] || TRACER_PRESETS.twoSum);
+}
+
+function showTracerEditor(codeText) {
+    stopPlay();
+    steps = [];
+    document.getElementById('stageBox').innerHTML = `
+        <div style="width:100%;">
+            <label style="font-size:0.85rem; font-weight:600; color:var(--text-secondary);">Write or paste any Python code below, then click <strong>Visualize Execution</strong>:</label>
+            <textarea id="tracerCodeInput" rows="11" style="width:100%; margin-top:8px; padding:0.85rem; border-radius:10px; border:1px solid var(--border); background:var(--input-bg); color:var(--text-primary); font-family:Consolas, monospace; font-size:0.9rem;">${escapeHtmlViz(codeText)}</textarea>
+        </div>
+    `;
+    document.getElementById('narrationBox').innerHTML =
+        'Paste any Python code (loops, recursion, arrays, dicts) and click <strong>Visualize Execution</strong> to step through every line & variable!';
+}
+
+function editTracerCode() {
+    const existing = tracerSourceLines.length ? tracerSourceLines.join('\n') : TRACER_PRESETS.twoSum;
+    showTracerEditor(existing);
+}
+
+async function runCodeTrace() {
+    const ta = document.getElementById('tracerCodeInput');
+    const code = ta ? ta.value : tracerSourceLines.join('\n');
+    if (!code.trim()) return;
+
+    const btn = document.getElementById('runTraceBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Tracing...';
+
+    try {
+        const res = await api.post('/visualizer/trace', { code, stdin: '' });
+        if (res.error) {
+            document.getElementById('narrationBox').innerHTML = `<span style="color:#ef4444;"><strong>Error:</strong> ${escapeHtmlViz(res.error)}</span>`;
+            return;
+        }
+        if (!res.steps || res.steps.length === 0) {
+            document.getElementById('narrationBox').innerHTML = 'No execution steps recorded.';
+            return;
+        }
+        tracerSourceLines = code.split('\n');
+        steps = res.steps.map(st => ({
+            ...st,
+            msg: `Executing line ${st.line} (${st.event})${res.truncated ? ' [capped at 200 steps]' : ''}`
+        }));
+        stepIdx = 0;
+        renderCurrentStep();
+    } catch (err) {
+        document.getElementById('narrationBox').innerHTML = `<span style="color:#ef4444;">Failed to trace code: ${escapeHtmlViz(err.message)}</span>`;
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-bolt"></i> Visualize Execution';
+    }
+}
+
+function renderTracerStep(s) {
+    const codeHtml = tracerSourceLines.map((line, i) => {
+        const ln = i + 1;
+        const isActive = ln === s.line;
+        return `<div class="code-line ${isActive ? 'active-line' : ''}">
+            <span class="line-num">${isActive ? '▶ ' + ln : ln}</span>
+            <span>${escapeHtmlViz(line) || ' '}</span>
+        </div>`;
+    }).join('');
+
+    const framesHtml = (s.frames || []).map(f => {
+        const entries = Object.entries(f.locals || {});
+        const varsHtml = entries.length === 0
+            ? '<span style="font-size:0.8rem; color:var(--text-secondary);">No local variables yet</span>'
+            : entries.map(([k, v]) => `<div class="var-row"><span class="var-name">${escapeHtmlViz(k)}</span> = ${formatTraceVal(v)}</div>`).join('');
+        return `<div class="frame-card">
+            <div style="font-weight:700; font-size:0.85rem; color:var(--text-secondary);">${escapeHtmlViz(f.name)} (line ${f.line})</div>
+            ${varsHtml}
+        </div>`;
+    }).join('');
+
+    document.getElementById('stageBox').innerHTML = `
+        <div class="tracer-grid">
+            <div class="tracer-pane">
+                <div style="font-size:0.8rem; font-weight:700; color:var(--text-secondary); margin-bottom:6px;">Code Execution</div>
+                ${codeHtml}
+            </div>
+            <div class="tracer-pane">
+                <div style="font-size:0.8rem; font-weight:700; color:var(--text-secondary); margin-bottom:6px;">Call Stack &amp; Variables</div>
+                ${framesHtml}
+                <div style="font-size:0.8rem; font-weight:700; color:var(--text-secondary); margin-top:10px;">Console Output</div>
+                <div class="console-out">${escapeHtmlViz(s.stdout || '(no output yet)')}</div>
+            </div>
+        </div>
+    `;
+}
+
+function formatTraceVal(v) {
+    if (Array.isArray(v)) {
+        return `<span class="mini-arr">${v.map((item, idx) => `<span class="mini-cell"><small style="opacity:.6;">${idx}:</small> ${escapeHtmlViz(JSON.stringify(item))}</span>`).join('')}</span>`;
+    }
+    if (v && typeof v === 'object') {
+        return `<span class="mini-arr">${Object.entries(v).map(([k, val]) => `<span class="mini-cell">${escapeHtmlViz(k)}: ${escapeHtmlViz(JSON.stringify(val))}</span>`).join('')}</span>`;
+    }
+    return `<span>${escapeHtmlViz(JSON.stringify(v))}</span>`;
+}
+
+function escapeHtmlViz(str) {
+    return String(str ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
