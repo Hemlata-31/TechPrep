@@ -21,6 +21,9 @@ function selectMode(mode, btn) {
     if (mode === 'binarySearch') initBinarySearch();
     else if (mode === 'twoSum') initTwoSum();
     else if (mode === 'kadane') initKadane();
+    else if (mode === 'bubbleSort') initBubbleSort();
+    else if (mode === 'slidingWindow') initSlidingWindow();
+    else if (mode === 'bst') initBstTraversal();
     else if (mode === 'stack') initStack();
     else if (mode === 'train') initTrain();
     else if (mode === 'codeTracer') initCodeTracer();
@@ -415,9 +418,187 @@ function renderCurrentStep() {
                     <div class="stack-bucket">${stackHtml}</div>
                 </div>
             </div>`;
+    } else if (currentMode === 'bubbleSort') {
+        const maxVal = Math.max(...s.nums.map(Math.abs), 1);
+        stage.innerHTML = `<div class="array-row" style="align-items:flex-end; min-height:170px;">` + s.nums.map((v, i) => {
+            const h = Math.max(38, Math.round((Math.abs(v) / maxVal) * 140));
+            let cls = 'arr-cell';
+            if (i >= s.sortedFrom) cls += ' found';
+            else if (s.comparing && (i === s.comparing[0] || i === s.comparing[1])) cls += s.swapped ? ' active-right' : ' active-mid';
+            return `<div class="cell-wrap">
+                <div class="${cls}" style="height:${h}px;">${v}</div>
+                <span class="idx-tag">${i}</span>
+            </div>`;
+        }).join('') + `</div>`;
+    } else if (currentMode === 'slidingWindow') {
+        stage.innerHTML = `
+            <div style="display:flex; gap:1.5rem; font-weight:700;">
+                <span>windowSum = <span style="color:#3b82f6;">${s.winSum}</span></span>
+                <span>maxSum = <span style="color:#10b981;">${s.maxSum}</span></span>
+            </div>
+            <div class="array-row">` + s.nums.map((v, i) => {
+            let cls = 'arr-cell';
+            if (i >= s.l && i <= s.r) cls += ' active-mid';
+            else if (i >= s.bestL && i <= s.bestR) cls += ' best';
+            return `<div class="cell-wrap">
+                <span class="ptr-tag">${i === s.l ? 'L' : (i === s.r ? 'R' : '')}</span>
+                <div class="${cls}">${v}</div>
+                <span class="idx-tag">${i}</span>
+            </div>`;
+        }).join('') + `</div>`;
+    } else if (currentMode === 'bst') {
+        const nodes = [
+            { val: 15, x: 240, y: 30, lx: 140, ly: 95, rx: 340, ry: 95 },
+            { val: 8,  x: 140, y: 95, lx: 85,  ly: 165, rx: 195, ry: 165 },
+            { val: 25, x: 340, y: 95, lx: 285, ly: 165, rx: 395, ry: 165 },
+            { val: 4,  x: 85,  y: 165 },
+            { val: 12, x: 195, y: 165 },
+            { val: 20, x: 285, y: 165 },
+            { val: 30, x: 395, y: 165 }
+        ];
+        const edgesSvg = nodes.filter(n => n.lx).map(n => `
+            <line x1="${n.x}" y1="${n.y}" x2="${n.lx}" y2="${n.ly}" stroke="var(--border)" stroke-width="2.5"/>
+            <line x1="${n.x}" y1="${n.y}" x2="${n.rx}" y2="${n.ry}" stroke="var(--border)" stroke-width="2.5"/>
+        `).join('');
+        const nodesSvg = nodes.map(n => {
+            const isCurr = n.val === s.curr;
+            const isVisited = s.visited.includes(n.val);
+            const fill = isCurr ? '#f59e0b' : (isVisited ? '#10b981' : 'var(--bg-card)');
+            const txtColor = (isCurr || isVisited) ? '#ffffff' : 'var(--text-primary)';
+            return `
+                <circle cx="${n.x}" cy="${n.y}" r="22" fill="${fill}" stroke="var(--primary)" stroke-width="2.5"/>
+                <text x="${n.x}" y="${n.y + 5}" text-anchor="middle" font-weight="700" font-size="14" fill="${txtColor}">${n.val}</text>
+            `;
+        }).join('');
+        stage.innerHTML = `
+            <svg width="480" height="205" viewBox="0 0 480 205" style="max-width:100%;">
+                ${edgesSvg}${nodesSvg}
+            </svg>
+            <div style="font-size:0.92rem; font-weight:700;">
+                Output: <span style="color:var(--primary);">[${s.visited.join(', ')}]</span>
+            </div>
+        `;
     } else if (currentMode === 'codeTracer') {
         renderTracerStep(s);
     }
+}
+
+// ─────────────────────────────────────────────
+// BUBBLE SORT, SLIDING WINDOW & BST TRAVERSAL
+// ─────────────────────────────────────────────
+function initBubbleSort() {
+    document.getElementById('controlsBar').innerHTML = `
+        <label style="font-size:0.85rem; font-weight:600;">Array:
+            <input type="text" id="bsortArr" value="5, 1, 4, 2, 8, 3" style="width:200px;">
+        </label>
+        <button class="btn btn-outline btn-small" onclick="buildBubbleSortSteps()">Apply</button>
+        ${dsaPlaybackButtons()}
+    `;
+    buildBubbleSortSteps();
+}
+
+function buildBubbleSortSteps() {
+    stopPlay();
+    const nums = document.getElementById('bsortArr').value.split(',').map(s => parseInt(s.trim(), 10)).filter(n => !isNaN(n));
+    steps = [];
+    const arr = [...nums];
+    const n = arr.length;
+    steps.push({ nums: [...arr], comparing: null, swapped: false, sortedFrom: n, msg: `Start Bubble Sort on [${arr.join(', ')}].` });
+    for (let i = 0; i < n - 1; i++) {
+        for (let j = 0; j < n - i - 1; j++) {
+            const willSwap = arr[j] > arr[j + 1];
+            steps.push({
+                nums: [...arr], comparing: [j, j + 1], swapped: willSwap, sortedFrom: n - i,
+                msg: `Compare arr[${j}] (${arr[j]}) and arr[${j + 1}] (${arr[j + 1]}): ${willSwap ? `${arr[j]} > ${arr[j + 1]} → Swap!` : 'Already in order.'}`
+            });
+            if (willSwap) {
+                [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]];
+            }
+        }
+    }
+    steps.push({ nums: [...arr], comparing: null, swapped: false, sortedFrom: 0, msg: `Bubble Sort complete! Sorted array: [${arr.join(', ')}].` });
+    stepIdx = 0;
+    renderCurrentStep();
+}
+
+function initSlidingWindow() {
+    document.getElementById('controlsBar').innerHTML = `
+        <label style="font-size:0.85rem; font-weight:600;">Array:
+            <input type="text" id="swArr" value="2, 1, 5, 1, 3, 2" style="width:190px;">
+        </label>
+        <label style="font-size:0.85rem; font-weight:600;">Window k:
+            <input type="number" id="swK" value="3" min="1" max="10" style="width:70px;">
+        </label>
+        <button class="btn btn-outline btn-small" onclick="buildSlidingWindowSteps()">Apply</button>
+        ${dsaPlaybackButtons()}
+    `;
+    buildSlidingWindowSteps();
+}
+
+function buildSlidingWindowSteps() {
+    stopPlay();
+    const nums = document.getElementById('swArr').value.split(',').map(s => parseInt(s.trim(), 10)).filter(n => !isNaN(n));
+    const k = Math.max(1, Math.min(nums.length, parseInt(document.getElementById('swK').value, 10) || 3));
+    steps = [];
+    if (nums.length === 0) return;
+
+    let winSum = 0;
+    for (let i = 0; i < k; i++) winSum += nums[i];
+    let maxSum = winSum, bestL = 0, bestR = k - 1;
+
+    steps.push({ nums, l: 0, r: k - 1, winSum, maxSum, bestL, bestR, msg: `Initial window [0..${k - 1}]: sum = ${winSum}.` });
+    for (let r = k; r < nums.length; r++) {
+        const l = r - k + 1;
+        winSum += nums[r] - nums[r - k];
+        if (winSum > maxSum) {
+            maxSum = winSum;
+            bestL = l;
+            bestR = r;
+        }
+        steps.push({
+            nums, l, r, winSum, maxSum, bestL, bestR,
+            msg: `Slide window to [${l}..${r}]: +${nums[r]} -${nums[r - k]} → winSum = ${winSum}, maxSum = ${maxSum}.`
+        });
+    }
+    stepIdx = 0;
+    renderCurrentStep();
+}
+
+function initBstTraversal() {
+    document.getElementById('controlsBar').innerHTML = `
+        <label style="font-size:0.85rem; font-weight:600;">Order:
+            <select id="bstOrder" onchange="buildBstSteps()" style="padding:0.45rem 0.7rem; border-radius:7px; border:1px solid var(--border); background:var(--input-bg); color:var(--text-primary);">
+                <option value="INORDER">Inorder (Left → Root → Right)</option>
+                <option value="PREORDER">Preorder (Root → Left → Right)</option>
+                <option value="POSTORDER">Postorder (Left → Right → Root)</option>
+            </select>
+        </label>
+        ${dsaPlaybackButtons()}
+    `;
+    buildBstSteps();
+}
+
+function buildBstSteps() {
+    stopPlay();
+    const order = document.getElementById('bstOrder') ? document.getElementById('bstOrder').value : 'INORDER';
+    const seqMap = {
+        INORDER:   [4, 8, 12, 15, 20, 25, 30],
+        PREORDER:  [15, 8, 4, 12, 25, 20, 30],
+        POSTORDER: [4, 12, 8, 20, 30, 25, 15]
+    };
+    const seq = seqMap[order];
+    steps = [{ curr: null, visited: [], msg: `Start ${order} traversal on the Binary Search Tree.` }];
+    const visited = [];
+    for (const val of seq) {
+        visited.push(val);
+        steps.push({
+            curr: val,
+            visited: [...visited],
+            msg: `Visit node ${val} → Output so far: [${visited.join(', ')}].`
+        });
+    }
+    stepIdx = 0;
+    renderCurrentStep();
 }
 
 // ─────────────────────────────────────────────

@@ -21,7 +21,7 @@ public class CompanyQuestionSeeder implements CommandLineRunner {
     @Override
     @Transactional
     public void run(String... args) {
-        if (repo.count() >= 50) {
+        if (repo.count() >= 75) {
             return;
         }
         seedTCS();
@@ -29,7 +29,7 @@ public class CompanyQuestionSeeder implements CommandLineRunner {
         seedInfosys();
         seedWipro();
         seedCapgemini();
-        System.out.println("Seeded 50 real company placement questions (TCS, Accenture, Infosys, Wipro, Capgemini).");
+        System.out.println("Seeded company placement questions (TCS, Accenture, Infosys, Wipro, Capgemini). Total: " + repo.count());
     }
 
     private void add(String company, String section, String yearTag, Difficulty diff,
@@ -90,6 +90,26 @@ public class CompanyQuestionSeeder implements CommandLineRunner {
                 "Choose the correct option to complete the sentence: 'Neither the manager nor the employees ___ aware of the new policy.'",
                 "was", "is", "were", "has been", "C",
                 "With 'neither...nor', the verb agrees with the nearest subject ('employees' -> plural -> 'were').");
+        add("TCS", "Aptitude", "TCS NQT PYQ", Difficulty.MEDIUM,
+                "The ratio of the ages of A and B 4 years ago was 2 : 3. After 4 years, it will become 5 : 7. Find their present ages.",
+                "20 and 28", "36 and 52", "24 and 34", "16 and 24", "B",
+                "(2x+8)/(3x+8) = 5/7 -> 14x+56 = 15x+40 -> x=16. Present ages = 2(16)+4 = 36 and 3(16)+4 = 52.");
+        add("TCS", "Aptitude", "TCS NQT PYQ", Difficulty.MEDIUM,
+                "A bag contains 4 red, 5 blue, and 6 green balls. Two balls are drawn at random. What is the probability that both are green?",
+                "1/7", "2/7", "3/14", "1/5", "A",
+                "Total = 15. C(6,2) / C(15,2) = 15 / 105 = 1/7.");
+        add("TCS", "Technical", "TCS NQT PYQ", Difficulty.MEDIUM,
+                "Which command in SQL permanently deletes a table along with its structure and data?",
+                "DELETE", "TRUNCATE", "DROP", "REMOVE", "C",
+                "DROP TABLE removes both the data and the table schema; TRUNCATE/DELETE keep the schema.");
+        add("TCS", "Reasoning", "TCS NQT PYQ", Difficulty.EASY,
+                "If A is the brother of B, C is the sister of A, and D is the father of C, how is B related to D?",
+                "Son", "Daughter", "Son or Daughter", "Brother", "C",
+                "D is the father of C, A, and B. Since B's gender is not specified, B is either Son or Daughter.");
+        add("TCS", "Pseudocode", "TCS NQT PYQ", Difficulty.EASY,
+                "What is the output?\nint a = 5, b = 2;\nprintf(\"%d\", a / b + a % b);",
+                "2", "3", "3.5", "4", "B",
+                "Integer division: 5 / 2 = 2, and 5 % 2 = 1. Sum = 2 + 1 = 3.");
     }
 
     private void seedAccenture() {
@@ -133,6 +153,26 @@ public class CompanyQuestionSeeder implements CommandLineRunner {
                 "Choose the synonym of 'METICULOUS':",
                 "Careless", "Thorough", "Hasty", "Vague", "B",
                 "'Meticulous' means showing great attention to detail; very careful and thorough.");
+        add("Accenture", "Pseudocode", "Accenture PYQ", Difficulty.MEDIUM,
+                "Predict the output:\nInteger a = 2, b = 5, c = 1\nfor (each c from 1 to 3)\n  a = a + b\n  b = b - 1\nend for\nPrint a",
+                "12", "14", "15", "17", "B",
+                "c=1: a=7, b=4; c=2: a=11, b=3; c=3: a=14, b=2. Prints 14.");
+        add("Accenture", "Technical", "Accenture PYQ", Difficulty.EASY,
+                "In MS Word, which shortcut key opens the 'Find and Replace' dialog box?",
+                "Ctrl + F", "Ctrl + H", "Ctrl + R", "Ctrl + G", "B",
+                "Ctrl + H opens Find and Replace directly in MS Word.");
+        add("Accenture", "Technical", "Accenture PYQ", Difficulty.MEDIUM,
+                "Which layer of the OSI model is responsible for routing packets across different networks using IP addresses?",
+                "Data Link Layer", "Network Layer", "Transport Layer", "Session Layer", "B",
+                "The Network Layer (Layer 3) handles logical IP addressing and packet routing.");
+        add("Accenture", "Aptitude", "Accenture PYQ", Difficulty.MEDIUM,
+                "A sum of money doubles itself in 8 years at simple interest. In how many years will it become 4 times itself?",
+                "16 years", "20 years", "24 years", "32 years", "C",
+                "Doubling means SI = P in 8 years (100% interest). 4 times means SI = 3P -> 3 * 8 = 24 years.");
+        add("Accenture", "Reasoning", "Accenture PYQ", Difficulty.EASY,
+                "Find the odd one out: 27, 64, 125, 144, 216",
+                "64", "125", "144", "216", "C",
+                "27 (3^3), 64 (4^3), 125 (5^3), 216 (6^3) are perfect cubes; 144 (12^2) is not a cube.");
     }
 
     private void seedInfosys() {
@@ -176,6 +216,26 @@ public class CompanyQuestionSeeder implements CommandLineRunner {
                 "Find the number of trailing zeroes in 100! (100 factorial).",
                 "20", "22", "24", "25", "C",
                 "floor(100/5) + floor(100/25) = 20 + 4 = 24 trailing zeroes.");
+        add("Infosys", "Reasoning", "Infosys PYQ", Difficulty.MEDIUM,
+                "Find the missing term in the series: 2, 12, 36, 80, 150, ?",
+                "210", "242", "252", "260", "C",
+                "Pattern: n^2 + n^3 -> 1+1=2, 4+8=12, 9+27=36, 16+64=80, 25+125=150, 36+216 = 252.");
+        add("Infosys", "Aptitude", "Infosys PYQ", Difficulty.MEDIUM,
+                "A boat goes 30 km downstream in 2 hours and returns upstream in 6 hours. Find the speed of the stream.",
+                "5 km/h", "10 km/h", "4 km/h", "6 km/h", "A",
+                "Downstream = 30/2 = 15 km/h, Upstream = 30/6 = 5 km/h. Stream = (15 - 5)/2 = 5 km/h.");
+        add("Infosys", "Pseudocode", "Infosys PYQ", Difficulty.MEDIUM,
+                "What is the output?\nInteger x = 3, y = 4\nswitch(x + y)\n  case 5: print \"A\"\n  case 7: print \"B\"\n  default: print \"C\"\nend switch",
+                "A", "B", "BC", "C", "B",
+                "x + y = 7, which matches case 7 and prints B (pseudocode switch without fallthrough).");
+        add("Infosys", "Technical", "Infosys PYQ", Difficulty.MEDIUM,
+                "Which data structure is used internally by Recursion and Breadth-First Search (BFS) respectively?",
+                "Queue, Stack", "Stack, Queue", "Heap, Tree", "Array, Graph", "B",
+                "Recursion uses the Call Stack (LIFO); BFS uses a Queue (FIFO).");
+        add("Infosys", "Verbal", "Infosys PYQ", Difficulty.EASY,
+                "Select the correctly punctuated/grammatical sentence:",
+                "Each of the boys have a pen.", "Each of the boys has a pen.", "Each of the boy has a pen.", "Each of the boys are having a pen.", "B",
+                "'Each' is singular, followed by a plural noun ('boys') and a singular verb ('has').");
     }
 
     private void seedWipro() {
@@ -219,6 +279,26 @@ public class CompanyQuestionSeeder implements CommandLineRunner {
                 "Spot the error: 'He has been working in this company (A) / since three years (B) / without any promotion (C) / No error (D).'",
                 "A", "B", "C", "D", "B",
                 "'Three years' is a duration, so it should be 'for three years' (since is used for a point in time).");
+        add("Wipro", "Aptitude", "Wipro NLTH PYQ", Difficulty.MEDIUM,
+                "A pipe can fill a tank in 10 hours and another pipe can empty it in 15 hours. If both are opened together, in how many hours will the tank be full?",
+                "25 hours", "30 hours", "20 hours", "35 hours", "B",
+                "Net rate = 1/10 - 1/15 = (3 - 2)/30 = 1/30 -> 30 hours.");
+        add("Wipro", "Aptitude", "Wipro NLTH PYQ", Difficulty.EASY,
+                "What is the greatest 4-digit number divisible by 15, 25, 40, and 75?",
+                "9000", "9400", "9600", "9800", "C",
+                "LCM(15, 25, 40, 75) = 600. 9999 / 600 = 16 rem 399 -> 600 * 16 = 9600.");
+        add("Wipro", "Technical", "Wipro NLTH PYQ", Difficulty.MEDIUM,
+                "In OOP, what is Method Overriding an example of?",
+                "Compile-time Polymorphism", "Runtime Polymorphism", "Encapsulation", "Multiple Inheritance", "B",
+                "Method Overriding is resolved at runtime via dynamic method dispatch (Runtime Polymorphism).");
+        add("Wipro", "Pseudocode", "Wipro NLTH PYQ", Difficulty.EASY,
+                "What is the output?\nint a = 10;\nprintf(\"%d %d\", a++, ++a);",
+                "10 12", "11 12", "Compiler/order dependent (undefined behavior in C)", "10 11", "C",
+                "Modifying the same variable twice without a sequence point in C/C++ is undefined behavior (frequently asked Wipro trick question!).");
+        add("Wipro", "Reasoning", "Wipro NLTH PYQ", Difficulty.EASY,
+                "If 'TABLE' is coded as 'UBCMF', how is 'CHAIR' coded?",
+                "DIBJS", "DIBJT", "DJBJS", "EIBJS", "A",
+                "Each letter is shifted +1 forward: C->D, H->I, A->B, I->J, R->S -> DIBJS.");
     }
 
     private void seedCapgemini() {
@@ -262,6 +342,26 @@ public class CompanyQuestionSeeder implements CommandLineRunner {
                 "Which sorting algorithm has the best average-case time complexity among the following?",
                 "Bubble Sort", "Insertion Sort", "Merge Sort", "Selection Sort", "C",
                 "Merge Sort guarantees O(N log N) in best, average, and worst cases.");
+        add("Capgemini", "Pseudocode", "Capgemini PYQ", Difficulty.MEDIUM,
+                "Predict the output:\nInteger a = 1, b = 1\nfor (each i from 1 to 4)\n  c = a + b\n  a = b\n  b = c\nend for\nPrint c",
+                "5", "8", "13", "3", "B",
+                "i=1: c=2, a=1, b=2; i=2: c=3, a=2, b=3; i=3: c=5, a=3, b=5; i=4: c=8. Prints 8.");
+        add("Capgemini", "Technical", "Capgemini PYQ", Difficulty.MEDIUM,
+                "Which HTTP status code indicates that a request succeeded and a new resource was created?",
+                "200 OK", "201 Created", "204 No Content", "400 Bad Request", "B",
+                "201 Created is returned by REST APIs when a POST request creates a new resource.");
+        add("Capgemini", "Aptitude", "Capgemini PYQ", Difficulty.MEDIUM,
+                "The average of 5 consecutive odd numbers is 27. What is the largest of these numbers?",
+                "29", "31", "33", "35", "B",
+                "Middle (3rd) number = 27. The 5 numbers are 23, 25, 27, 29, 31. Largest = 31.");
+        add("Capgemini", "Reasoning", "Capgemini PYQ", Difficulty.MEDIUM,
+                "In a row of 40 students, Rakesh is 12th from the left end. What is his rank from the right end?",
+                "28th", "29th", "30th", "27th", "B",
+                "Rank from right = Total - Rank from left + 1 = 40 - 12 + 1 = 29th.");
+        add("Capgemini", "Verbal", "Capgemini PYQ", Difficulty.EASY,
+                "Choose the antonym of 'MITIGATE':",
+                "Alleviate", "Aggravate", "Soften", "Lessen", "B",
+                "'Mitigate' means to make less severe; its opposite is 'Aggravate' (make worse).");
     }
 }
 
