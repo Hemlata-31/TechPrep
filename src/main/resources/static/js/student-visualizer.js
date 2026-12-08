@@ -606,16 +606,19 @@ function buildBstSteps() {
 // ─────────────────────────────────────────────
 const TRACER_PRESETS = {
     PYTHON: {
+        custom: `# Write or paste your Python code here\n`,
         twoSum: `def two_sum(nums, target):\n    seen = {}\n    for i, x in enumerate(nums):\n        need = target - x\n        if need in seen:\n            return [seen[need], i]\n        seen[x] = i\n    return []\n\nans = two_sum([2, 7, 11, 15], 9)\nprint("Result:", ans)`,
         recursion: `def fact(n):\n    if n <= 1:\n        return 1\n    sub = fact(n - 1)\n    return n * sub\n\nres = fact(4)\nprint("4! =", res)`,
         bubbleSort: `arr = [5, 1, 4, 2]\nn = len(arr)\nfor i in range(n):\n    for j in range(0, n - i - 1):\n        if arr[j] > arr[j + 1]:\n            arr[j], arr[j + 1] = arr[j + 1], arr[j]\nprint("Sorted:", arr)`
     },
     JAVA: {
+        custom: `public class Main {\n    public static void main(String[] args) {\n        // Write your Java code here\n        int x = 10;\n        System.out.println(x);\n    }\n}`,
         twoSum: `public class Main {\n    public static void main(String[] args) {\n        int[] nums = {2, 7, 11, 15};\n        int target = 9;\n        int ans1 = -1;\n        int ans2 = -1;\n        for (int i = 0; i < nums.length; i++) {\n            for (int j = i + 1; j < nums.length; j++) {\n                if (nums[i] + nums[j] == target) {\n                    ans1 = i;\n                    ans2 = j;\n                }\n            }\n        }\n        System.out.println("Indices: " + ans1 + ", " + ans2);\n    }\n}`,
         recursion: `public class Main {\n    public static void main(String[] args) {\n        int n = 5;\n        int fact = 1;\n        for (int i = 1; i <= n; i++) {\n            fact = fact * i;\n        }\n        System.out.println("5! = " + fact);\n    }\n}`,
         bubbleSort: `public class Main {\n    public static void main(String[] args) {\n        int[] arr = {5, 1, 4, 2};\n        int n = arr.length;\n        for (int i = 0; i < n; i++) {\n            for (int j = 0; j < n - i - 1; j++) {\n                if (arr[j] > arr[j + 1]) {\n                    int tmp = arr[j];\n                    arr[j] = arr[j + 1];\n                    arr[j + 1] = tmp;\n                }\n            }\n        }\n        System.out.println("Done sorting!");\n    }\n}`
     },
     CPP: {
+        custom: `using namespace std;\nint main() {\n    // Write your C++ code here\n    int x = 10;\n    cout << x << endl;\n    return 0;\n}`,
         twoSum: `using namespace std;\nint main() {\n    vector<int> nums = {2, 7, 11, 15};\n    int target = 9;\n    int ans1 = -1;\n    int ans2 = -1;\n    for (int i = 0; i < (int)nums.size(); i++) {\n        for (int j = i + 1; j < (int)nums.size(); j++) {\n            if (nums[i] + nums[j] == target) {\n                ans1 = i;\n                ans2 = j;\n            }\n        }\n    }\n    cout << "Indices: " << ans1 << ", " << ans2 << endl;\n    return 0;\n}`,
         recursion: `using namespace std;\nint main() {\n    int n = 5;\n    int fact = 1;\n    for (int i = 1; i <= n; i++) {\n        fact = fact * i;\n    }\n    cout << "5! = " << fact << endl;\n    return 0;\n}`,
         bubbleSort: `using namespace std;\nint main() {\n    vector<int> arr = {5, 1, 4, 2};\n    int n = arr.size();\n    for (int i = 0; i < n; i++) {\n        for (int j = 0; j < n - i - 1; j++) {\n            if (arr[j] > arr[j + 1]) {\n                int tmp = arr[j];\n                arr[j] = arr[j + 1];\n                arr[j + 1] = tmp;\n            }\n        }\n    }\n    cout << "Done sorting!" << endl;\n    return 0;\n}`
@@ -639,6 +642,7 @@ function initCodeTracer() {
                 <option value="twoSum">Two Sum</option>
                 <option value="recursion">Factorial / Loop</option>
                 <option value="bubbleSort">Bubble Sort</option>
+                <option value="custom">Add Code (Custom)</option>
             </select>
         </label>
         <button class="btn btn-small" id="runTraceBtn" onclick="runCodeTrace()"><i class="fas fa-bolt"></i> Visualize Execution</button>
