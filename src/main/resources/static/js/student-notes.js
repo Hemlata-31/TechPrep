@@ -116,14 +116,16 @@ async function openPdf(id, url, fileName, download) {
 }
 
 function switchNotesTab(tab) {
-    const isGuides = tab === 'guides';
-    document.getElementById('guidesPane').style.display = isGuides ? 'block' : 'none';
-    document.getElementById('myNotesPane').style.display = isGuides ? 'none' : 'block';
-    document.getElementById('tabGuidesBtn').classList.toggle('active', isGuides);
-    document.getElementById('tabMyNotesBtn').classList.toggle('active', !isGuides);
-    if (!isGuides && !personalNotesLoaded) {
-        loadPersonalNotes();
-    }
+    document.getElementById('guidesPane').style.display = tab === 'guides' ? 'block' : 'none';
+    document.getElementById('flashcardsPane').style.display = tab === 'flashcards' ? 'block' : 'none';
+    document.getElementById('myNotesPane').style.display = tab === 'myNotes' ? 'block' : 'none';
+
+    document.getElementById('tabGuidesBtn').classList.toggle('active', tab === 'guides');
+    document.getElementById('tabFlashcardsBtn').classList.toggle('active', tab === 'flashcards');
+    document.getElementById('tabMyNotesBtn').classList.toggle('active', tab === 'myNotes');
+
+    if (tab === 'flashcards') filterFlashcards();
+    if (tab === 'myNotes' && !personalNotesLoaded) loadPersonalNotes();
 }
 
 async function loadPersonalNotes() {
@@ -177,5 +179,108 @@ function escapeHtml(str) {
 
 function escapeAttr(str) {
     return String(str ?? '').replace(/'/g, "\\'");
+}
+
+// ─────────────────────────────────────────────
+// QUICK FORMULA FLASHCARDS (FLIP & REVISE)
+// ─────────────────────────────────────────────
+const FLASHCARDS = [
+    { id: 1, cat: 'Aptitude', front: 'Successive % change of a% and b%', back: 'Net % = a + b + (a × b) / 100\nIf +x% and -x%: always a LOSS of (x² / 100)%', ex: 'Ex: +20% then -20% => 20 - 20 - 4 = -4% (4% loss)' },
+    { id: 2, cat: 'Aptitude', front: 'Price rises by R% — how much % must consumption drop to keep budget same?', back: 'Reduction % = [R / (100 + R)] × 100', ex: 'Ex: Sugar rises 25% => (25 / 125) × 100 = 20% reduction' },
+    { id: 3, cat: 'Aptitude', front: 'Key Fraction-to-Percentage Shortcuts', back: '1/6 = 16.67% | 1/7 = 14.28% | 1/8 = 12.5%\n1/9 = 11.11% | 1/11 = 9.09% | 3/8 = 37.5%', ex: 'Tip: 37.5% of 64 = (3/8) × 64 = 24' },
+    { id: 4, cat: 'Aptitude', front: 'How many trailing zeroes are in n! (factorial)?', back: 'Zeroes = floor(n/5) + floor(n/25) + floor(n/125) + ...', ex: 'Ex: 100! => 20 + 4 = 24 trailing zeroes' },
+    { id: 5, cat: 'Aptitude', front: 'Divisibility rule for 11', back: '|(Sum of odd-place digits) - (Sum of even-place digits)| must be 0 or divisible by 11.', ex: 'Ex: 1331 => (1+3) - (3+1) = 0 (Divisible by 11)' },
+    { id: 6, cat: 'Aptitude', front: 'HCF and LCM relation & Fractions rule', back: 'HCF(a,b) × LCM(a,b) = a × b\nHCF(fractions) = HCF(num) / LCM(den)', ex: 'LCM(fractions) = LCM(num) / HCF(den)' },
+    { id: 7, cat: 'Aptitude', front: 'Dishonest Dealer using false weight', back: 'Gain % = ((True Weight - Used Weight) / Used Weight) × 100', ex: 'Ex: Uses 800g for 1kg => (200/800)×100 = 25%' },
+    { id: 8, cat: 'Aptitude', front: 'CP to MP ratio with Discount D% and Profit P%', back: 'CP / MP = (100 - D%) / (100 + P%)', ex: 'Saves 2 steps in Marked Price problems!' },
+    { id: 9, cat: 'Aptitude', front: 'Average Speed for two equal distances at speeds x and y', back: 'Average Speed = (2 × x × y) / (x + y)\nkm/h → m/s: multiply by 5/18', ex: 'Ex: 40 km/h & 60 km/h => 4800 / 100 = 48 km/h' },
+    { id: 10, cat: 'Aptitude', front: 'Boats & Streams Formulas', back: 'Downstream (D) = B + S | Upstream (U) = B - S\nBoat speed B = (D + U)/2 | Stream S = (D - U)/2', ex: 'Ex: Down=15, Up=5 => Stream = (15-5)/2 = 5 km/h' },
+    { id: 11, cat: 'Aptitude', front: 'Time & Work: A takes x days, B takes y days. Together?', back: 'Together = (x × y) / (x + y) days\nChain Rule: (M1 × D1 × H1) / W1 = (M2 × D2 × H2) / W2', ex: 'Ex: 10 & 15 days => 150 / 25 = 6 days' },
+    { id: 12, cat: 'DBMS & SQL', front: 'ACID Properties in DBMS', back: 'Atomicity (All or nothing) | Consistency (Valid state)\nIsolation (Concurrent txns) | Durability (Persisted after commit)', ex: 'Core SQL interview staple!' },
+    { id: 13, cat: 'DBMS & SQL', front: '1NF, 2NF, 3NF, and BCNF in 1 line each', back: '1NF: Atomic values | 2NF: No partial dependency\n3NF: No transitive dependency | BCNF: Every determinant is a Super Key', ex: 'Higher NF reduces redundancy & anomalies.' },
+    { id: 14, cat: 'DBMS & SQL', front: 'WHERE vs HAVING in SQL', back: 'WHERE filters individual rows BEFORE GROUP BY.\nHAVING filters aggregated groups AFTER GROUP BY.', ex: 'Ex: SELECT dept, COUNT(*) FROM emp GROUP BY dept HAVING COUNT(*) > 5;' },
+    { id: 15, cat: 'DBMS & SQL', front: 'DELETE vs TRUNCATE vs DROP', back: 'DELETE: DML, row-by-row, rollbackable.\nTRUNCATE: DDL, removes all rows fast, keeps schema.\nDROP: DDL, removes table + schema completely.', ex: 'Remember: DROP deletes the whole table!' },
+    { id: 16, cat: 'OS & OOPs', front: '4 Coffman Conditions for Deadlock', back: '1. Mutual Exclusion  2. Hold & Wait\n3. No Preemption     4. Circular Wait', ex: 'Breaking any ONE condition prevents deadlock.' },
+    { id: 17, cat: 'OS & OOPs', front: 'Process vs Thread', back: 'Process: Independent memory space, heavy context switch.\nThread: Shares heap/code of its process, lightweight.', ex: 'Threads communicate faster via shared memory.' },
+    { id: 18, cat: 'OS & OOPs', front: '== vs .equals() in Java', back: '== compares memory references (addresses) for objects.\n.equals() compares actual content/values.', ex: 'new String("a") == new String("a") is false, .equals() is true!' },
+    { id: 19, cat: 'DSA', front: 'Must-Know Time Complexities', back: 'HashMap lookup: O(1) avg | Binary Search: O(log n)\nTwo Pointers / Kadane: O(n) | Merge Sort: O(n log n)', ex: 'Nested loops on n=10^5 => O(n²) TLE!' },
+    { id: 20, cat: 'DSA', front: 'Which Traversal gives Sorted Output in a BST?', back: 'Inorder Traversal (Left → Root → Right)', ex: 'BFS uses Queue; DFS / Recursion uses Stack.' }
+];
+
+const FC_STATE_KEY = 'techprep_flashcard_state_v1';
+let fcFiltered = [...FLASHCARDS];
+let fcIndex = 0;
+
+function getFcState() {
+    try { return JSON.parse(localStorage.getItem(FC_STATE_KEY) || '{}'); }
+    catch { return {}; }
+}
+
+function filterFlashcards() {
+    const cat = document.getElementById('fcCatFilter').value;
+    const reviewOnly = document.getElementById('fcReviewOnly').checked;
+    const state = getFcState();
+
+    fcFiltered = FLASHCARDS.filter(c => {
+        const matchCat = !cat || c.cat === cat;
+        const matchRev = !reviewOnly || state[c.id] !== 'gotit';
+        return matchCat && matchRev;
+    });
+    fcIndex = 0;
+    renderFlashcard();
+}
+
+function renderFlashcard() {
+    const state = getFcState();
+    const mastered = FLASHCARDS.filter(c => state[c.id] === 'gotit').length;
+    document.getElementById('fcProgressText').textContent = `Mastered: ${mastered} / ${FLASHCARDS.length}`;
+
+    const cardEl = document.getElementById('fcCard');
+    cardEl.classList.remove('flipped');
+
+    if (fcFiltered.length === 0) {
+        document.getElementById('fcCounter').textContent = '0 / 0';
+        document.getElementById('fcCatBadge').textContent = 'Done';
+        document.getElementById('fcFrontText').textContent = 'All cards in this filter are mastered!';
+        document.getElementById('fcBackText').textContent = 'Uncheck "Review Again Only" or click Reset to revise again.';
+        document.getElementById('fcExampleText').textContent = '';
+        return;
+    }
+
+    const c = fcFiltered[fcIndex];
+    document.getElementById('fcCounter').textContent = `${fcIndex + 1} / ${fcFiltered.length}`;
+    document.getElementById('fcCatBadge').textContent = c.cat + (state[c.id] === 'gotit' ? ' · ✓ Mastered' : '');
+    document.getElementById('fcFrontText').textContent = c.front;
+    document.getElementById('fcBackText').textContent = c.back;
+    document.getElementById('fcExampleText').textContent = c.ex || '';
+}
+
+function flipFlashcard() {
+    document.getElementById('fcCard').classList.toggle('flipped');
+}
+
+function moveFlashcard(dir) {
+    if (fcFiltered.length === 0) return;
+    fcIndex = (fcIndex + dir + fcFiltered.length) % fcFiltered.length;
+    renderFlashcard();
+}
+
+function markFlashcard(status) {
+    if (fcFiltered.length === 0) return;
+    const c = fcFiltered[fcIndex];
+    const state = getFcState();
+    state[c.id] = status;
+    localStorage.setItem(FC_STATE_KEY, JSON.stringify(state));
+
+    if (document.getElementById('fcReviewOnly').checked && status === 'gotit') {
+        filterFlashcards();
+    } else {
+        moveFlashcard(1);
+    }
+}
+
+function resetFlashcards() {
+    localStorage.removeItem(FC_STATE_KEY);
+    filterFlashcards();
 }
 

@@ -45,6 +45,31 @@
             border-radius: 8px; border: 1px solid var(--border); background: var(--input-bg);
             color: var(--text-primary); font-family: inherit; font-size: 0.92rem; resize: vertical;
         }
+
+        /* Quick Formula Flashcards */
+        .fc-wrap { max-width: 680px; margin: 0 auto; }
+        .fc-scene { perspective: 1000px; height: 270px; cursor: pointer; margin: 1.25rem 0; }
+        .fc-card {
+            width: 100%; height: 100%; position: relative;
+            transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(.4,.2,.2,1);
+        }
+        .fc-card.flipped { transform: rotateY(180deg); }
+        .fc-face {
+            position: absolute; inset: 0; backface-visibility: hidden;
+            border-radius: 16px; border: 1.5px solid var(--border);
+            background: var(--bg-card); box-shadow: var(--shadow-hover);
+            padding: 2rem; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; text-align: center;
+        }
+        .fc-back {
+            transform: rotateY(180deg);
+            border-color: var(--primary);
+            background: var(--bg-card);
+        }
+        .fc-actions {
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 0.75rem; flex-wrap: wrap;
+        }
     </style>
 </head>
 <body>
@@ -71,6 +96,9 @@
                 <button class="notes-tab active" id="tabGuidesBtn" onclick="switchNotesTab('guides')">
                     <i class="fas fa-file-pdf"></i> Formula &amp; Study PDFs
                 </button>
+                <button class="notes-tab" id="tabFlashcardsBtn" onclick="switchNotesTab('flashcards')">
+                    <i class="fas fa-clone"></i> Quick Flashcards
+                </button>
                 <button class="notes-tab" id="tabMyNotesBtn" onclick="switchNotesTab('myNotes')">
                     <i class="fas fa-sticky-note"></i> My Practice Notes
                 </button>
@@ -89,7 +117,62 @@
                 </div>
             </div>
 
-            <!-- Tab 2: Personal Topic Notes -->
+            <!-- Tab 2: Quick Formula Flashcards -->
+            <div id="flashcardsPane" style="display:none;">
+                <div class="fc-wrap">
+                    <div class="filter-row" style="justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+                        <div style="display:flex; gap:0.65rem; flex-wrap:wrap; align-items:center;">
+                            <select id="fcCatFilter" onchange="filterFlashcards()">
+                                <option value="">All Topics</option>
+                                <option value="Aptitude">Aptitude</option>
+                                <option value="DBMS & SQL">DBMS &amp; SQL</option>
+                                <option value="OS & OOPs">OS &amp; OOPs</option>
+                                <option value="DSA">DSA</option>
+                            </select>
+                            <label style="font-size:0.85rem; color:var(--text-secondary); cursor:pointer; display:flex; align-items:center; gap:5px;">
+                                <input type="checkbox" id="fcReviewOnly" onchange="filterFlashcards()"> Review Again Only
+                            </label>
+                        </div>
+                        <div style="display:flex; gap:0.75rem; align-items:center;">
+                            <span id="fcProgressText" style="font-weight:700; font-size:0.88rem; color:var(--primary);"></span>
+                            <button class="btn btn-outline btn-small" onclick="resetFlashcards()" title="Reset mastery"><i class="fas fa-undo"></i> Reset</button>
+                        </div>
+                    </div>
+
+                    <div class="fc-scene" onclick="flipFlashcard()">
+                        <div class="fc-card" id="fcCard">
+                            <div class="fc-face fc-front">
+                                <span class="cat-badge" id="fcCatBadge">Topic</span>
+                                <h3 id="fcFrontText" style="font-size:1.25rem; line-height:1.5; margin:0.5rem 0;"></h3>
+                                <span style="font-size:0.8rem; color:var(--text-secondary); margin-top:0.75rem;"><i class="fas fa-sync-alt"></i> Click card to reveal formula / answer</span>
+                            </div>
+                            <div class="fc-face fc-back">
+                                <span class="cat-badge" style="background:rgba(16,185,129,0.16); color:#10b981;">Formula &amp; Shortcut</span>
+                                <div id="fcBackText" style="font-size:1.05rem; font-weight:600; line-height:1.6; white-space:pre-line;"></div>
+                                <div id="fcExampleText" style="font-size:0.84rem; color:var(--text-secondary); margin-top:0.75rem;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="fc-actions">
+                        <div style="display:flex; gap:0.5rem;">
+                            <button class="btn btn-outline btn-small" onclick="moveFlashcard(-1)"><i class="fas fa-chevron-left"></i> Prev</button>
+                            <span id="fcCounter" style="align-self:center; font-size:0.88rem; font-weight:600; color:var(--text-secondary);">1 / 20</span>
+                            <button class="btn btn-outline btn-small" onclick="moveFlashcard(1)">Next <i class="fas fa-chevron-right"></i></button>
+                        </div>
+                        <div style="display:flex; gap:0.6rem;">
+                            <button class="btn btn-outline btn-small" style="border-color:#f59e0b; color:#d97706;" onclick="markFlashcard('review')">
+                                <i class="fas fa-redo"></i> Review Again
+                            </button>
+                            <button class="btn btn-small" style="background:#10b981; border-color:#10b981;" onclick="markFlashcard('gotit')">
+                                <i class="fas fa-check"></i> Got It
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 3: Personal Topic Notes -->
             <div id="myNotesPane" style="display:none;">
                 <div id="myNotesContainer">
                     <p style="color:var(--text-secondary);">Loading your personal notes...</p>
