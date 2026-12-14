@@ -204,7 +204,17 @@ const FLASHCARDS = [
     { id: 17, cat: 'OS & OOPs', front: 'Process vs Thread', back: 'Process: Independent memory space, heavy context switch.\nThread: Shares heap/code of its process, lightweight.', ex: 'Threads communicate faster via shared memory.' },
     { id: 18, cat: 'OS & OOPs', front: '== vs .equals() in Java', back: '== compares memory references (addresses) for objects.\n.equals() compares actual content/values.', ex: 'new String("a") == new String("a") is false, .equals() is true!' },
     { id: 19, cat: 'DSA', front: 'Must-Know Time Complexities', back: 'HashMap lookup: O(1) avg | Binary Search: O(log n)\nTwo Pointers / Kadane: O(n) | Merge Sort: O(n log n)', ex: 'Nested loops on n=10^5 => O(n²) TLE!' },
-    { id: 20, cat: 'DSA', front: 'Which Traversal gives Sorted Output in a BST?', back: 'Inorder Traversal (Left → Root → Right)', ex: 'BFS uses Queue; DFS / Recursion uses Stack.' }
+    { id: 20, cat: 'DSA', front: 'Which Traversal gives Sorted Output in a BST?', back: 'Inorder Traversal (Left → Root → Right)', ex: 'BFS uses Queue; DFS / Recursion uses Stack.' },
+    { id: 21, cat: 'Reasoning', front: 'Shadow Direction Rule (Morning vs Evening)', back: 'Morning (Sun in East) → Shadow falls WEST\nEvening (Sun in West) → Shadow falls EAST', ex: 'If shadow is to your right in morning, you face SOUTH.' },
+    { id: 22, cat: 'Reasoning', front: 'Rank in a Row Formula', back: 'Total = Left Rank + Right Rank - 1\nRight Rank = Total - Left Rank + 1', ex: 'Ex: 40 students, 12th from left => 40 - 12 + 1 = 29th from right.' },
+    { id: 23, cat: 'Reasoning', front: 'Clock Angle Between Hour & Minute Hand', back: 'Angle = |30H - (11/2)M| degrees', ex: 'Ex: At 3:30 => |90 - 165| = 75°' },
+    { id: 24, cat: 'Reasoning', front: 'Syllogism Either-Or Complementary Conditions', back: '1. Both conclusions must be individually false.\n2. Same subject & predicate.\n3. Complementary pair: Some + No OR All + Some Not.', ex: 'Check all 3 before marking Either I or II!' },
+    { id: 25, cat: 'Aptitude', front: 'Simple Interest Doubling / N-Times Shortcut', back: 'Time for N times = (N - 1) × (Time to double)', ex: 'Ex: Doubles in 8 yrs => 4 times in (4-1)×8 = 24 years.' },
+    { id: 26, cat: 'CN', front: 'TCP vs UDP (Transport Layer)', back: 'TCP: Connection-oriented, 3-way handshake, reliable, ordered.\nUDP: Connectionless, fast, no guarantee (video/DNS).', ex: 'HTTP, HTTPS, FTP use TCP.' },
+    { id: 27, cat: 'CN', front: '7 Layers of OSI Model (Bottom to Top)', back: '1. Physical  2. Data Link  3. Network (IP)\n4. Transport (TCP/UDP)  5. Session  6. Presentation  7. Application', ex: 'Mnemonic: Please Do Not Throw Sausage Pizza Away' },
+    { id: 28, cat: 'CN', front: 'Common Port Numbers to Remember', back: 'HTTP: 80 | HTTPS: 443 | SSH: 22 | FTP: 21\nDNS: 53 | MySQL: 3306', ex: 'Frequently asked in Accenture, Wipro, and TCS!' },
+    { id: 29, cat: 'OS & OOPs', front: 'Virtual Memory & Paging vs Thrashing', back: 'Paging eliminates external fragmentation.\nThrashing occurs when CPU spends more time swapping pages than executing.', ex: 'LRU (Least Recently Used) is a common page replacement policy.' },
+    { id: 30, cat: 'DSA', front: 'Prefix Sum + HashMap Pattern', back: 'Store count of seen prefix sums: map[0] = 1.\nSubarrays ending at i with sum k = map[currSum - k].', ex: 'Solves Subarray Sum Equals K in O(n) even with negatives!' }
 ];
 
 const FC_STATE_KEY = 'techprep_flashcard_state_v1';

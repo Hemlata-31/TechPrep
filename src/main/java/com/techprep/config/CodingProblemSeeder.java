@@ -44,6 +44,11 @@ public class CodingProblemSeeder implements CommandLineRunner {
         seedSearchRotatedSortedArray();
         seedMajorityElement();
         seedTrappingRainWater();
+        seedMissingNumber();
+        seedSingleNumber();
+        seedJumpGame();
+        seedFirstAndLastPosition();
+        seedSubarraySumEqualsK();
     }
 
     private void saveProblem(CodingProblem problem, List<CodingTestCase> cases) {
@@ -1491,6 +1496,358 @@ public class CodingProblemSeeder implements CommandLineRunner {
                         tc("12\n0 1 0 2 1 0 1 3 2 1 2 1", "6", "height = [0,1,0,2,1,0,1,3,2,1,2,1]", "6 units of rain water are trapped.", true),
                         tc("6\n4 2 0 3 2 5", "9", "height = [4,2,0,3,2,5]", "9 units of rain water are trapped.", true),
                         tc("3\n3 0 2", "2", null, null, false)
+                ));
+    }
+
+    private void seedMissingNumber() {
+        saveProblem(CodingProblem.builder()
+                .title("21. Missing Number")
+                .slug("missing-number")
+                .difficulty(Difficulty.EASY)
+                .categoryTag("Math")
+                .description("""
+                        Given an array `nums` containing `n` distinct numbers in the range `[0, n]`, return the only number in the range that is missing from the array.""")
+                .constraintsText("n == nums.length\n1 <= n <= 10^4\n0 <= nums[i] <= n")
+                .starterCodeJava("""
+                        class Solution {
+                            public int missingNumber(int[] nums) {
+                                // Write your code here
+                                return 0;
+                            }
+                        }""")
+                .starterCodePython("""
+                        class Solution:
+                            def missingNumber(self, nums: List[int]) -> int:
+                                # Write your code here
+                                pass""")
+                .starterCodeCpp("""
+                        class Solution {
+                        public:
+                            int missingNumber(vector<int>& nums) {
+                                // Write your code here
+                                return 0;
+                            }
+                        };""")
+                .driverCodeJava("""
+                        import java.util.*;
+                        // {{SOLUTION}}
+                        public class Main {
+                            public static void main(String[] args) {
+                                Scanner sc = new Scanner(System.in);
+                                int n = sc.nextInt();
+                                int[] nums = new int[n];
+                                for (int i = 0; i < n; i++) nums[i] = sc.nextInt();
+                                System.out.println(new Solution().missingNumber(nums));
+                            }
+                        }""")
+                .driverCodePython("""
+                        from typing import List
+                        import sys
+                        # {{SOLUTION}}
+                        if __name__ == "__main__":
+                            data = list(map(int, sys.stdin.read().split()))
+                            print(Solution().missingNumber(data[1:1+data[0]]))""")
+                .driverCodeCpp("""
+                        #include <bits/stdc++.h>
+                        using namespace std;
+                        // {{SOLUTION}}
+                        int main() {
+                            int n; cin >> n;
+                            vector<int> nums(n);
+                            for (int i = 0; i < n; i++) cin >> nums[i];
+                            cout << Solution().missingNumber(nums) << endl;
+                            return 0;
+                        }""")
+                .build(),
+                List.of(
+                        tc("3\n3 0 1", "2", "nums = [3,0,1]", "n = 3, so range is [0,3]. 2 is missing.", true),
+                        tc("2\n0 1", "2", "nums = [0,1]", "n = 2, so 2 is missing.", true),
+                        tc("9\n9 6 4 2 3 5 7 0 1", "8", null, null, false)
+                ));
+    }
+
+    private void seedSingleNumber() {
+        saveProblem(CodingProblem.builder()
+                .title("22. Single Number")
+                .slug("single-number")
+                .difficulty(Difficulty.EASY)
+                .categoryTag("Bit Manipulation")
+                .description("""
+                        Given a non-empty array of integers `nums`, every element appears **twice** except for one. Find that single one.
+
+                        You must implement a solution with a linear runtime complexity `O(n)` and use only constant extra space `O(1)`.""")
+                .constraintsText("1 <= nums.length <= 3 * 10^4")
+                .starterCodeJava("""
+                        class Solution {
+                            public int singleNumber(int[] nums) {
+                                // Hint: Use XOR
+                                return 0;
+                            }
+                        }""")
+                .starterCodePython("""
+                        class Solution:
+                            def singleNumber(self, nums: List[int]) -> int:
+                                # Hint: Use XOR
+                                pass""")
+                .starterCodeCpp("""
+                        class Solution {
+                        public:
+                            int singleNumber(vector<int>& nums) {
+                                // Hint: Use XOR
+                                return 0;
+                            }
+                        };""")
+                .driverCodeJava("""
+                        import java.util.*;
+                        // {{SOLUTION}}
+                        public class Main {
+                            public static void main(String[] args) {
+                                Scanner sc = new Scanner(System.in);
+                                int n = sc.nextInt();
+                                int[] nums = new int[n];
+                                for (int i = 0; i < n; i++) nums[i] = sc.nextInt();
+                                System.out.println(new Solution().singleNumber(nums));
+                            }
+                        }""")
+                .driverCodePython("""
+                        from typing import List
+                        import sys
+                        # {{SOLUTION}}
+                        if __name__ == "__main__":
+                            data = list(map(int, sys.stdin.read().split()))
+                            print(Solution().singleNumber(data[1:1+data[0]]))""")
+                .driverCodeCpp("""
+                        #include <bits/stdc++.h>
+                        using namespace std;
+                        // {{SOLUTION}}
+                        int main() {
+                            int n; cin >> n;
+                            vector<int> nums(n);
+                            for (int i = 0; i < n; i++) cin >> nums[i];
+                            cout << Solution().singleNumber(nums) << endl;
+                            return 0;
+                        }""")
+                .build(),
+                List.of(
+                        tc("3\n2 2 1", "1", "nums = [2,2,1]", "2 ^ 2 ^ 1 = 1.", true),
+                        tc("5\n4 1 2 1 2", "4", "nums = [4,1,2,1,2]", "4 appears once.", true),
+                        tc("1\n7", "7", null, null, false)
+                ));
+    }
+
+    private void seedJumpGame() {
+        saveProblem(CodingProblem.builder()
+                .title("23. Jump Game")
+                .slug("jump-game")
+                .difficulty(Difficulty.MEDIUM)
+                .categoryTag("Greedy")
+                .description("""
+                        You are given an integer array `nums`. You are initially positioned at the array's **first index**, and each element in the array represents your maximum jump length at that position.
+
+                        Return `true` if you can reach the last index, or `false` otherwise.""")
+                .constraintsText("1 <= nums.length <= 10^4\n0 <= nums[i] <= 10^5")
+                .starterCodeJava("""
+                        class Solution {
+                            public boolean canJump(int[] nums) {
+                                // Write your code here
+                                return false;
+                            }
+                        }""")
+                .starterCodePython("""
+                        class Solution:
+                            def canJump(self, nums: List[int]) -> bool:
+                                # Write your code here
+                                pass""")
+                .starterCodeCpp("""
+                        class Solution {
+                        public:
+                            bool canJump(vector<int>& nums) {
+                                // Write your code here
+                                return false;
+                            }
+                        };""")
+                .driverCodeJava("""
+                        import java.util.*;
+                        // {{SOLUTION}}
+                        public class Main {
+                            public static void main(String[] args) {
+                                Scanner sc = new Scanner(System.in);
+                                int n = sc.nextInt();
+                                int[] nums = new int[n];
+                                for (int i = 0; i < n; i++) nums[i] = sc.nextInt();
+                                System.out.println(new Solution().canJump(nums));
+                            }
+                        }""")
+                .driverCodePython("""
+                        from typing import List
+                        import sys
+                        # {{SOLUTION}}
+                        if __name__ == "__main__":
+                            data = list(map(int, sys.stdin.read().split()))
+                            print("true" if Solution().canJump(data[1:1+data[0]]) else "false")""")
+                .driverCodeCpp("""
+                        #include <bits/stdc++.h>
+                        using namespace std;
+                        // {{SOLUTION}}
+                        int main() {
+                            int n; cin >> n;
+                            vector<int> nums(n);
+                            for (int i = 0; i < n; i++) cin >> nums[i];
+                            cout << (Solution().canJump(nums) ? "true" : "false") << endl;
+                            return 0;
+                        }""")
+                .build(),
+                List.of(
+                        tc("5\n2 3 1 1 4", "true", "nums = [2,3,1,1,4]", "Jump 1 step to index 1, then 3 steps to the last index.", true),
+                        tc("5\n3 2 1 0 4", "false", "nums = [3,2,1,0,4]", "Always gets stuck at index 3 (value 0).", true),
+                        tc("1\n0", "true", null, null, false)
+                ));
+    }
+
+    private void seedFirstAndLastPosition() {
+        saveProblem(CodingProblem.builder()
+                .title("24. First and Last Position in Sorted Array")
+                .slug("find-first-and-last-position-of-element-in-sorted-array")
+                .difficulty(Difficulty.MEDIUM)
+                .categoryTag("Binary Search")
+                .description("""
+                        Given an array of integers `nums` sorted in non-decreasing order, find the starting and ending position of a given `target` value.
+
+                        If `target` is not found in the array, return `[-1, -1]`. You must write an algorithm with `O(log n)` runtime complexity.""")
+                .constraintsText("0 <= nums.length <= 10^5")
+                .starterCodeJava("""
+                        class Solution {
+                            public int[] searchRange(int[] nums, int target) {
+                                // Write your code here
+                                return new int[]{-1, -1};
+                            }
+                        }""")
+                .starterCodePython("""
+                        class Solution:
+                            def searchRange(self, nums: List[int], target: int) -> List[int]:
+                                # Write your code here
+                                pass""")
+                .starterCodeCpp("""
+                        class Solution {
+                        public:
+                            vector<int> searchRange(vector<int>& nums, int target) {
+                                // Write your code here
+                                return {-1, -1};
+                            }
+                        };""")
+                .driverCodeJava("""
+                        import java.util.*;
+                        // {{SOLUTION}}
+                        public class Main {
+                            public static void main(String[] args) {
+                                Scanner sc = new Scanner(System.in);
+                                int n = sc.nextInt();
+                                int[] nums = new int[n];
+                                for (int i = 0; i < n; i++) nums[i] = sc.nextInt();
+                                int target = sc.nextInt();
+                                int[] res = new Solution().searchRange(nums, target);
+                                System.out.println(res[0] + " " + res[1]);
+                            }
+                        }""")
+                .driverCodePython("""
+                        from typing import List
+                        import sys
+                        # {{SOLUTION}}
+                        if __name__ == "__main__":
+                            data = list(map(int, sys.stdin.read().split()))
+                            n = data[0]
+                            res = Solution().searchRange(data[1:1+n], data[1+n])
+                            print(res[0], res[1])""")
+                .driverCodeCpp("""
+                        #include <bits/stdc++.h>
+                        using namespace std;
+                        // {{SOLUTION}}
+                        int main() {
+                            int n; cin >> n;
+                            vector<int> nums(n);
+                            for (int i = 0; i < n; i++) cin >> nums[i];
+                            int target; cin >> target;
+                            auto res = Solution().searchRange(nums, target);
+                            cout << res[0] << " " << res[1] << endl;
+                            return 0;
+                        }""")
+                .build(),
+                List.of(
+                        tc("6\n5 7 7 8 8 10\n8", "3 4", "nums = [5,7,7,8,8,10], target = 8", "8 starts at index 3 and ends at index 4.", true),
+                        tc("6\n5 7 7 8 8 10\n6", "-1 -1", "nums = [5,7,7,8,8,10], target = 6", "6 is not present.", true),
+                        tc("0\n0", "-1 -1", null, null, false)
+                ));
+    }
+
+    private void seedSubarraySumEqualsK() {
+        saveProblem(CodingProblem.builder()
+                .title("25. Subarray Sum Equals K")
+                .slug("subarray-sum-equals-k")
+                .difficulty(Difficulty.MEDIUM)
+                .categoryTag("Hash Table")
+                .description("""
+                        Given an array of integers `nums` and an integer `k`, return the total number of subarrays whose sum equals to `k`.
+
+                        A subarray is a contiguous non-empty sequence of elements within an array.""")
+                .constraintsText("1 <= nums.length <= 2 * 10^4\n-1000 <= nums[i] <= 1000")
+                .starterCodeJava("""
+                        class Solution {
+                            public int subarraySum(int[] nums, int k) {
+                                // Write your code here
+                                return 0;
+                            }
+                        }""")
+                .starterCodePython("""
+                        class Solution:
+                            def subarraySum(self, nums: List[int], k: int) -> int:
+                                # Write your code here
+                                pass""")
+                .starterCodeCpp("""
+                        class Solution {
+                        public:
+                            int subarraySum(vector<int>& nums, int k) {
+                                // Write your code here
+                                return 0;
+                            }
+                        };""")
+                .driverCodeJava("""
+                        import java.util.*;
+                        // {{SOLUTION}}
+                        public class Main {
+                            public static void main(String[] args) {
+                                Scanner sc = new Scanner(System.in);
+                                int n = sc.nextInt();
+                                int[] nums = new int[n];
+                                for (int i = 0; i < n; i++) nums[i] = sc.nextInt();
+                                int k = sc.nextInt();
+                                System.out.println(new Solution().subarraySum(nums, k));
+                            }
+                        }""")
+                .driverCodePython("""
+                        from typing import List
+                        import sys
+                        # {{SOLUTION}}
+                        if __name__ == "__main__":
+                            data = list(map(int, sys.stdin.read().split()))
+                            n = data[0]
+                            print(Solution().subarraySum(data[1:1+n], data[1+n]))""")
+                .driverCodeCpp("""
+                        #include <bits/stdc++.h>
+                        using namespace std;
+                        // {{SOLUTION}}
+                        int main() {
+                            int n; cin >> n;
+                            vector<int> nums(n);
+                            for (int i = 0; i < n; i++) cin >> nums[i];
+                            int k; cin >> k;
+                            cout << Solution().subarraySum(nums, k) << endl;
+                            return 0;
+                        }""")
+                .build(),
+                List.of(
+                        tc("3\n1 1 1\n2", "2", "nums = [1,1,1], k = 2", "[1,1] at [0..1] and [1..2].", true),
+                        tc("3\n1 2 3\n3", "2", "nums = [1,2,3], k = 3", "[1,2] and [3].", true),
+                        tc("4\n1 -1 0\n0", "3", null, null, false)
                 ));
     }
 }

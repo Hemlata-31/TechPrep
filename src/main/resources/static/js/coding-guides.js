@@ -198,5 +198,56 @@ const CODING_GUIDES = {
             "Precompute prefix leftMax[] and suffix rightMax[] arrays in O(n) — simple and clean!",
             "Or optimize to O(1) space with Two Pointers (left, right) advancing the side with the smaller max."
         ]
+    },
+    "missing-number": {
+        en: "An array of length n has numbers from 0 to n with exactly 1 missing. Find and return that missing number.",
+        hinglish: "0 se n tak ke numbers me se ek number array se gayab hai — us missing number ko dhundh kar return karo.",
+        analogy: "If 5 people should have tokens 0..4 and only 4 show up, subtract the sum of present tokens from 0+1+2+3+4!",
+        hints: [
+            "Expected sum of 0..n is n * (n + 1) / 2.",
+            "Subtract the sum of all elements in nums from expectedSum.",
+            "You can also XOR all indices 0..n with all values in nums — duplicates cancel out!"
+        ]
+    },
+    "single-number": {
+        en: "Every number in the array appears twice except one unique number. Find that unique number in O(n) time and O(1) space.",
+        hinglish: "Array me har number 2 baar aaya hai sirf ek number ko chhodkar. Wo akela number O(n) time aur O(1) space me dhundho.",
+        analogy: "Pairs cancel each other out when XORed: x ^ x = 0 and x ^ 0 = x.",
+        hints: [
+            "Don't use a HashMap — the problem asks for O(1) extra space.",
+            "Remember XOR properties: a ^ a = 0 and a ^ 0 = a.",
+            "Initialize ans = 0 and XOR every element into ans; the remaining value is your answer!"
+        ]
+    },
+    "jump-game": {
+        en: "Each nums[i] tells the max steps you can jump forward from index i. Return true if you can reach the last index, else false.",
+        hinglish: "Har index i par nums[i] batata hai ki wahan se max kitne steps aage kood sakte ho. Kya tum last index tak pahunch sakte ho?",
+        analogy: "Like hopping across stones — keep track of the farthest stone you can reach so far.",
+        hints: [
+            "Track a variable maxReach = 0 as you scan i from 0 to n - 1.",
+            "If at any index i, i > maxReach, you are stuck and can never reach i — return false.",
+            "Update maxReach = max(maxReach, i + nums[i]); if the loop finishes (or maxReach >= n-1), return true."
+        ]
+    },
+    "find-first-and-last-position-of-element-in-sorted-array": {
+        en: "In a sorted array with duplicates, find both the first index and last index of target in O(log n) time (or [-1, -1]).",
+        hinglish: "Sorted array me target ke shuru hone wala (first) aur khatam hone wala (last) index O(log n) me dhundho.",
+        analogy: "Run Binary Search twice: once biased left to find the first occurrence, and once biased right to find the last!",
+        hints: [
+            "A single standard Binary Search stops at any copy of target — you need the leftmost and rightmost copies.",
+            "When nums[mid] == target, record ans = mid, then keep searching left (right = mid - 1) for first index.",
+            "Do a second Binary Search where on nums[mid] == target you record ans = mid and keep searching right (left = mid + 1)."
+        ]
+    },
+    "subarray-sum-equals-k": {
+        en: "Count how many continuous subarrays add up to k (numbers can be negative, zero, or positive).",
+        hinglish: "Batao array me aise kitne lagatar hisse (subarrays) hain jinka total sum k ke barabar hai.",
+        analogy: "If your running prefix sum is S, and earlier you saw prefix sum (S - k) 2 times, there are 2 subarrays ending here with sum k!",
+        hints: [
+            "Sliding Window fails when negative numbers exist — use Prefix Sum + HashMap.",
+            "Store how many times each prefixSum has appeared: map.put(0, 1) initially.",
+            "At each num: sum += num; count += map.getOrDefault(sum - k, 0); map.put(sum, map.getOrDefault(sum, 0) + 1)."
+        ]
     }
 };
+
