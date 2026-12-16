@@ -2,13 +2,15 @@
 
 <div align="center">
 
-**A comprehensive placement preparation platform for engineering students**
+**A full-stack placement & DSA preparation platform for engineering students**
+
+🌐 **Live Demo:** [https://techprep-5wdi.onrender.com](https://techprep-5wdi.onrender.com)
 
 ![Java](https://img.shields.io/badge/Java-17-orange?style=flat-square&logo=java)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.1.5-brightgreen?style=flat-square&logo=springboot)
-![MySQL](https://img.shields.io/badge/MySQL-8.0-blue?style=flat-square&logo=mysql)
+![MySQL](https://img.shields.io/badge/MySQL%20%2F%20TiDB-8.0-blue?style=flat-square&logo=mysql)
 ![Spring Security](https://img.shields.io/badge/Spring%20Security-JWT-green?style=flat-square&logo=springsecurity)
-![Gemini AI](https://img.shields.io/badge/AI-Google%20Gemini-purple?style=flat-square&logo=google)
+![Docker](https://img.shields.io/badge/Docker-Render-2496ED?style=flat-square&logo=docker)
 ![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)
 
 </div>
@@ -26,18 +28,18 @@
 | Feature | Description |
 |---|---|
 | 🔐 **Secure Authentication** | JWT-based login & registration with BCrypt password hashing |
-| 📅 **Daily Challenge** | Fresh Question of the Day with streak multiplier, live success rate, and countdown timer |
+| 💻 **DSA Coding Arena** | 25 LeetCode-style problems with Monaco Editor, live Java/Python/C++ execution (Judge0 CE), **English/Hinglish** breakdowns & 3-level hints |
+| 🧩 **Algorithm & Code Visualizer** | Interactive visualizers (Binary Search, Two Pointers, Kadane's, Bubble Sort, Sliding Window, BST, Train Simulator) + step-by-step **Code Tracer** (Python, Java, C++) with saved presets |
+| 🏢 **Company-Wise Prep** | 75 real previous-year placement questions across **TCS, Accenture, Infosys, Wipro, and Capgemini** |
+| 📖 **Study Notes & Flashcards** | 10 downloadable formula PDFs (Aptitude, Reasoning, Verbal, DBMS/SQL, OS/OOPs, DSA), personal topic notes, and **30 Quick Formula Flashcards** |
+| 🔁 **Mistake Journal** | Auto-collects wrong answers from Practice & Mock Tests with an interactive retry quiz |
+| 📅 **Daily Challenge & Streaks** | Fresh Question of the Day with bonus points, daily goal tracking, and confetti |
+| ⏱️ **Timed Practice & Notes** | Per-question countdown timer with auto-submit and auto-saved sticky notes per topic |
 | 📚 **Organized Question Bank** | 3-level hierarchy: Category → SubCategory → Topic (15+ questions per topic) |
-| 🎯 **Practice Sessions** | Topic-wise practice with difficulty selection, shuffle, streak tracking |
-| 📝 **Mock Tests** | Timed tests auto-built from the question bank with instant evaluation |
-| 📊 **Performance Engine** | Classifies topics as Strong / Weak / Improving / Declining with recommendations |
-| 📈 **Progress Dashboard** | Overall accuracy, streak, daily goal, and weak topic highlights |
-| 🏆 **Leaderboard** | Overall / Weekly / Monthly rankings across all students |
-| 🔖 **Bookmarks** | Save questions for later revision |
-| 📜 **Practice History** | Full history of all past practice sessions with review |
-| 🤖 **AI Integration** | Gemini AI explains any question + generates new MCQs for admins |
-| 👨‍💼 **Admin Panel** | Manage categories, subcategories, topics, questions, and mock tests |
-| 🌙 **Dark Mode** | Theme toggle across all pages |
+| 📝 **Mock Tests & Leaderboard** | Timed full-length mock tests and Overall / Weekly / Monthly rankings |
+| 📊 **Chart.js Analytics** | Visual accuracy donut, difficulty bar chart, category mastery, and score timeline |
+| 👨‍💼 **Admin Panel & Uploader** | Manage categories, tests, AI generator, and upload Study PDFs & DSA Coding Problems |
+| 🎨 **4 Color Themes** | Top-bar theme switcher: *Crisp Light*, *Midnight Slate*, *Warm Sand*, and *Ocean Blue* |
 
 ---
 
@@ -102,112 +104,6 @@
          ┌─────────────┐     ┌──────────────────┐
          │    MySQL    │     │  Google Gemini AI │
          └─────────────┘     └──────────────────┘
-```
-
----
-
-## 📂 Project Structure
-
-```
-TechPrep/
-│
-├── src/main/java/com/techprep/
-│   ├── config/              # Security config, data seeders
-│   │   ├── SecurityConfig.java
-│   │   ├── DataInitializer.java
-│   │   ├── QuestionBankSeeder.java
-│   │   ├── QuestionTopUpSeeder.java
-│   │   ├── AptitudeTopUp.java
-│   │   ├── ReasoningTopUp.java
-│   │   ├── TechnicalTopUpPart1.java
-│   │   ├── TechnicalTopUpPart2.java
-│   │   └── VerbalAndCommTopUp.java
-│   │
-│   ├── controller/          # REST API controllers
-│   │   ├── AuthController.java
-│   │   ├── CategoryController.java
-│   │   ├── SubCategoryController.java
-│   │   ├── TopicController.java
-│   │   ├── QuestionController.java
-│   │   ├── PracticeController.java
-│   │   ├── TestController.java
-│   │   ├── TestAttemptController.java
-│   │   ├── ProgressController.java
-│   │   ├── LeaderboardController.java
-│   │   ├── PerformanceEngineController.java
-│   │   ├── SavedQuestionController.java
-│   │   ├── AIController.java
-│   │   └── UserController.java
-│   │
-│   ├── service/             # Business logic (interfaces + implementations)
-│   │   ├── impl/
-│   │   │   ├── AuthServiceImpl.java
-│   │   │   ├── PracticeServiceImpl.java
-│   │   │   ├── TestServiceImpl.java
-│   │   │   ├── PerformanceEngineServiceImpl.java
-│   │   │   ├── LeaderboardServiceImpl.java
-│   │   │   ├── ProgressServiceImpl.java
-│   │   │   ├── GeminiAIServiceImpl.java
-│   │   │   ├── SavedQuestionServiceImpl.java
-│   │   │   └── ...
-│   │   └── *.java (service interfaces)
-│   │
-│   ├── entity/              # JPA entities (DB tables)
-│   │   ├── User.java
-│   │   ├── Category.java
-│   │   ├── SubCategory.java
-│   │   ├── Topic.java
-│   │   ├── Question.java
-│   │   ├── PracticeSession.java
-│   │   ├── PracticeAttempt.java
-│   │   ├── TestEntity.java
-│   │   ├── TestQuestion.java
-│   │   ├── TestAttempt.java
-│   │   ├── TestQuestionAnswer.java
-│   │   ├── SavedQuestion.java
-│   │   └── ...
-│   │
-│   ├── dto/                 # Request & Response DTOs
-│   ├── repository/          # Spring Data JPA repositories
-│   ├── security/            # JWT utilities & filter
-│   │   ├── JwtUtil.java
-│   │   ├── JwtAuthenticationFilter.java
-│   │   └── CustomUserDetailsService.java
-│   └── exception/           # Global exception handling
-│       ├── GlobalExceptionHandler.java
-│       └── ResourceNotFoundException.java
-│
-├── src/main/resources/
-│   ├── static/
-│   │   ├── index.html
-│   │   ├── login.html
-│   │   ├── register.html
-│   │   ├── student/         # Student pages
-│   │   │   ├── dashboard.html
-│   │   │   ├── categories.html
-│   │   │   ├── category.html
-│   │   │   ├── subcategory.html
-│   │   │   ├── practice.html
-│   │   │   ├── result.html
-│   │   │   ├── mock-tests.html
-│   │   │   ├── exam-interface.html
-│   │   │   ├── test-result.html
-│   │   │   ├── leaderboard.html
-│   │   │   ├── progress.html
-│   │   │   ├── history.html
-│   │   │   └── saved-questions.html
-│   │   ├── admin/           # Admin pages
-│   │   │   ├── dashboard.html
-│   │   │   ├── questions.html
-│   │   │   ├── categories.html
-│   │   │   ├── tests.html
-│   │   │   └── ai-generator.html
-│   │   ├── js/              # JavaScript files
-│   │   └── css/             # Stylesheets
-│   └── application.properties  # (gitignored — not committed)
-│
-├── pom.xml
-└── README.md
 ```
 
 ---
@@ -290,6 +186,26 @@ TestEntity
 |---|---|---|---|
 | GET | `/api/daily-challenge` | Any auth user | Fetch Question of the Day & participant statistics |
 | POST | `/api/daily-challenge/submit` | Student only | Submit answer, earn bonus points, and extend streak |
+
+### DSA Coding Arena & Visualizer
+| Method | Endpoint | Access | Description |
+|---|---|---|---|
+| GET | `/api/coding/problems` | Any auth user | List all coding problems with solved status |
+| GET | `/api/coding/problems/{slug}` | Any auth user | Get problem statement, starter code & sample cases |
+| POST | `/api/coding/problems/{id}/run` | Student only | Run code against sample test cases (Judge0 CE) |
+| POST | `/api/coding/problems/{id}/submit` | Student only | Evaluate all test cases & save submission |
+| POST | `/api/admin/coding-problems` | Admin / Instructor | Publish a new DSA coding problem |
+| POST | `/api/visualizer/trace` | Any auth user | Trace Python, Java, or C++ code step-by-step |
+
+### Company Prep, Study Notes & Mistake Journal
+| Method | Endpoint | Access | Description |
+|---|---|---|---|
+| GET | `/api/company-prep/companies` | Any auth user | List TCS, Accenture, Infosys, Wipro & Capgemini tracks |
+| GET | `/api/company-prep/{companyName}` | Any auth user | Fetch real PYQs for the selected company |
+| GET | `/api/study-notes` | Any auth user | List all study guide PDFs |
+| POST | `/api/admin/study-notes` | Admin / Instructor | Upload a new study guide PDF (`multipart/form-data`) |
+| GET / PUT | `/api/notes/{topicId}` | Student only | Get or auto-save personal topic notes |
+| GET | `/api/mistakes` | Student only | Fetch missed questions across practice & mock tests |
 
 ### AI
 | Method | Endpoint | Access | Description |
@@ -426,13 +342,11 @@ The question bank is seeded automatically on startup via `QuestionTopUpSeeder`. 
 
 ## 🔮 Future Enhancements
 
+- [x] 🔥 Daily streaks and goals *(implemented)*
+- [x] ☁️ Cloud deployment *(deployed on Render + TiDB Cloud via Docker)*
+- [x] 💻 DSA Coding Arena & Step-by-Step Visualizer *(implemented)*
 - [ ] 📧 Email OTP verification
 - [ ] 🔑 Google / GitHub OAuth2 login
-- [x] 🔥 Daily streaks and goals *(implemented)*
-- [ ] 📱 Mobile-first responsive redesign
-- [ ] ☁️ Cloud deployment (AWS / Railway / Render)
-- [ ] ⚙️ CI/CD pipeline
-- [ ] 📧 Daily performance digest emails
 - [ ] 🎯 Adaptive difficulty — auto-adjust based on student performance
 
 ---
