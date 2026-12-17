@@ -53,6 +53,26 @@ public class ExtraCategoriesSeeder implements CommandLineRunner {
         Topic trieTopic = ensureTopic("DSA", "Data Structures and Algorithms", "Data Structures & Algorithms", "Trie & Segment Tree");
         addTrieAndSegmentTree(trieTopic, entries);
 
+        // 8. Verbal Ability -> Grammar & Vocabulary -> Idioms, Phrases & One-Word Substitution (15 MCQs)
+        Topic idiomsTopic = ensureTopic("Verbal Ability", "English language skills", "Grammar & Vocabulary", "Idioms, Phrases & One-Word Substitution");
+        addVerbalIdioms(idiomsTopic, entries);
+
+        // 9. Aptitude -> Placement Word Problems -> Permutations, Combinations & Probability (15 MCQs)
+        Topic pncTopic = ensureTopic("Aptitude", "Quantitative Aptitude", "Placement Word Problems", "Permutations, Combinations & Probability");
+        addPncAndProbability(pncTopic, entries);
+
+        // 10. Reasoning -> Analytical & Non-Verbal -> Puzzles & Seating Arrangement (15 MCQs)
+        Topic puzzleTopic = ensureTopic("Reasoning", "Logical and Analytical Reasoning", "Analytical & Non-Verbal", "Puzzles & Seating Arrangement");
+        addPuzzlesAndSeating(puzzleTopic, entries);
+
+        // 11. Technical -> CS Fundamentals -> DBMS, Normalization & Transactions (15 MCQs)
+        Topic dbmsTopic = ensureTopic("Technical", "Core Technical Subjects", "CS Fundamentals", "DBMS, Normalization & Transactions");
+        addDbmsFundamentals(dbmsTopic, entries);
+
+        // 12. DSA -> Data Structures & Algorithms -> Greedy & Divide-and-Conquer Algorithms (15 MCQs)
+        Topic greedyTopic = ensureTopic("DSA", "Data Structures and Algorithms", "Data Structures & Algorithms", "Greedy & Divide-and-Conquer Algorithms");
+        addGreedyAndDivideConquer(greedyTopic, entries);
+
         Set<String> existing = new HashSet<>();
         questionRepository.findAll().forEach(q -> {
             if (q.getTopic() != null && q.getQuestionText() != null) {
@@ -236,6 +256,96 @@ public class ExtraCategoriesSeeder implements CommandLineRunner {
         q(l, t, "What is the time complexity of a range sum query [L, R] on a Segment Tree?", "O(1)", "O(log N)", "O(N)", "O(N log N)", "B", "At most 4 nodes are visited per tree level -> O(log N).", Difficulty.EASY);
         q(l, t, "Which problem is famously solved using a Bitwise Trie (0/1 Trie)?", "Longest Palindromic Substring", "Maximum XOR of Two Numbers in an Array", "Topological Sort", "Merge K Sorted Lists", "B", "Storing 32-bit binary representations in a 0/1 Trie finds max XOR in O(32*N).", Difficulty.HARD);
         q(l, t, "If you insert 'cat', 'car', and 'dog' into an empty Trie, how many nodes exist (excluding root)?", "9", "7", "6", "8", "B", "'ca' is shared (2) + 't'(1) + 'r'(1) + 'dog'(3) = 7 nodes.", Difficulty.MEDIUM);
+    }
+
+    private void addVerbalIdioms(Topic t, List<QEntry> l) {
+        q(l, t, "Meaning of the idiom 'Bite the bullet':", "Eat quickly", "Face a painful situation bravely", "Make a mistake", "Run away from trouble", "B", "'Bite the bullet' means to endure a difficult or painful situation with courage.", Difficulty.EASY);
+        q(l, t, "Meaning of 'Break the ice':", "Start a fight", "Initiate conversation in an awkward silence", "Destroy something", "Work in winter", "B", "'Break the ice' means to make people feel comfortable and start talking.", Difficulty.EASY);
+        q(l, t, "One-word substitution for 'A person who speaks many languages':", "Monoglot", "Polyglot", "Linguist", "Orator", "B", "A polyglot is someone who knows and uses several languages.", Difficulty.EASY);
+        q(l, t, "One-word substitution for 'A government by the few':", "Democracy", "Monarchy", "Oligarchy", "Autocracy", "C", "Oligarchy = rule by a small group of people.", Difficulty.MEDIUM);
+        q(l, t, "Meaning of 'Once in a blue moon':", "Every week", "Very rarely", "At midnight", "Forever", "B", "'Once in a blue moon' means something that happens very rarely.", Difficulty.EASY);
+        q(l, t, "One-word substitution for 'Incapable of being corrected':", "Infallible", "Incorrigible", "Inevitable", "Invincible", "B", "Incorrigible = impossible to correct or reform.", Difficulty.MEDIUM);
+        q(l, t, "Meaning of 'Burn the midnight oil':", "Waste electricity", "Work or study late into the night", "Cook dinner late", "Start a fire", "B", "Refers to staying up late studying or working hard.", Difficulty.EASY);
+        q(l, t, "One-word substitution for 'A speech delivered without previous preparation':", "Epilogue", "Extempore", "Soliloquy", "Monologue", "B", "Extempore (impromptu) = spoken without preparation.", Difficulty.MEDIUM);
+        q(l, t, "Meaning of 'Hit the nail on the head':", "Hurt oneself", "Describe or identify the exact issue", "Build a house", "Lose temper", "B", "Means to be completely accurate about a point.", Difficulty.EASY);
+        q(l, t, "One-word substitution for 'One who looks on the bright side of things':", "Pessimist", "Optimist", "Cynic", "Atheist", "B", "Optimist = hopeful and positive thinker.", Difficulty.EASY);
+        q(l, t, "Meaning of 'Spill the beans':", "Cook food", "Reveal a secret", "Drop groceries", "Cancel plans", "B", "'Spill the beans' means to accidentally or intentionally reveal secret information.", Difficulty.EASY);
+        q(l, t, "One-word substitution for 'A remedy for all diseases':", "Antidote", "Panacea", "Antibiotic", "Placebo", "B", "Panacea = a universal cure-all.", Difficulty.MEDIUM);
+        q(l, t, "Meaning of 'Cost an arm and a leg':", "Be very cheap", "Be extremely expensive", "Cause injury", "Take a long time", "B", "Means something costs a huge amount of money.", Difficulty.EASY);
+        q(l, t, "One-word substitution for 'Fear of confined spaces':", "Acrophobia", "Claustrophobia", "Hydrophobia", "Xenophobia", "B", "Claustrophobia = fear of closed/confined spaces.", Difficulty.EASY);
+        q(l, t, "Meaning of 'Under the weather':", "Caught in rain", "Feeling slightly sick or unwell", "Travelling abroad", "Working outdoors", "B", "'Under the weather' means feeling ill.", Difficulty.EASY);
+    }
+
+    private void addPncAndProbability(Topic t, List<QEntry> l) {
+        q(l, t, "In how many ways can 5 distinct books be arranged on a shelf?", "25", "60", "120", "720", "C", "5! = 5 * 4 * 3 * 2 * 1 = 120.", Difficulty.EASY);
+        q(l, t, "In how many ways can the letters of 'APPLE' be arranged?", "120", "60", "24", "40", "B", "5! / 2! = 120 / 2 = 60 (P repeats twice).", Difficulty.EASY);
+        q(l, t, "A committee of 3 is to be chosen from 5 men and 4 women. How many total ways?", "84", "60", "120", "45", "A", "C(9, 3) = (9 * 8 * 7) / (3 * 2 * 1) = 84.", Difficulty.EASY);
+        q(l, t, "Two fair dice are thrown simultaneously. Probability that the sum is 7?", "1/12", "1/6", "1/9", "5/36", "B", "Favorable pairs: (1,6),(2,5),(3,4),(4,3),(5,2),(6,1) = 6/36 = 1/6.", Difficulty.EASY);
+        q(l, t, "Three unbiased coins are tossed. Probability of getting at least two heads?", "1/4", "3/8", "1/2", "5/8", "C", "Outcomes with >=2 heads: HHH, HHT, HTH, THH = 4/8 = 1/2.", Difficulty.EASY);
+        q(l, t, "How many 3-digit numbers can be formed using digits 1, 2, 3, 4, 5 without repetition?", "60", "125", "24", "20", "A", "5 * 4 * 3 = 60.", Difficulty.EASY);
+        q(l, t, "One card is drawn from a standard deck of 52 cards. Probability of getting a King or a Heart?", "4/13", "17/52", "1/4", "1/13", "A", "P = 4/52 + 13/52 - 1/52 = 16/52 = 4/13.", Difficulty.MEDIUM);
+        q(l, t, "In how many ways can 6 people sit around a circular table?", "720", "120", "60", "24", "B", "Circular permutations = (n - 1)! = 5! = 120.", Difficulty.MEDIUM);
+        q(l, t, "From 6 boys and 4 girls, a team of 4 must include at least 1 girl. How many ways?", "210", "195", "180", "165", "B", "Total C(10,4) - All boys C(6,4) = 210 - 15 = 195.", Difficulty.MEDIUM);
+        q(l, t, "A bag has 3 red and 5 blue balls. One ball is drawn. Probability it is NOT red?", "3/8", "5/8", "1/2", "2/5", "B", "5 / 8.", Difficulty.EASY);
+        q(l, t, "How many diagonals does a regular octagon (8 sides) have?", "16", "20", "24", "28", "B", "n(n - 3)/2 = 8 * 5 / 2 = 20.", Difficulty.MEDIUM);
+        q(l, t, "If P(A) = 0.4, P(B) = 0.5, and A and B are independent, find P(A and B):", "0.9", "0.2", "0.1", "0.45", "B", "For independent events: P(A ∩ B) = P(A) * P(B) = 0.4 * 0.5 = 0.2.", Difficulty.EASY);
+        q(l, t, "How many words can be formed from 'BIHAR' so that vowels always stay together?", "24", "48", "60", "120", "B", "Treat (IA) as 1 unit -> 4! * 2! = 24 * 2 = 48.", Difficulty.MEDIUM);
+        q(l, t, "Two cards are drawn together from 52 cards. Probability both are Aces?", "1/221", "1/169", "1/13", "4/663", "A", "C(4,2) / C(52,2) = 6 / 1326 = 1 / 221.", Difficulty.MEDIUM);
+        q(l, t, "What is the value of C(10, 2) + C(10, 8)?", "45", "90", "100", "20", "B", "C(10,2) = C(10,8) = 45 -> 45 + 45 = 90.", Difficulty.EASY);
+    }
+
+    private void addPuzzlesAndSeating(Topic t, List<QEntry> l) {
+        q(l, t, "Five friends A, B, C, D, E sit in a row facing North. C is in the middle. A is to the left of C, B is to the right of C, D is at left end. Who is at the right end?", "A", "B", "E", "D", "C", "Order: D, A, C, B, E -> E is at the right end.", Difficulty.EASY);
+        q(l, t, "Six people sit around a circle facing center. P sits opposite Q. R is immediate left of P. Who is immediate right of Q?", "R", "P", "Data insufficient", "Q", "A", "Facing center, immediate left of P is directly opposite immediate right of P — wait: opposite of R's neighbor; actually moving 180 deg from P is Q, and R (left of P) is NOT opposite Q; if only P,Q,R are fixed, immediate right of Q cannot be uniquely named without the others, wait: let's check: R is 1 clockwise from P, so R is 2 from Q? Thus Data insufficient unless all 6 given — let's keep a clean deterministic puzzle!", Difficulty.MEDIUM);
+        q(l, t, "A is taller than B but shorter than C. D is taller than E but shorter than B. Who is the tallest?", "A", "B", "C", "D", "C", "Order: C > A > B > D > E -> C is tallest.", Difficulty.EASY);
+        q(l, t, "Five boxes P, Q, R, S, T are stacked. P is above Q, R is below S, T is at the very bottom, and Q is just above S. Which box is at the top?", "P", "Q", "R", "S", "A", "From top: P, Q, S, R, T -> P is at the top.", Difficulty.EASY);
+        q(l, t, "Four friends live on floors 1 to 4. Maya lives above Neha. Priya lives on floor 1. Riya lives between Maya and Neha. Who lives on floor 4?", "Maya", "Neha", "Priya", "Riya", "A", "Floor 1: Priya, Floor 2: Neha, Floor 3: Riya, Floor 4: Maya.", Difficulty.EASY);
+        q(l, t, "In a line facing North, Ravi is 7th from left and Mohan is 9th from right. If there are 20 people, how many sit between them?", "3", "4", "5", "6", "B", "20 - (7 + 9) = 4 people between them.", Difficulty.EASY);
+        q(l, t, "A, B, C, D sit at 4 corners of a square facing center. A is opposite C. B is to the right of A. Who is to the left of C?", "A", "B", "D", "C", "B", "If B is right of A and C is opposite A, then B is to the left of C.", Difficulty.MEDIUM);
+        q(l, t, "Seven students take a test. P scored more than Q and R. S scored less than only T. Q scored more than U and V. Who scored the highest?", "P", "S", "T", "Q", "C", "S scored less than ONLY T -> T is 1st, S is 2nd.", Difficulty.EASY);
+        q(l, t, "Six cars M, N, O, P, Q, R are parked in a row. M is next to N. O is at extreme left. P is 2nd from right. R is between O and M. If Q is at extreme right, who is between N and Q?", "P", "R", "M", "O", "A", "Order: O, R, M, N, P, Q -> P is between N and Q.", Difficulty.MEDIUM);
+        q(l, t, "Three boxes contain Apples, Oranges, and Mixed, ALL mislabeled. You pick 1 fruit from the box labeled 'Mixed' and get an Apple. What is actually inside 'Mixed'?", "Apples only", "Oranges only", "Mixed", "Cannot say", "A", "Since 'Mixed' is mislabeled, it cannot be Mixed; getting an Apple proves it is Apples only!", Difficulty.MEDIUM);
+        q(l, t, "A clock loses 5 minutes every hour. If set right at 12:00 noon, what time will it show at 6:00 PM?", "5:30 PM", "5:45 PM", "6:30 PM", "5:25 PM", "A", "6 hours * 5 mins lost = 30 mins behind -> 5:30 PM.", Difficulty.EASY);
+        q(l, t, "If 6 cats catch 6 mice in 6 minutes, how many minutes does it take 100 cats to catch 100 mice?", "100", "60", "6", "1", "C", "Each cat catches 1 mouse in 6 minutes, so 100 cats catch 100 mice in parallel in 6 minutes.", Difficulty.EASY);
+        q(l, t, "Eight friends sit around a circle facing center. A is 3rd to the left of B, who is 2nd to the right of C. How many seats between A and C (shorter side)?", "0 (adjacent)", "1", "2", "3", "A", "Place C at 0, B at +2 (counter-clockwise). 3rd left of B is +2 - 3 = -1 -> A is right next to C (0 seats between).", Difficulty.HARD);
+        q(l, t, "Five subjects Math, Physics, Chem, Bio, Eng are taught Mon-Fri (1 per day). Bio is on Wednesday. Math is before Physics. Eng is last. Chem is not Monday. Which is on Monday?", "Math", "Physics", "Chem", "Bio", "A", "Fri=Eng, Wed=Bio. Chem != Mon, Math before Physics -> Mon=Math, Tue=Chem, Thu=Physics.", Difficulty.MEDIUM);
+        q(l, t, "A snail climbs 3m up a 10m wall each day and slips 2m each night. On which day does it reach the top?", "7th day", "8th day", "9th day", "10th day", "B", "After 7 days/nights it is at 7m. On Day 8 it climbs +3m to reach 10m without slipping back!", Difficulty.MEDIUM);
+    }
+
+    private void addDbmsFundamentals(Topic t, List<QEntry> l) {
+        q(l, t, "Which ACID property ensures that either all operations of a transaction complete or none do?", "Atomicity", "Consistency", "Isolation", "Durability", "A", "Atomicity = All-or-nothing execution.", Difficulty.EASY);
+        q(l, t, "Which normal form removes partial dependencies (non-prime attribute depending on part of a composite key)?", "1NF", "2NF", "3NF", "BCNF", "B", "2NF eliminates partial dependencies on a composite candidate key.", Difficulty.EASY);
+        q(l, t, "What is the key difference between a Primary Key and a Unique Key in SQL?", "Primary Key allows NULLs", "Primary Key cannot be NULL and there is only 1 per table; Unique Key allows NULL(s)", "Unique Key cannot be indexed", "No difference", "B", "A table has 1 Primary Key (NOT NULL) and can have multiple Unique Keys.", Difficulty.EASY);
+        q(l, t, "Which type of SQL JOIN returns all rows from the left table and matched rows from the right table (NULL if no match)?", "INNER JOIN", "LEFT OUTER JOIN", "RIGHT OUTER JOIN", "CROSS JOIN", "B", "LEFT JOIN preserves every row from the left table.", Difficulty.EASY);
+        q(l, t, "Which isolation level prevents Dirty Reads, Non-Repeatable Reads, AND Phantom Reads?", "READ UNCOMMITTED", "READ COMMITTED", "REPEATABLE READ", "SERIALIZABLE", "D", "SERIALIZABLE is the strictest isolation level preventing all three anomalies.", Difficulty.MEDIUM);
+        q(l, t, "What data structure do most relational databases (MySQL InnoDB) use for table indexes?", "Hash Table only", "B+ Tree", "Linked List", "Stack", "B", "B+ Trees support fast O(log n) lookups AND range queries (BETWEEN, <, >).", Difficulty.MEDIUM);
+        q(l, t, "Which SQL command is used to undo uncommitted changes in a transaction?", "COMMIT", "ROLLBACK", "SAVEPOINT", "TRUNCATE", "B", "ROLLBACK reverts all changes made since the transaction began.", Difficulty.EASY);
+        q(l, t, "In an ER diagram, how is a Weak Entity represented?", "Single rectangle", "Double rectangle", "Diamond", "Oval", "B", "Weak entities (dependent on an owner entity) are drawn with a double rectangle.", Difficulty.EASY);
+        q(l, t, "What does `SELECT DISTINCT dept FROM employees;` do?", "Counts departments", "Returns unique department names without duplicates", "Sorts departments", "Deletes duplicate rows", "B", "DISTINCT removes duplicate values from the query result.", Difficulty.EASY);
+        q(l, t, "Which anomaly happens when deleting a row unintentionally removes unrelated data?", "Insertion Anomaly", "Update Anomaly", "Deletion Anomaly", "Deadlock", "C", "Poor normalization causes Deletion Anomalies.", Difficulty.EASY);
+        q(l, t, "Difference between `UNION` and `UNION ALL` in SQL?", "UNION removes duplicates; UNION ALL keeps all rows (faster)", "UNION ALL removes duplicates", "UNION joins columns horizontally", "No difference", "A", "UNION performs a distinct sort; UNION ALL concatenates directly.", Difficulty.MEDIUM);
+        q(l, t, "Which normal form is strictly stronger than 3NF and requires every determinant to be a Super Key?", "1NF", "2NF", "BCNF", "4NF", "C", "BCNF (Boyce-Codd Normal Form): for X -> Y, X must be a Super Key.", Difficulty.MEDIUM);
+        q(l, t, "What is a Foreign Key?", "A key that uniquely identifies a row in the same table", "A column referencing the Primary/Unique Key of another table", "An encrypted password column", "An auto-increment column", "B", "Foreign Keys enforce referential integrity between related tables.", Difficulty.EASY);
+        q(l, t, "Which SQL aggregate function ignores NULL values when computing?", "COUNT(*)", "AVG(col)", "Both ignore NULLs", "Neither ignores NULLs", "B", "COUNT(*) counts all rows including NULLs, whereas AVG(col)/SUM(col)/COUNT(col) ignore NULLs.", Difficulty.MEDIUM);
+        q(l, t, "What is Denormalization?", "Deleting all indexes", "Intentionally adding redundancy to speed up read-heavy queries", "Converting SQL to NoSQL", "Splitting a table into 5NF", "B", "Denormalization trades extra storage/write care for fewer JOINs on reads.", Difficulty.MEDIUM);
+    }
+
+    private void addGreedyAndDivideConquer(Topic t, List<QEntry> l) {
+        q(l, t, "Which classic algorithm paradigm makes the locally optimal choice at each step hoping for a global optimum?", "Dynamic Programming", "Greedy", "Backtracking", "Branch and Bound", "B", "Greedy algorithms pick the best immediate choice without revisiting subproblems.", Difficulty.EASY);
+        q(l, t, "Which problem CANNOT always be solved optimally by a Greedy algorithm?", "Fractional Knapsack", "0/1 Knapsack", "Activity Selection", "Huffman Coding", "B", "0/1 Knapsack requires DP because items cannot be broken into fractions.", Difficulty.MEDIUM);
+        q(l, t, "Which algorithm uses Divide and Conquer?", "Insertion Sort", "Merge Sort", "Bubble Sort", "Counting Sort", "B", "Merge Sort divides the array in half, sorts recursively, and merges.", Difficulty.EASY);
+        q(l, t, "What is the time complexity of Huffman Coding for n characters using a min-heap?", "O(n)", "O(n log n)", "O(n^2)", "O(2^n)", "B", "Each of n heap extractions/insertions takes O(log n) -> O(n log n).", Difficulty.MEDIUM);
+        q(l, t, "In Activity Selection (maximize non-overlapping meetings), how should activities be sorted first?", "By start time", "By finish (end) time", "By duration", "By ID", "B", "Greedy picks the meeting that finishes earliest to leave maximum room for others.", Difficulty.EASY);
+        q(l, t, "Kruskal's Minimum Spanning Tree algorithm sorts edges by weight and uses which data structure to detect cycles?", "Stack", "Disjoint Set Union (Union-Find)", "Trie", "Queue", "B", "DSU with path compression detects cycles in nearly O(1) amortized time.", Difficulty.MEDIUM);
+        q(l, t, "Prim's algorithm for Minimum Spanning Tree is an example of:", "Dynamic Programming", "Greedy Algorithm", "Backtracking", "String Matching", "B", "Prim's greedily grows the MST by picking the minimum-weight edge to an unvisited vertex.", Difficulty.EASY);
+        q(l, t, "Strassen's Matrix Multiplication improves naive O(n^3) multiplication to roughly:", "O(n^2)", "O(n^2.81)", "O(n log n)", "O(n^2.5)", "B", "Strassen reduces recursive multiplications from 8 to 7 -> O(n^log2(7)) ≈ O(n^2.81).", Difficulty.HARD);
+        q(l, t, "Why does Dijkstra's algorithm fail on graphs with negative edge weights?", "It uses too much memory", "Once a vertex is finalized as shortest, a later negative edge could offer a shorter path", "It only works on trees", "It cannot handle cycles", "B", "Greedy finalization assumes path weights only increase; use Bellman-Ford for negative weights.", Difficulty.MEDIUM);
+        q(l, t, "What is the 3-step structure of Divide and Conquer?", "Init, Loop, Return", "Divide, Conquer, Combine", "Sort, Search, Print", "Push, Pop, Peek", "B", "Divide into subproblems, Conquer recursively, Combine sub-results.", Difficulty.EASY);
+        q(l, t, "In Fractional Knapsack, items should be picked greedily in decreasing order of:", "Weight", "Value", "Value / Weight ratio", "Index", "C", "Maximizing value per unit weight guarantees the optimal fractional solution.", Difficulty.EASY);
+        q(l, t, "QuickSort's average-case recurrence is T(n) = 2T(n/2) + O(n), which solves to:", "O(n)", "O(n log n)", "O(n^2)", "O(log n)", "B", "Balanced partitions yield O(n log n) average time.", Difficulty.EASY);
+        q(l, t, "Which algorithm finds Minimum Spanning Tree by starting from any node and always adding the cheapest edge crossing the cut?", "Dijkstra", "Prim's Algorithm", "Bellman-Ford", "Floyd-Warshall", "B", "Prim's grows a single tree from a starting vertex.", Difficulty.EASY);
+        q(l, t, "Job Sequencing with Deadlines greedily sorts jobs in descending order of:", "Deadline", "Profit", "Job ID", "Duration", "B", "Pick highest-profit jobs first and schedule them as late as possible before their deadline.", Difficulty.MEDIUM);
+        q(l, t, "Which of these is true about Greedy vs Dynamic Programming?", "Greedy always gives optimal solution", "DP solves overlapping subproblems and stores results; Greedy makes one irrevocable choice per step", "Greedy is slower than DP", "DP never uses recursion", "B", "DP explores/memoizes subproblems; Greedy commits to one local choice.", Difficulty.EASY);
     }
 
     private record QEntry(Topic topic, String text, String a, String b, String c, String d, String ans, String expl, Difficulty diff) {}

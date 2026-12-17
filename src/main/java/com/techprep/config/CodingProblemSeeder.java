@@ -49,6 +49,11 @@ public class CodingProblemSeeder implements CommandLineRunner {
         seedJumpGame();
         seedFirstAndLastPosition();
         seedSubarraySumEqualsK();
+        seedMergeSortedArray();
+        seedSortColors();
+        seedFindPeakElement();
+        seedMinimumPathSum();
+        seedLongestCommonSubsequence();
     }
 
     private void saveProblem(CodingProblem problem, List<CodingTestCase> cases) {
@@ -1848,6 +1853,377 @@ public class CodingProblemSeeder implements CommandLineRunner {
                         tc("3\n1 1 1\n2", "2", "nums = [1,1,1], k = 2", "[1,1] at [0..1] and [1..2].", true),
                         tc("3\n1 2 3\n3", "2", "nums = [1,2,3], k = 3", "[1,2] and [3].", true),
                         tc("4\n1 -1 0\n0", "3", null, null, false)
+                ));
+    }
+
+    private void seedMergeSortedArray() {
+        saveProblem(CodingProblem.builder()
+                .title("26. Merge Sorted Array")
+                .slug("merge-sorted-array")
+                .difficulty(Difficulty.EASY)
+                .categoryTag("Two Pointers")
+                .description("""
+                        You are given two integer arrays `nums1` and `nums2`, sorted in non-decreasing order, and two integers `m` and `n`, representing the number of elements in `nums1` and `nums2` respectively.
+
+                        Merge `nums1` and `nums2` into a single sorted array stored inside `nums1` in-place (`nums1` has length `m + n`).""")
+                .constraintsText("nums1.length == m + n\nnums2.length == n\n0 <= m, n <= 200")
+                .starterCodeJava("""
+                        class Solution {
+                            public void merge(int[] nums1, int m, int[] nums2, int n) {
+                                // Write your code here
+                            }
+                        }""")
+                .starterCodePython("""
+                        class Solution:
+                            def merge(self, nums1: List[int], m: int, nums2: List[int], n: int) -> None:
+                                # Modify nums1 in-place
+                                pass""")
+                .starterCodeCpp("""
+                        class Solution {
+                        public:
+                            void merge(vector<int>& nums1, int m, vector<int>& nums2, int n) {
+                                // Write your code here
+                            }
+                        };""")
+                .driverCodeJava("""
+                        import java.util.*;
+                        // {{SOLUTION}}
+                        public class Main {
+                            public static void main(String[] args) {
+                                Scanner sc = new Scanner(System.in);
+                                int m = sc.nextInt(), n = sc.nextInt();
+                                int[] nums1 = new int[m + n];
+                                for (int i = 0; i < m; i++) nums1[i] = sc.nextInt();
+                                int[] nums2 = new int[n];
+                                for (int i = 0; i < n; i++) nums2[i] = sc.nextInt();
+                                new Solution().merge(nums1, m, nums2, n);
+                                StringBuilder sb = new StringBuilder();
+                                for (int i = 0; i < m + n; i++) {
+                                    if (i > 0) sb.append(" ");
+                                    sb.append(nums1[i]);
+                                }
+                                System.out.println(sb.toString());
+                            }
+                        }""")
+                .driverCodePython("""
+                        from typing import List
+                        import sys
+                        # {{SOLUTION}}
+                        if __name__ == "__main__":
+                            data = list(map(int, sys.stdin.read().split()))
+                            m, n = data[0], data[1]
+                            nums1 = data[2:2+m] + [0]*n
+                            nums2 = data[2+m:2+m+n]
+                            Solution().merge(nums1, m, nums2, n)
+                            print(" ".join(map(str, nums1)))""")
+                .driverCodeCpp("""
+                        #include <bits/stdc++.h>
+                        using namespace std;
+                        // {{SOLUTION}}
+                        int main() {
+                            int m, n; cin >> m >> n;
+                            vector<int> nums1(m + n, 0), nums2(n);
+                            for (int i = 0; i < m; i++) cin >> nums1[i];
+                            for (int i = 0; i < n; i++) cin >> nums2[i];
+                            Solution().merge(nums1, m, nums2, n);
+                            for (int i = 0; i < m + n; i++) {
+                                if (i > 0) cout << " ";
+                                cout << nums1[i];
+                            }
+                            cout << endl;
+                            return 0;
+                        }""")
+                .build(),
+                List.of(
+                        tc("3 3\n1 2 3\n2 5 6", "1 2 2 3 5 6", "nums1 = [1,2,3,0,0,0], m = 3, nums2 = [2,5,6], n = 3", "Merged in-place in sorted order.", true),
+                        tc("1 0\n1", "1", "nums1 = [1], m = 1, nums2 = [], n = 0", "Nothing to merge.", true),
+                        tc("0 1\n1", "1", null, null, false)
+                ));
+    }
+
+    private void seedSortColors() {
+        saveProblem(CodingProblem.builder()
+                .title("27. Sort Colors (0s, 1s, 2s)")
+                .slug("sort-colors")
+                .difficulty(Difficulty.MEDIUM)
+                .categoryTag("Sorting")
+                .description("""
+                        Given an array `nums` with `n` objects colored red (`0`), white (`1`), or blue (`2`), sort them **in-place** so that objects of the same color are adjacent, in the order `0`, `1`, and `2`.
+
+                        Solve it without using the library's sort function (Dutch National Flag Algorithm).""")
+                .constraintsText("1 <= n <= 300\nnums[i] is 0, 1, or 2.")
+                .starterCodeJava("""
+                        class Solution {
+                            public void sortColors(int[] nums) {
+                                // Write your code here
+                            }
+                        }""")
+                .starterCodePython("""
+                        class Solution:
+                            def sortColors(self, nums: List[int]) -> None:
+                                # Modify nums in-place
+                                pass""")
+                .starterCodeCpp("""
+                        class Solution {
+                        public:
+                            void sortColors(vector<int>& nums) {
+                                // Write your code here
+                            }
+                        };""")
+                .driverCodeJava("""
+                        import java.util.*;
+                        // {{SOLUTION}}
+                        public class Main {
+                            public static void main(String[] args) {
+                                Scanner sc = new Scanner(System.in);
+                                int n = sc.nextInt();
+                                int[] nums = new int[n];
+                                for (int i = 0; i < n; i++) nums[i] = sc.nextInt();
+                                new Solution().sortColors(nums);
+                                StringBuilder sb = new StringBuilder();
+                                for (int i = 0; i < n; i++) {
+                                    if (i > 0) sb.append(" ");
+                                    sb.append(nums[i]);
+                                }
+                                System.out.println(sb.toString());
+                            }
+                        }""")
+                .driverCodePython("""
+                        from typing import List
+                        import sys
+                        # {{SOLUTION}}
+                        if __name__ == "__main__":
+                            data = list(map(int, sys.stdin.read().split()))
+                            nums = data[1:1+data[0]]
+                            Solution().sortColors(nums)
+                            print(" ".join(map(str, nums)))""")
+                .driverCodeCpp("""
+                        #include <bits/stdc++.h>
+                        using namespace std;
+                        // {{SOLUTION}}
+                        int main() {
+                            int n; cin >> n;
+                            vector<int> nums(n);
+                            for (int i = 0; i < n; i++) cin >> nums[i];
+                            Solution().sortColors(nums);
+                            for (int i = 0; i < n; i++) {
+                                if (i > 0) cout << " ";
+                                cout << nums[i];
+                            }
+                            cout << endl;
+                            return 0;
+                        }""")
+                .build(),
+                List.of(
+                        tc("6\n2 0 2 1 1 0", "0 0 1 1 2 2", "nums = [2,0,2,1,1,0]", "Sorted into 0s, 1s, and 2s.", true),
+                        tc("3\n2 0 1", "0 1 2", "nums = [2,0,1]", "One of each color.", true),
+                        tc("4\n1 2 0 0", "0 0 1 2", null, null, false)
+                ));
+    }
+
+    private void seedFindPeakElement() {
+        saveProblem(CodingProblem.builder()
+                .title("28. Find Peak Element")
+                .slug("find-peak-element")
+                .difficulty(Difficulty.MEDIUM)
+                .categoryTag("Binary Search")
+                .description("""
+                        A peak element is an element that is strictly greater than its neighbors. Given a 0-indexed integer array `nums`, find a peak element and return its index.
+
+                        You may imagine that `nums[-1] = nums[n] = -infinity`. Write an `O(log n)` solution.""")
+                .constraintsText("1 <= nums.length <= 1000")
+                .starterCodeJava("""
+                        class Solution {
+                            public int findPeakElement(int[] nums) {
+                                // Write your code here
+                                return 0;
+                            }
+                        }""")
+                .starterCodePython("""
+                        class Solution:
+                            def findPeakElement(self, nums: List[int]) -> int:
+                                # Write your code here
+                                pass""")
+                .starterCodeCpp("""
+                        class Solution {
+                        public:
+                            int findPeakElement(vector<int>& nums) {
+                                // Write your code here
+                                return 0;
+                            }
+                        };""")
+                .driverCodeJava("""
+                        import java.util.*;
+                        // {{SOLUTION}}
+                        public class Main {
+                            public static void main(String[] args) {
+                                Scanner sc = new Scanner(System.in);
+                                int n = sc.nextInt();
+                                int[] nums = new int[n];
+                                for (int i = 0; i < n; i++) nums[i] = sc.nextInt();
+                                System.out.println(new Solution().findPeakElement(nums));
+                            }
+                        }""")
+                .driverCodePython("""
+                        from typing import List
+                        import sys
+                        # {{SOLUTION}}
+                        if __name__ == "__main__":
+                            data = list(map(int, sys.stdin.read().split()))
+                            print(Solution().findPeakElement(data[1:1+data[0]]))""")
+                .driverCodeCpp("""
+                        #include <bits/stdc++.h>
+                        using namespace std;
+                        // {{SOLUTION}}
+                        int main() {
+                            int n; cin >> n;
+                            vector<int> nums(n);
+                            for (int i = 0; i < n; i++) cin >> nums[i];
+                            cout << Solution().findPeakElement(nums) << endl;
+                            return 0;
+                        }""")
+                .build(),
+                List.of(
+                        tc("4\n1 2 3 1", "2", "nums = [1,2,3,1]", "3 at index 2 is greater than neighbors 2 and 1.", true),
+                        tc("3\n1 2 3", "2", "nums = [1,2,3]", "3 at the end is a peak.", true),
+                        tc("1\n5", "0", null, null, false)
+                ));
+    }
+
+    private void seedMinimumPathSum() {
+        saveProblem(CodingProblem.builder()
+                .title("29. Minimum Path Sum")
+                .slug("minimum-path-sum")
+                .difficulty(Difficulty.MEDIUM)
+                .categoryTag("Dynamic Programming")
+                .description("""
+                        Given an `m x n` grid filled with non-negative numbers, find a path from top-left `(0, 0)` to bottom-right `(m-1, n-1)`, which minimizes the sum of all numbers along its path.
+
+                        Note: You can only move either **down** or **right** at any point in time.""")
+                .constraintsText("1 <= m, n <= 200\n0 <= grid[i][j] <= 200")
+                .starterCodeJava("""
+                        class Solution {
+                            public int minPathSum(int[][] grid) {
+                                // Write your code here
+                                return 0;
+                            }
+                        }""")
+                .starterCodePython("""
+                        class Solution:
+                            def minPathSum(self, grid: List[List[int]]) -> int:
+                                # Write your code here
+                                pass""")
+                .starterCodeCpp("""
+                        class Solution {
+                        public:
+                            int minPathSum(vector<vector<int>>& grid) {
+                                // Write your code here
+                                return 0;
+                            }
+                        };""")
+                .driverCodeJava("""
+                        import java.util.*;
+                        // {{SOLUTION}}
+                        public class Main {
+                            public static void main(String[] args) {
+                                Scanner sc = new Scanner(System.in);
+                                int m = sc.nextInt(), n = sc.nextInt();
+                                int[][] g = new int[m][n];
+                                for (int i = 0; i < m; i++)
+                                    for (int j = 0; j < n; j++) g[i][j] = sc.nextInt();
+                                System.out.println(new Solution().minPathSum(g));
+                            }
+                        }""")
+                .driverCodePython("""
+                        from typing import List
+                        import sys
+                        # {{SOLUTION}}
+                        if __name__ == "__main__":
+                            data = list(map(int, sys.stdin.read().split()))
+                            m, n = data[0], data[1]
+                            g = [data[2+i*n : 2+(i+1)*n] for i in range(m)]
+                            print(Solution().minPathSum(g))""")
+                .driverCodeCpp("""
+                        #include <bits/stdc++.h>
+                        using namespace std;
+                        // {{SOLUTION}}
+                        int main() {
+                            int m, n; cin >> m >> n;
+                            vector<vector<int>> g(m, vector<int>(n));
+                            for (int i = 0; i < m; i++)
+                                for (int j = 0; j < n; j++) cin >> g[i][j];
+                            cout << Solution().minPathSum(g) << endl;
+                            return 0;
+                        }""")
+                .build(),
+                List.of(
+                        tc("3 3\n1 3 1\n1 5 1\n4 2 1", "7", "grid = [[1,3,1],[1,5,1],[4,2,1]]", "Path 1 -> 3 -> 1 -> 1 -> 1 minimizes sum to 7.", true),
+                        tc("2 3\n1 2 3\n4 5 6", "12", "grid = [[1,2,3],[4,5,6]]", "Path 1 -> 2 -> 3 -> 6 = 12.", true),
+                        tc("1 1\n5", "5", null, null, false)
+                ));
+    }
+
+    private void seedLongestCommonSubsequence() {
+        saveProblem(CodingProblem.builder()
+                .title("30. Longest Common Subsequence")
+                .slug("longest-common-subsequence")
+                .difficulty(Difficulty.MEDIUM)
+                .categoryTag("Dynamic Programming")
+                .description("""
+                        Given two strings `text1` and `text2`, return the length of their **longest common subsequence**. If there is no common subsequence, return `0`.
+
+                        A subsequence is generated by deleting zero or more characters without changing the relative order of the remaining characters.""")
+                .constraintsText("1 <= text1.length, text2.length <= 1000")
+                .starterCodeJava("""
+                        class Solution {
+                            public int longestCommonSubsequence(String text1, String text2) {
+                                // Write your code here
+                                return 0;
+                            }
+                        }""")
+                .starterCodePython("""
+                        class Solution:
+                            def longestCommonSubsequence(self, text1: str, text2: str) -> int:
+                                # Write your code here
+                                pass""")
+                .starterCodeCpp("""
+                        class Solution {
+                        public:
+                            int longestCommonSubsequence(string text1, string text2) {
+                                // Write your code here
+                                return 0;
+                            }
+                        };""")
+                .driverCodeJava("""
+                        import java.util.*;
+                        // {{SOLUTION}}
+                        public class Main {
+                            public static void main(String[] args) {
+                                Scanner sc = new Scanner(System.in);
+                                String s1 = sc.next(), s2 = sc.next();
+                                System.out.println(new Solution().longestCommonSubsequence(s1, s2));
+                            }
+                        }""")
+                .driverCodePython("""
+                        import sys
+                        # {{SOLUTION}}
+                        if __name__ == "__main__":
+                            parts = sys.stdin.read().split()
+                            print(Solution().longestCommonSubsequence(parts[0], parts[1]))""")
+                .driverCodeCpp("""
+                        #include <bits/stdc++.h>
+                        using namespace std;
+                        // {{SOLUTION}}
+                        int main() {
+                            string s1, s2; cin >> s1 >> s2;
+                            cout << Solution().longestCommonSubsequence(s1, s2) << endl;
+                            return 0;
+                        }""")
+                .build(),
+                List.of(
+                        tc("abcde\nace", "3", "text1 = \"abcde\", text2 = \"ace\"", "Longest common subsequence is \"ace\" (length 3).", true),
+                        tc("abc\nabc", "3", "text1 = \"abc\", text2 = \"abc\"", "Entire string matches.", true),
+                        tc("abc\ndef", "0", null, null, false)
                 ));
     }
 }

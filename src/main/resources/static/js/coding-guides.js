@@ -248,6 +248,56 @@ const CODING_GUIDES = {
             "Store how many times each prefixSum has appeared: map.put(0, 1) initially.",
             "At each num: sum += num; count += map.getOrDefault(sum - k, 0); map.put(sum, map.getOrDefault(sum, 0) + 1)."
         ]
+    },
+    "merge-sorted-array": {
+        en: "Combine two already-sorted arrays into nums1 in sorted order without creating a separate final array.",
+        hinglish: "Do sorted arrays ko milakar nums1 ke andar hi sorted order me store karo (bina extra result array banaye).",
+        analogy: "Fill nums1 from the BACK (index m+n-1) with the larger element from nums1 or nums2 so you never overwrite unread elements!",
+        hints: [
+            "If you merge from the front, you overwrite elements in nums1.",
+            "Use 3 pointers starting from the end: p1 = m - 1, p2 = n - 1, write = m + n - 1.",
+            "Pick the larger of nums1[p1] and nums2[p2], place at nums1[write--], and copy any remaining nums2 elements."
+        ]
+    },
+    "sort-colors": {
+        en: "Rearrange an array containing only 0s, 1s, and 2s in-place so all 0s come first, then 1s, then 2s — in one pass.",
+        hinglish: "Sirf 0, 1 aur 2 wale array ko bina sort() function ke ek hi pass me 0, fir 1, fir 2 ke order me arrange karo.",
+        analogy: "Dutch National Flag: throw 0s to the left boundary (low) and 2s to the right boundary (high), leaving 1s in the middle.",
+        hints: [
+            "Use 3 pointers: low = 0, mid = 0, high = n - 1.",
+            "If nums[mid] == 0: swap(low++, mid++). If nums[mid] == 1: mid++.",
+            "If nums[mid] == 2: swap(mid, high--) — do NOT increment mid here because the swapped element hasn't been checked yet!"
+        ]
+    },
+    "find-peak-element": {
+        en: "Find the index of any element that is strictly larger than both its left and right neighbors in O(log n) time.",
+        hinglish: "Array me kisi bhi aise element ka index dhundho jo apne left aur right dono padosi se bada ho (O(log n) me).",
+        analogy: "If you're standing on an upward slope (nums[mid] < nums[mid+1]), walking uphill (right) is guaranteed to hit a peak!",
+        hints: [
+            "Use Binary Search: left = 0, right = n - 1.",
+            "Compare nums[mid] with nums[mid + 1].",
+            "If nums[mid] < nums[mid + 1], a peak must exist on the right (left = mid + 1); else on the left/mid (right = mid)."
+        ]
+    },
+    "minimum-path-sum": {
+        en: "Travel from top-left to bottom-right of a number grid moving only Right or Down, minimizing the sum of visited cells.",
+        hinglish: "Grid ke top-left se bottom-right tak jao (sirf Right ya Down ja sakte ho) aise ki raste ke numbers ka sum minimum ho.",
+        analogy: "To reach cell (i, j) cheaply, you either came from above (i-1, j) or from the left (i, j-1) — pick whichever was cheaper!",
+        hints: [
+            "Classic 2D Dynamic Programming: dp[i][j] = grid[i][j] + min(dp[i-1][j], dp[i][j-1]).",
+            "First row can only come from the left; first column can only come from above.",
+            "Answer is dp[m-1][n-1]."
+        ]
+    },
+    "longest-common-subsequence": {
+        en: "Find the length of the longest sequence of characters that appears in the same left-to-right order in both strings (characters need not be adjacent).",
+        hinglish: "Dono strings me aise sabse lambe common characters ki length batao jo dono me same order me aate hon (lagatar hona zaroori nahi).",
+        analogy: "Compare last characters: if they match, add 1 + LCS of remaining; if not, drop 1 char from either string and take the max.",
+        hints: [
+            "Use a 2D DP table dp[i][j] = LCS length of text1[0..i-1] and text2[0..j-1].",
+            "If text1[i-1] == text2[j-1]: dp[i][j] = 1 + dp[i-1][j-1].",
+            "Else: dp[i][j] = max(dp[i-1][j], dp[i][j-1]). Return dp[m][n]."
+        ]
     }
 };
 
