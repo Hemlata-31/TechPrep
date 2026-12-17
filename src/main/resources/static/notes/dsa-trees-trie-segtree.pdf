@@ -1,0 +1,40 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [6 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
+5 0 obj << /Length 1770 >> stream
+BT /F1 8.5 Tf 0.45 0.50 0.58 rg 48 28 Td (TechPrep Academy - Placement & DSA Study Guide) Tj ET
+0.08 0.72 0.65 rg 48 754 499 46 re f
+BT /F2 17 Tf 1 1 1 rg 62 776 Td (DSA: Trees, Heap, Trie & Segment Tree) Tj ET
+BT /F1 10 Tf 0.92 0.99 0.97 rg 62 761 Td (Traversals, Heapify, Prefix Trees & Range Query Structures) Tj ET
+0.06 0.09 0.16 rg BT /F2 12.5 Tf 48 724 Td (1. Binary Trees & Heaps) Tj ET
+0.80 0.84 0.88 RG 0.8 w 48 719 m 547 719 l S
+BT /F1 10 Tf 0.20 0.25 0.33 rg 54 703 Td (BST Inorder \(Left -> Root -> Right\) always gives sorted ascending output.) Tj ET
+BT /F1 10 Tf 0.20 0.25 0.33 rg 54 686 Td (Preorder \(Root -> Left -> Right\) | Postorder \(Left -> Right -> Root\) | Level Order) Tj ET
+BT /F1 10 Tf 0.20 0.25 0.33 rg 54 672 Td (\(BFS Queue\).) Tj ET
+BT /F1 10 Tf 0.20 0.25 0.33 rg 54 655 Td (Building a Binary Heap \(bottom-up heapify\) takes O\(n\) linear time.) Tj ET
+BT /F1 10 Tf 0.20 0.25 0.33 rg 54 638 Td (Insert/Extract-Min/Max in Heap takes O\(log n\); Peek Min/Max takes O\(1\).) Tj ET
+0.06 0.09 0.16 rg BT /F2 12.5 Tf 48 613 Td (2. Trie, Segment Tree & Fenwick Tree) Tj ET
+0.80 0.84 0.88 RG 0.8 w 48 608 m 547 608 l S
+BT /F1 10 Tf 0.20 0.25 0.33 rg 54 592 Td (Trie \(Prefix Tree\): Insert/Search/StartsWith word of length L in O\(L\) time.) Tj ET
+BT /F1 10 Tf 0.20 0.25 0.33 rg 54 575 Td (Bitwise 0/1 Trie solves Maximum XOR of Two Numbers in O\(32 * N\).) Tj ET
+BT /F1 10 Tf 0.20 0.25 0.33 rg 54 558 Td (Segment Tree: 4*N space, O\(N\) build, O\(log N\) range query & point/lazy range) Tj ET
+BT /F1 10 Tf 0.20 0.25 0.33 rg 54 544 Td (updates.) Tj ET
+BT /F1 10 Tf 0.20 0.25 0.33 rg 54 527 Td (Fenwick Tree \(BIT\): N space, O\(log N\) prefix sum query & point update using LSB =) Tj ET
+BT /F1 10 Tf 0.20 0.25 0.33 rg 54 513 Td (i & \(-i\).) Tj ET
+endstream endobj
+6 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >> endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000185 00000 n 
+0000000260 00000 n 
+0000002082 00000 n 
+trailer << /Size 7 /Root 1 0 R >>
+startxref
+2218
+%%EOF

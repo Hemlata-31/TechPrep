@@ -21,7 +21,7 @@ public class CompanyQuestionSeeder implements CommandLineRunner {
     @Override
     @Transactional
     public void run(String... args) {
-        if (repo.count() >= 75) {
+        if (repo.count() >= 100) {
             return;
         }
         seedTCS();
@@ -110,6 +110,26 @@ public class CompanyQuestionSeeder implements CommandLineRunner {
                 "What is the output?\nint a = 5, b = 2;\nprintf(\"%d\", a / b + a % b);",
                 "2", "3", "3.5", "4", "B",
                 "Integer division: 5 / 2 = 2, and 5 % 2 = 1. Sum = 2 + 1 = 3.");
+        add("TCS", "Aptitude", "TCS NQT PYQ", Difficulty.MEDIUM,
+                "A train 120m long passes a platform 180m long in 15 seconds. What is the speed of the train in km/h?",
+                "60 km/h", "72 km/h", "80 km/h", "54 km/h", "B",
+                "Total distance = 120 + 180 = 300m. Speed = 300/15 = 20 m/s = 20 * 18/5 = 72 km/h.");
+        add("TCS", "Technical", "TCS NQT PYQ", Difficulty.MEDIUM,
+                "Which algorithm is used to find the shortest path from a single source in a weighted graph with non-negative edges?",
+                "Prim's Algorithm", "Dijkstra's Algorithm", "Kruskal's Algorithm", "DFS", "B",
+                "Dijkstra's algorithm computes single-source shortest paths for non-negative edge weights.");
+        add("TCS", "Reasoning", "TCS NQT PYQ", Difficulty.MEDIUM,
+                "In a certain code, 'COMPUTER' is written as 'RFUVQNPC'. How is 'MEDICINE' written in that code?",
+                "EOJDJEFM", "EOJDEJFM", "MFEJDJOE", "MFEDJJOE", "A",
+                "Reverse the word and shift middle letters +1 (first and last swapped/shifted): classic TCS coding-decoding pattern -> EOJDJEFM.");
+        add("TCS", "Aptitude", "TCS NQT PYQ", Difficulty.EASY,
+                "The LCM of two numbers is 48 and their ratio is 2 : 3. Find the sum of the two numbers.",
+                "24", "32", "40", "48", "C",
+                "Numbers = 2x, 3x -> LCM = 6x = 48 -> x = 8. Sum = 5x = 40.");
+        add("TCS", "Verbal", "TCS NQT PYQ", Difficulty.EASY,
+                "Choose the correct one-word substitution: 'A remedy for all diseases'",
+                "Antidote", "Panacea", "Antibiotic", "Vaccine", "B",
+                "Panacea means a universal cure for all illnesses or difficulties.");
     }
 
     private void seedAccenture() {
@@ -173,6 +193,26 @@ public class CompanyQuestionSeeder implements CommandLineRunner {
                 "Find the odd one out: 27, 64, 125, 144, 216",
                 "64", "125", "144", "216", "C",
                 "27 (3^3), 64 (4^3), 125 (5^3), 216 (6^3) are perfect cubes; 144 (12^2) is not a cube.");
+        add("Accenture", "Pseudocode", "Accenture PYQ", Difficulty.MEDIUM,
+                "Predict the output:\nInteger i = 1, j = 10\nwhile (i < j)\n  i = i + 2\n  j = j - 1\nend while\nPrint i, j",
+                "5 8", "7 7", "6 7", "7 6", "B",
+                "Iter 1: i=3, j=9; Iter 2: i=5, j=8; Iter 3: i=7, j=7. Loop stops (7 < 7 false). Prints 7 7.");
+        add("Accenture", "Technical", "Accenture PYQ", Difficulty.EASY,
+                "Which port number does HTTPS use by default?",
+                "21", "80", "443", "3306", "C",
+                "HTTPS uses port 443; HTTP uses port 80.");
+        add("Accenture", "Technical", "Accenture PYQ", Difficulty.EASY,
+                "In Cloud Computing, which model gives developers a managed runtime to deploy apps without managing OS/servers (e.g., Render, Heroku)?",
+                "IaaS", "PaaS", "SaaS", "NaaS", "B",
+                "PaaS (Platform as a Service) manages OS, runtime, and scaling while you deploy code.");
+        add("Accenture", "Aptitude", "Accenture PYQ", Difficulty.MEDIUM,
+                "A bag contains 3 red and 5 blue balls. One ball is drawn at random. What is the probability it is NOT red?",
+                "3/8", "5/8", "1/2", "3/5", "B",
+                "Total = 8, non-red = 5 -> 5/8.");
+        add("Accenture", "Verbal", "Accenture PYQ", Difficulty.EASY,
+                "Fill in the blank: 'She has been living in Pune ___ 2019.'",
+                "for", "since", "from", "by", "B",
+                "'since' is used with a specific starting point in time (2019).");
     }
 
     private void seedInfosys() {
@@ -236,6 +276,26 @@ public class CompanyQuestionSeeder implements CommandLineRunner {
                 "Select the correctly punctuated/grammatical sentence:",
                 "Each of the boys have a pen.", "Each of the boys has a pen.", "Each of the boy has a pen.", "Each of the boys are having a pen.", "B",
                 "'Each' is singular, followed by a plural noun ('boys') and a singular verb ('has').");
+        add("Infosys", "Pseudocode", "Infosys PYQ", Difficulty.MEDIUM,
+                "What will be printed?\nInteger n = 1234, sum = 0\nwhile (n > 0)\n  sum = sum + (n mod 10)\n  n = n / 10\nend while\nPrint sum",
+                "4", "10", "12", "24", "B",
+                "Sums all digits of 1234: 4 + 3 + 2 + 1 = 10.");
+        add("Infosys", "Aptitude", "Infosys PYQ", Difficulty.MEDIUM,
+                "Two fair dice are thrown together. What is the probability of getting a sum of 7?",
+                "1/12", "1/6", "1/9", "5/36", "B",
+                "6 favorable pairs out of 36: (1,6),(2,5),(3,4),(4,3),(5,2),(6,1) -> 6/36 = 1/6.");
+        add("Infosys", "Reasoning", "Infosys PYQ", Difficulty.MEDIUM,
+                "A clock shows 4:20. What is the acute angle between the hour hand and the minute hand?",
+                "0 deg", "10 deg", "15 deg", "20 deg", "B",
+                "|30(4) - 5.5(20)| = |120 - 110| = 10 degrees.");
+        add("Infosys", "Technical", "Infosys PYQ", Difficulty.MEDIUM,
+                "Which SQL JOIN returns all rows from the left table and matched rows from the right table (NULL if no match)?",
+                "INNER JOIN", "LEFT OUTER JOIN", "RIGHT OUTER JOIN", "CROSS JOIN", "B",
+                "LEFT JOIN keeps all rows from the left table.");
+        add("Infosys", "Technical", "Infosys PYQ", Difficulty.EASY,
+                "What is the worst-case time complexity of Merge Sort?",
+                "O(n)", "O(n log n)", "O(n^2)", "O(log n)", "B",
+                "Merge Sort always splits in half and merges in O(n) -> O(n log n) in all cases.");
     }
 
     private void seedWipro() {
@@ -299,6 +359,26 @@ public class CompanyQuestionSeeder implements CommandLineRunner {
                 "If 'TABLE' is coded as 'UBCMF', how is 'CHAIR' coded?",
                 "DIBJS", "DIBJT", "DJBJS", "EIBJS", "A",
                 "Each letter is shifted +1 forward: C->D, H->I, A->B, I->J, R->S -> DIBJS.");
+        add("Wipro", "Aptitude", "Wipro NLTH PYQ", Difficulty.MEDIUM,
+                "In how many ways can 6 people be seated around a circular table?",
+                "720", "120", "60", "360", "B",
+                "Circular permutations = (n - 1)! = 5! = 120.");
+        add("Wipro", "Technical", "Wipro NLTH PYQ", Difficulty.MEDIUM,
+                "Which ACID property guarantees that once a transaction is committed, its changes survive even a power failure?",
+                "Atomicity", "Consistency", "Isolation", "Durability", "D",
+                "Durability ensures committed data is persisted permanently.");
+        add("Wipro", "Technical", "Wipro NLTH PYQ", Difficulty.EASY,
+                "What is the time complexity of building a Binary Heap from an unsorted array of n elements?",
+                "O(n)", "O(n log n)", "O(log n)", "O(n^2)", "A",
+                "Bottom-up Floyd's heapify builds a heap in O(n) time.");
+        add("Wipro", "Pseudocode", "Wipro NLTH PYQ", Difficulty.EASY,
+                "What is the output?\nint x = 3;\nint y = (x << 2) + (x >> 1);\nprintf(\"%d\", y);",
+                "12", "13", "14", "7", "B",
+                "3 << 2 = 12, 3 >> 1 = 1 -> 12 + 1 = 13.");
+        add("Wipro", "Verbal", "Wipro NLTH PYQ", Difficulty.EASY,
+                "Meaning of the idiom 'Break the ice':",
+                "End a friendship", "Initiate conversation in an awkward silence", "Freeze water", "Take a break", "B",
+                "'Break the ice' means to make people feel comfortable and start a conversation.");
     }
 
     private void seedCapgemini() {
@@ -362,6 +442,26 @@ public class CompanyQuestionSeeder implements CommandLineRunner {
                 "Choose the antonym of 'MITIGATE':",
                 "Alleviate", "Aggravate", "Soften", "Lessen", "B",
                 "'Mitigate' means to make less severe; its opposite is 'Aggravate' (make worse).");
+        add("Capgemini", "Pseudocode", "Capgemini PYQ", Difficulty.MEDIUM,
+                "Predict the output:\nInteger a = 5, b = 3\na = a ^ b\nb = a ^ b\na = a ^ b\nPrint a, b",
+                "5 3", "3 5", "0 0", "8 2", "B",
+                "XOR swap exchanges a and b -> prints 3 5.");
+        add("Capgemini", "Technical", "Capgemini PYQ", Difficulty.MEDIUM,
+                "Which data structure is used by Breadth-First Search (BFS) on a graph?",
+                "Stack", "Queue", "Priority Queue only", "Trie", "B",
+                "BFS explores level by level using a FIFO Queue.");
+        add("Capgemini", "Technical", "Capgemini PYQ", Difficulty.EASY,
+                "Which SQL command removes all rows from a table quickly while keeping the table structure intact?",
+                "DROP", "DELETE", "TRUNCATE", "REMOVE", "C",
+                "TRUNCATE TABLE deallocates all rows fast while keeping the table schema.");
+        add("Capgemini", "Aptitude", "Capgemini PYQ", Difficulty.MEDIUM,
+                "A 40L mixture has milk and water in ratio 3 : 1. How much water should be added to make the ratio 2 : 1?",
+                "4 L", "5 L", "6 L", "8 L", "B",
+                "Milk = 30L, Water = 10L. To make 2:1, water must be 15L -> add 5L.");
+        add("Capgemini", "Reasoning", "Capgemini PYQ", Difficulty.EASY,
+                "Find the next term in the series: 2, 6, 12, 20, 30, ?",
+                "40", "42", "44", "46", "B",
+                "Pattern n*(n+1): 1*2, 2*3, 3*4, 4*5, 5*6, 6*7 = 42.");
     }
 }
 

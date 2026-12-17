@@ -1,0 +1,41 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [6 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
+5 0 obj << /Length 1942 >> stream
+BT /F1 8.5 Tf 0.45 0.50 0.58 rg 48 28 Td (TechPrep Academy - Placement & DSA Study Guide) Tj ET
+0.08 0.72 0.65 rg 48 754 499 46 re f
+BT /F2 17 Tf 1 1 1 rg 62 776 Td (Company-Wise Prep & Pseudocode Guide) Tj ET
+BT /F1 10 Tf 0.92 0.99 0.97 rg 62 761 Td (TCS NQT, Accenture, Infosys, Wipro NLTH & Capgemini Patterns) Tj ET
+0.06 0.09 0.16 rg BT /F2 12.5 Tf 48 724 Td (1. Campus Drive Exam Patterns) Tj ET
+0.80 0.84 0.88 RG 0.8 w 48 719 m 547 719 l S
+BT /F1 10 Tf 0.20 0.25 0.33 rg 54 703 Td (TCS NQT: Numerical Ability, Reasoning, Verbal + Coding \(Foundation + Advanced\).) Tj ET
+BT /F1 10 Tf 0.20 0.25 0.33 rg 54 686 Td (Accenture: Cognitive + Technical \(Pseudocode, MS Office, Networking, Cloud\) +) Tj ET
+BT /F1 10 Tf 0.20 0.25 0.33 rg 54 672 Td (Coding.) Tj ET
+BT /F1 10 Tf 0.20 0.25 0.33 rg 54 655 Td (Infosys: Reasoning, Mathematical Ability, Verbal + Pseudocode + Cryptarithmetic.) Tj ET
+BT /F1 10 Tf 0.20 0.25 0.33 rg 54 638 Td (Wipro NLTH: Quantitative Aptitude, Logical, Verbal + Essay + 2 Coding Questions.) Tj ET
+BT /F1 10 Tf 0.20 0.25 0.33 rg 54 621 Td (Capgemini Exceller: Pseudocode \(Bitwise/Loops\), English Communication, Game-Based) Tj ET
+BT /F1 10 Tf 0.20 0.25 0.33 rg 54 607 Td (& Coding.) Tj ET
+0.06 0.09 0.16 rg BT /F2 12.5 Tf 48 582 Td (2. Top Pseudocode Traps \(Must Know!\)) Tj ET
+0.80 0.84 0.88 RG 0.8 w 48 577 m 547 577 l S
+BT /F1 10 Tf 0.20 0.25 0.33 rg 54 561 Td (XOR Self-Cancel: \(a ^ b\) ^ a = b  |  a ^ a = 0  |  a ^ 0 = a.) Tj ET
+BT /F1 10 Tf 0.20 0.25 0.33 rg 54 544 Td (Bitwise Shift: x << 1 = x * 2  |  x >> 1 = floor\(x / 2\).) Tj ET
+BT /F1 10 Tf 0.20 0.25 0.33 rg 54 527 Td (Integer Division: 7 / 4 = 1 \(decimals are dropped in C/C++/Java integers\).) Tj ET
+BT /F1 10 Tf 0.20 0.25 0.33 rg 54 510 Td (continue skips current iteration; break exits the loop immediately.) Tj ET
+BT /F1 10 Tf 0.20 0.25 0.33 rg 54 493 Td (Recursion: Always trace base case first before summing recursive return values.) Tj ET
+endstream endobj
+6 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >> endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000185 00000 n 
+0000000260 00000 n 
+0000002254 00000 n 
+trailer << /Size 7 /Root 1 0 R >>
+startxref
+2390
+%%EOF
