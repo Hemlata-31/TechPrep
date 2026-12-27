@@ -9,6 +9,7 @@
     <style>
         :root {
             --bg: #f8fafc;
+            --nav-bg: rgba(248, 250, 252, 0.88);
             --surface: #ffffff;
             --surface-soft: #f1f5f9;
             --text: #0f172a;
@@ -20,6 +21,7 @@
         }
         body.dark-theme {
             --bg: #0f172a;
+            --nav-bg: rgba(15, 23, 42, 0.88);
             --surface: #1e293b;
             --surface-soft: #263348;
             --text: #f1f5f9;
@@ -30,6 +32,7 @@
         }
         body.sand-theme {
             --bg: #faf6f0;
+            --nav-bg: rgba(250, 246, 240, 0.9);
             --surface: #fffdf9;
             --surface-soft: #f3ece1;
             --text: #292524;
@@ -40,6 +43,7 @@
         }
         body.ocean-theme {
             --bg: #091526;
+            --nav-bg: rgba(9, 21, 38, 0.9);
             --surface: #112240;
             --surface-soft: #172a45;
             --text: #e2e8f0;
@@ -56,11 +60,10 @@
         /* Navbar */
         .nav-wrap {
             position: sticky; top: 0; z-index: 50;
-            background: rgba(248, 250, 252, 0.85);
+            background: var(--nav-bg);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border);
         }
-        body.dark-theme .nav-wrap { background: rgba(15, 23, 42, 0.85); }
         .nav-inner {
             max-width: 1120px; margin: 0 auto; padding: 0.9rem 1.5rem;
             display: flex; align-items: center; justify-content: space-between; gap: 1rem;
@@ -87,17 +90,36 @@
         .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
         .btn-ghost { background: transparent; color: var(--text); border-color: var(--border); }
         .btn-ghost:hover { background: var(--surface-soft); }
-        .icon-btn {
-            width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--border);
-            background: var(--surface); color: var(--muted); cursor: pointer;
-            display: inline-flex; align-items: center; justify-content: center;
+
+        /* Theme Dropdown */
+        .theme-menu-wrap { position: relative; }
+        .theme-pill-btn {
+            display: inline-flex; align-items: center; gap: 6px;
+            height: 36px; padding: 0 0.75rem; border-radius: 9px;
+            border: 1px solid var(--border); background: var(--surface);
+            color: var(--text); font-size: 0.82rem; font-weight: 600; cursor: pointer;
         }
-        .icon-btn:hover { color: var(--text); }
+        .theme-pill-btn:hover { background: var(--surface-soft); }
+        .theme-dropdown {
+            display: none; position: absolute; right: 0; top: 44px; width: 175px;
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: 12px; padding: 0.4rem;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16); z-index: 60;
+        }
+        .theme-dropdown.open { display: block; }
+        .theme-opt {
+            width: 100%; display: flex; align-items: center; gap: 8px;
+            padding: 0.5rem 0.65rem; border: none; background: transparent;
+            color: var(--text); font-size: 0.84rem; font-weight: 500;
+            border-radius: 8px; cursor: pointer; text-align: left;
+        }
+        .theme-opt:hover, .theme-opt.active { background: var(--surface-soft); font-weight: 600; }
+        .swatch { width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--border); flex-shrink: 0; }
 
         /* Hero */
         .hero {
-            max-width: 1120px; margin: 0 auto; padding: 4.5rem 1.5rem 3.5rem;
-            display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: center;
+            max-width: 1120px; margin: 0 auto; padding: 4rem 1.5rem 2.75rem;
+            display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 2.75rem; align-items: center;
         }
         .pill {
             display: inline-flex; align-items: center; gap: 7px;
@@ -105,6 +127,9 @@
             background: rgba(20, 184, 166, 0.12); color: var(--primary-dark); margin-bottom: 1.1rem;
         }
         body.dark-theme .pill { color: #5eead4; background: rgba(20, 184, 166, 0.18); }
+        body.ocean-theme .pill { color: #7dd3fc; background: rgba(56, 189, 248, 0.16); }
+        body.sand-theme .pill { color: #b45309; background: rgba(217, 119, 6, 0.14); }
+
         .hero h1 {
             font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.15;
             letter-spacing: -0.03em; margin-bottom: 1.1rem;
@@ -113,31 +138,67 @@
             background: linear-gradient(135deg, var(--primary), var(--accent));
             -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         }
-        .hero p { font-size: 1.05rem; color: var(--muted); max-width: 520px; margin-bottom: 1.75rem; }
-        .hero-ctas { display: flex; gap: 0.85rem; flex-wrap: wrap; margin-bottom: 1.75rem; }
+        .hero p { font-size: 1.04rem; color: var(--muted); max-width: 520px; margin-bottom: 1.65rem; }
+        .hero-ctas { display: flex; gap: 0.85rem; flex-wrap: wrap; margin-bottom: 1.65rem; }
         .hero-ctas .btn { padding: 0.78rem 1.4rem; font-size: 0.96rem; }
-        .hero-meta { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 0.85rem; color: var(--muted); }
+        .hero-meta { display: flex; gap: 1.35rem; flex-wrap: wrap; font-size: 0.85rem; color: var(--muted); }
         .hero-meta span { display: inline-flex; align-items: center; gap: 6px; }
         .hero-meta i { color: var(--primary); }
 
-        /* Hero Code Preview Card */
+        /* Hero Interactive Preview Card */
         .preview-card {
             background: #0b1120; color: #e2e8f0; border-radius: 16px;
-            border: 1px solid #1e293b; box-shadow: 0 20px 45px rgba(15, 23, 42, 0.18);
+            border: 1px solid #1e293b; box-shadow: 0 20px 45px rgba(15, 23, 42, 0.2);
             overflow: hidden;
         }
         .preview-top {
-            display: flex; align-items: center; justify-content: space-between;
-            padding: 0.75rem 1rem; background: #111827; border-bottom: 1px solid #1e293b;
-            font-size: 0.8rem; color: #94a3b8;
+            display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+            padding: 0.65rem 1rem; background: #111827; border-bottom: 1px solid #1e293b;
+            font-size: 0.78rem; color: #94a3b8;
         }
         .dots { display: flex; gap: 6px; }
         .dots span { width: 10px; height: 10px; border-radius: 50%; }
-        .preview-code {
-            padding: 1.25rem; font-family: Consolas, 'Courier New', monospace; font-size: 0.86rem;
-            line-height: 1.65; overflow-x: auto; color: #cbd5e1;
+        .preview-tabs { display: flex; gap: 4px; }
+        .preview-tab {
+            padding: 0.3rem 0.65rem; border-radius: 6px; border: none;
+            background: transparent; color: #94a3b8; font-size: 0.76rem; font-weight: 600; cursor: pointer;
         }
-        .kw { color: #c084fc; } .fn { color: #38bdf8; } .cm { color: #64748b; } .num { color: #34d399; }
+        .preview-tab.active { background: #1e293b; color: #f8fafc; }
+        .preview-pane { display: none; }
+        .preview-pane.active { display: block; }
+
+        .preview-code {
+            padding: 1.15rem 1.25rem; font-family: Consolas, 'Courier New', monospace; font-size: 0.83rem;
+            line-height: 1.62; overflow-x: auto; color: #cbd5e1; min-height: 215px;
+        }
+        .kw { color: #c084fc; } .fn { color: #38bdf8; } .cm { color: #64748b; } .num { color: #34d399; } .str { color: #fbbf24; }
+        .viz-box {
+            padding: 1.15rem 1.25rem; min-height: 215px; display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem;
+        }
+        .viz-bars { display: flex; align-items: flex-end; gap: 8px; height: 95px; padding-top: 0.5rem; }
+        .viz-bar {
+            flex: 1; border-radius: 6px 6px 0 0; background: #334155;
+            display: flex; align-items: flex-start; justify-content: center;
+            padding-top: 4px; font-size: 0.74rem; font-weight: 700; color: #f8fafc;
+        }
+        .viz-bar.hi { background: #14b8a6; }
+        .viz-bar.ptr { background: #6366f1; }
+        .viz-vars {
+            background: #111827; border: 1px solid #1e293b; border-radius: 8px;
+            padding: 0.65rem 0.85rem; font-family: Consolas, monospace; font-size: 0.78rem; color: #94a3b8;
+        }
+        .cpyq-box {
+            padding: 1.15rem 1.25rem; min-height: 215px; display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem;
+        }
+        .cpyq-tag {
+            display: inline-flex; align-items: center; gap: 6px; font-size: 0.74rem; font-weight: 700;
+            padding: 0.25rem 0.6rem; border-radius: 6px; background: rgba(99, 102, 241, 0.2); color: #a5b4fc; width: fit-content;
+        }
+        .cpyq-q { font-size: 0.9rem; color: #f1f5f9; font-weight: 500; }
+        .cpyq-ans {
+            background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35);
+            border-radius: 8px; padding: 0.6rem 0.8rem; font-size: 0.8rem; color: #6ee7b7;
+        }
         .preview-footer {
             display: flex; justify-content: space-between; align-items: center;
             padding: 0.75rem 1.15rem; background: #111827; border-top: 1px solid #1e293b;
@@ -145,9 +206,34 @@
         }
         .status-ok { color: #34d399; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
 
+        /* Stats & Company Strip */
+        .stats-wrap { max-width: 1120px; margin: 0 auto; padding: 0.5rem 1.5rem 2rem; }
+        .stats-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;
+            background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+            padding: 1.25rem 1.5rem;
+        }
+        .stat-item { text-align: center; }
+        .stat-num {
+            font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .stat-label { font-size: 0.82rem; color: var(--muted); font-weight: 500; }
+
+        .company-strip {
+            max-width: 1120px; margin: 0 auto; padding: 1.25rem 1.5rem 0.5rem;
+            display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.75rem;
+        }
+        .company-strip-label { font-size: 0.84rem; color: var(--muted); font-weight: 600; margin-right: 0.25rem; }
+        .company-badge {
+            padding: 0.4rem 0.9rem; border-radius: 99px; font-size: 0.82rem; font-weight: 700;
+            background: var(--surface); border: 1px solid var(--border); color: var(--text);
+        }
+
         /* Sections */
-        .section { max-width: 1120px; margin: 0 auto; padding: 3.5rem 1.5rem; }
-        .section-head { text-align: center; max-width: 600px; margin: 0 auto 2.5rem; }
+        .section { max-width: 1120px; margin: 0 auto; padding: 3.25rem 1.5rem; }
+        .section-head { text-align: center; max-width: 640px; margin: 0 auto 2.25rem; }
         .section-head h2 { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
         .section-head p { color: var(--muted); font-size: 0.98rem; }
 
@@ -168,47 +254,31 @@
         .feature-card h3 { font-size: 1.02rem; font-weight: 700; margin-bottom: 0.4rem; }
         .feature-card p { font-size: 0.88rem; color: var(--muted); }
 
-        /* Interactive Mini Demo */
-        .demo-card {
-            max-width: 760px; margin: 0 auto;
-            background: var(--surface); border: 1px solid var(--border);
-            border-radius: 16px; padding: 1.75rem;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+        /* Bottom CTA */
+        .cta-banner {
+            max-width: 1120px; margin: 1rem auto 2rem; padding: 0 1.5rem;
         }
-        .demo-options {
-            display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin: 1.25rem 0;
+        .cta-inner {
+            background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+            padding: 2.25rem 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap;
         }
-        .demo-opt {
-            display: flex; align-items: center; gap: 10px; padding: 0.8rem 1rem;
-            border: 1.5px solid var(--border); border-radius: 10px; background: var(--surface);
-            color: var(--text); cursor: pointer; text-align: left; font-size: 0.9rem; transition: all 0.2s;
-        }
-        .demo-opt:hover { border-color: var(--primary); background: var(--surface-soft); }
-        .demo-opt.correct { border-color: #10b981; background: rgba(16, 185, 129, 0.12); color: #10b981; font-weight: 600; }
-        .demo-opt.wrong { border-color: #ef4444; background: rgba(239, 68, 68, 0.12); color: #ef4444; }
-        .demo-key {
-            width: 26px; height: 26px; border-radius: 50%; background: var(--surface-soft);
-            display: inline-flex; align-items: center; justify-content: center;
-            font-weight: 700; font-size: 0.8rem; flex-shrink: 0;
-        }
-        .demo-feedback {
-            display: none; padding: 0.9rem 1rem; border-radius: 10px;
-            background: var(--surface-soft); font-size: 0.88rem; color: var(--text);
-        }
+        .cta-inner h2 { font-size: 1.45rem; font-weight: 800; margin-bottom: 0.35rem; }
+        .cta-inner p { color: var(--muted); font-size: 0.95rem; }
 
         /* Footer */
         footer {
-            border-top: 1px solid var(--border); padding: 2rem 1.5rem; margin-top: 2rem;
+            border-top: 1px solid var(--border); padding: 2rem 1.5rem; margin-top: 1.5rem;
             text-align: center; color: var(--muted); font-size: 0.88rem;
         }
 
         @media (max-width: 880px) {
             .hero { grid-template-columns: 1fr; padding-top: 2.5rem; }
             .features-grid { grid-template-columns: repeat(2, 1fr); }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
             .nav-links { display: none; }
         }
         @media (max-width: 580px) {
-            .features-grid, .demo-options { grid-template-columns: 1fr; }
+            .features-grid, .stats-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -220,12 +290,21 @@
                 TechPrep Academy
             </a>
             <nav class="nav-links">
-                <a href="#features">Tracks &amp; Features</a>
+                <a href="#features">Features</a>
+                <a href="#companies">Company Prep</a>
             </nav>
             <div class="nav-actions" id="navActions">
-                <button class="icon-btn" id="landingThemeBtn" title="Toggle Dark Mode">
-                    <i class="fas fa-moon"></i>
-                </button>
+                <div class="theme-menu-wrap">
+                    <button class="theme-pill-btn" id="landingThemeBtn" type="button" title="Switch Theme">
+                        <i class="fas fa-sun"></i> <span>Theme</span>
+                    </button>
+                    <div class="theme-dropdown" id="themeDropdown">
+                        <button class="theme-opt" data-theme="light"><span class="swatch" style="background:#f8fafc;"></span> Light</button>
+                        <button class="theme-opt" data-theme="dark"><span class="swatch" style="background:#0f172a;"></span> Midnight Slate</button>
+                        <button class="theme-opt" data-theme="sand"><span class="swatch" style="background:#f3ece1;"></span> Warm Sand</button>
+                        <button class="theme-opt" data-theme="ocean"><span class="swatch" style="background:#112240;"></span> Ocean Blue</button>
+                    </div>
+                </div>
                 <a href="/login.html" class="btn btn-ghost">Log in</a>
                 <a href="/register.html" class="btn btn-primary">Get Started</a>
             </div>
@@ -234,16 +313,16 @@
 
     <section class="hero">
         <div>
-            <span class="pill"><i class="fas fa-sparkles"></i> Placement &amp; DSA Prep Platform</span>
+            <span class="pill"><i class="fas fa-sparkles"></i> All-in-One Placement &amp; DSA Platform</span>
             <h1>Master Aptitude, CS Core &amp; <span>DSA Coding</span> in One Place.</h1>
-            <p>Practice Aptitude, Logical Reasoning, Verbal, Core CS, and LeetCode-style DSA problems in a live sandbox with visual analytics.</p>
+            <p>Practice Aptitude, Reasoning, Verbal, Core CS, Company PYQs, and LeetCode-style DSA problems with a live code runner, step-by-step visualizer, and downloadable PDF notes.</p>
             <div class="hero-ctas" id="heroCtas">
                 <a href="/register.html" class="btn btn-primary"><i class="fas fa-rocket"></i> Start Practicing Free</a>
                 <a href="/login.html" class="btn btn-ghost"><i class="fas fa-sign-in-alt"></i> Log in</a>
             </div>
             <div class="hero-meta">
                 <span><i class="fas fa-check-circle"></i> Java · Python · C++ Runner</span>
-                <span><i class="fas fa-check-circle"></i> Daily Streaks &amp; Notes</span>
+                <span><i class="fas fa-check-circle"></i> Step-by-Step Visualizer</span>
                 <span><i class="fas fa-check-circle"></i> 100% Free</span>
             </div>
         </div>
@@ -255,9 +334,15 @@
                     <span style="background:#f59e0b;"></span>
                     <span style="background:#10b981;"></span>
                 </div>
-                <span>TwoSum.java — Coding Arena</span>
+                <div class="preview-tabs">
+                    <button class="preview-tab active" data-pane="pane-code">Coding Arena</button>
+                    <button class="preview-tab" data-pane="pane-viz">Visualizer</button>
+                    <button class="preview-tab" data-pane="pane-pyq">Company PYQs</button>
+                </div>
             </div>
-            <pre class="preview-code"><span class="kw">class</span> Solution {
+
+            <div class="preview-pane active" id="pane-code">
+                <pre class="preview-code"><span class="kw">class</span> Solution {
     <span class="kw">public int</span>[] <span class="fn">twoSum</span>(<span class="kw">int</span>[] nums, <span class="kw">int</span> target) {
         Map&lt;Integer, Integer&gt; map = <span class="kw">new</span> HashMap&lt;&gt;();
         <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; nums.length; i++) {
@@ -269,51 +354,118 @@
         <span class="kw">return new int</span>[]{};
     }
 }</pre>
+            </div>
+
+            <div class="preview-pane" id="pane-viz">
+                <div class="viz-box">
+                    <div style="font-size:0.8rem; color:#94a3b8;"><i class="fas fa-play-circle" style="color:#38bdf8;"></i> Step 4/8 · Binary Search &amp; Code Tracer (Java / Python / C++)</div>
+                    <div class="viz-bars">
+                        <div class="viz-bar" style="height:35%;">12</div>
+                        <div class="viz-bar" style="height:50%;">24</div>
+                        <div class="viz-bar ptr" style="height:68%;">38</div>
+                        <div class="viz-bar hi" style="height:82%;">55</div>
+                        <div class="viz-bar" style="height:95%;">71</div>
+                    </div>
+                    <div class="viz-vars">mid = 3 (arr[3] = 55) · target = 55 · Found in O(log n)</div>
+                </div>
+            </div>
+
+            <div class="preview-pane" id="pane-pyq">
+                <div class="cpyq-box">
+                    <span class="cpyq-tag"><i class="fas fa-building"></i> TCS NQT · Quant &amp; Coding</span>
+                    <div class="cpyq-q">A train 150 m long passes a pole in 15 seconds. What is its speed in km/h?</div>
+                    <div class="cpyq-ans"><i class="fas fa-check-circle"></i> Answer: 36 km/h &nbsp;·&nbsp; 150/15 = 10 m/s × 18/5 = 36 km/h</div>
+                </div>
+            </div>
+
             <div class="preview-footer">
-                <span class="status-ok"><i class="fas fa-check-circle"></i> Accepted · 4/4 Test Cases</span>
-                <span style="color:#94a3b8;">🔥 7-Day Streak</span>
+                <span class="status-ok"><i class="fas fa-check-circle"></i> Live Execution · Instant Feedback</span>
+                <span style="color:#94a3b8;">40+ DSA · 250 PYQs</span>
             </div>
         </div>
     </section>
 
+    <div class="stats-wrap">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-num">1,000+</div>
+                <div class="stat-label">Curated Practice MCQs</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">40</div>
+                <div class="stat-label">DSA Coding Problems</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">250</div>
+                <div class="stat-label">Company-Wise PYQs</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">14+</div>
+                <div class="stat-label">Topic Study Notes PDFs</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="company-strip" id="companies">
+        <span class="company-strip-label">Prepare for Top Recruiters (50 PYQs each):</span>
+        <span class="company-badge">TCS</span>
+        <span class="company-badge">Accenture</span>
+        <span class="company-badge">Infosys</span>
+        <span class="company-badge">Wipro</span>
+        <span class="company-badge">Capgemini</span>
+    </div>
+
     <section class="section" id="features">
         <div class="section-head">
             <h2>Everything You Need to Crack Placements</h2>
-            <p>Complete preparation across Aptitude, Reasoning, Core CS, and DSA Coding.</p>
+            <p>Complete preparation across Aptitude, Reasoning, Core CS, Company Tracks, and DSA Coding.</p>
         </div>
         <div class="features-grid">
             <div class="feature-card">
-                <span class="feature-icon"><i class="fas fa-calculator"></i></span>
-                <h3>Quantitative Aptitude</h3>
-                <p>Master Percentages, Profit &amp; Loss, Time &amp; Work, Probability, Permutations, and Data Interpretation.</p>
-            </div>
-            <div class="feature-card">
-                <span class="feature-icon" style="color:#8b5cf6; background:rgba(139,92,246,0.12);"><i class="fas fa-brain"></i></span>
-                <h3>Logical Reasoning &amp; Verbal</h3>
-                <p>Sharpen Number Series, Puzzles, Syllogisms, Blood Relations, Reading Comprehension, and Grammar.</p>
-            </div>
-            <div class="feature-card">
-                <span class="feature-icon" style="color:#3b82f6; background:rgba(59,130,246,0.12);"><i class="fas fa-code"></i></span>
+                <span class="feature-icon"><i class="fas fa-code"></i></span>
                 <h3>DSA Coding Arena</h3>
-                <p>Solve classic interview problems in Java, Python, or C++ with a VS Code–style editor and live test cases.</p>
+                <p>Solve 40 classic interview problems in Java, Python, or C++ with Problem Decoder hints and live test cases.</p>
             </div>
             <div class="feature-card">
-                <span class="feature-icon" style="color:#0ea5e9; background:rgba(14,165,233,0.12);"><i class="fas fa-microchip"></i></span>
-                <h3>Core CS &amp; Technical</h3>
-                <p>Revise DBMS, Operating Systems, Computer Networks, OOPs, Java, SQL, and Spring Boot essentials.</p>
+                <span class="feature-icon" style="color:#6366f1; background:rgba(99,102,241,0.12);"><i class="fas fa-project-diagram"></i></span>
+                <h3>Code &amp; Algo Visualizer</h3>
+                <p>Trace your own Java, Python, or C++ code step-by-step and watch sorting, graphs, and DP come alive.</p>
             </div>
             <div class="feature-card">
-                <span class="feature-icon" style="color:#f59e0b; background:rgba(245,158,11,0.12);"><i class="fas fa-fire"></i></span>
-                <h3>Daily Challenge &amp; Notes</h3>
-                <p>Stay consistent with Daily Questions, streaks, per-question timers, and auto-saved topic notes.</p>
+                <span class="feature-icon" style="color:#0ea5e9; background:rgba(14,165,233,0.12);"><i class="fas fa-building"></i></span>
+                <h3>Company-Wise Prep</h3>
+                <p>Practice 250 real-style placement questions tailored for TCS, Accenture, Infosys, Wipro, and Capgemini.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon" style="color:#10b981; background:rgba(16,185,129,0.12);"><i class="fas fa-calculator"></i></span>
+                <h3>Aptitude, Reasoning &amp; Verbal</h3>
+                <p>Master Percentages, Boats &amp; Trains, Syllogisms, Puzzles, Grammar, and Para Jumbles with solutions.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon" style="color:#f59e0b; background:rgba(245,158,11,0.12);"><i class="fas fa-file-pdf"></i></span>
+                <h3>Study Notes PDFs &amp; Core CS</h3>
+                <p>Download 14+ formula cheat-sheet PDFs and revise OS, DBMS, CN, OOPs, and Cloud &amp; DevOps basics.</p>
             </div>
             <div class="feature-card">
                 <span class="feature-icon" style="color:#ec4899; background:rgba(236,72,153,0.12);"><i class="fas fa-trophy"></i></span>
-                <h3>Mock Tests &amp; Analytics</h3>
-                <p>Simulate full-length placement exams, track Chart.js analytics, and climb the live Leaderboard.</p>
+                <h3>Mock Tests, Streaks &amp; Ranks</h3>
+                <p>Take full-length timed mock exams, review mistakes, track analytics, and climb the live Leaderboard.</p>
             </div>
         </div>
     </section>
+
+    <div class="cta-banner">
+        <div class="cta-inner">
+            <div>
+                <h2>Ready to crack your next placement drive?</h2>
+                <p>Create a free account in seconds and start solving Aptitude, DSA, and Company PYQs today.</p>
+            </div>
+            <div style="display:flex; gap:0.75rem; flex-wrap:wrap;" id="bottomCtas">
+                <a href="/register.html" class="btn btn-primary"><i class="fas fa-rocket"></i> Create Free Account</a>
+                <a href="/login.html" class="btn btn-ghost">Log in</a>
+            </div>
+        </div>
+    </div>
 
     <footer>
         TechPrep Academy · Built for Placement &amp; DSA Preparation ·
@@ -322,56 +474,72 @@
     </footer>
 
     <script>
-        // Sync 4 themes (light, dark, sand, ocean) with rest of app
         const LANDING_THEMES = ['light', 'dark', 'sand', 'ocean'];
+        const LANDING_LABELS = { light: 'Light', dark: 'Slate', sand: 'Sand', ocean: 'Ocean' };
         const LANDING_ICONS = { light: 'fa-sun', dark: 'fa-moon', sand: 'fa-feather-alt', ocean: 'fa-water' };
+
         function applyLandingTheme(t) {
+            if (!LANDING_THEMES.includes(t)) t = 'light';
             document.body.classList.remove('dark-theme', 'sand-theme', 'ocean-theme');
             if (t === 'dark') document.body.classList.add('dark-theme');
             if (t === 'sand') document.body.classList.add('sand-theme');
             if (t === 'ocean') document.body.classList.add('ocean-theme');
             localStorage.setItem('theme', t);
-            const ic = `<i class="fas ${LANDING_ICONS[t] || 'fa-sun'}"></i>`;
-            const b1 = document.getElementById('landingThemeBtn');
-            const b2 = document.getElementById('landingThemeBtn2');
-            if (b1) b1.innerHTML = ic;
-            if (b2) b2.innerHTML = ic;
-        }
-        applyLandingTheme(localStorage.getItem('theme') || 'light');
-        document.getElementById('landingThemeBtn').addEventListener('click', () => {
-            const curr = localStorage.getItem('theme') || 'light';
-            const next = LANDING_THEMES[(LANDING_THEMES.indexOf(curr) + 1) % LANDING_THEMES.length];
-            applyLandingTheme(next);
-        });
 
-        // If user already has a token, show "Go to Dashboard" button
-        if (localStorage.getItem('token')) {
-            const curr = localStorage.getItem('theme') || 'light';
-            document.getElementById('navActions').innerHTML = `
-                <button class="icon-btn" id="landingThemeBtn2" title="Switch Theme (Light / Midnight Slate / Warm Sand)">
-                    <i class="fas ${LANDING_ICONS[curr] || 'fa-sun'}"></i>
-                </button>
-                <a href="/student/dashboard.html" class="btn btn-primary"><i class="fas fa-home"></i> Go to Dashboard</a>
-            `;
-            document.getElementById('landingThemeBtn2').addEventListener('click', () => {
-                const c = localStorage.getItem('theme') || 'light';
-                const next = LANDING_THEMES[(LANDING_THEMES.indexOf(c) + 1) % LANDING_THEMES.length];
-                applyLandingTheme(next);
+            const btn = document.getElementById('landingThemeBtn');
+            if (btn) {
+                btn.innerHTML = `<i class="fas ${LANDING_ICONS[t]}"></i> <span>${LANDING_LABELS[t]}</span>`;
+            }
+            document.querySelectorAll('.theme-opt').forEach(opt => {
+                opt.classList.toggle('active', opt.dataset.theme === t);
             });
         }
 
-        function checkDemo(btn, isCorrect) {
-            document.querySelectorAll('.demo-opt').forEach(b => b.classList.remove('correct', 'wrong'));
-            const fb = document.getElementById('demoFeedback');
-            fb.style.display = 'block';
-            if (isCorrect) {
-                btn.classList.add('correct');
-                fb.innerHTML = '<strong style="color:#10b981;"><i class="fas fa-check-circle"></i> Correct!</strong> Hash tables compute the bucket index directly via the hash function, giving <strong>O(1)</strong> average lookup — the exact reason Two Sum runs in O(n) time!';
-            } else {
-                btn.classList.add('wrong');
-                fb.innerHTML = '<strong style="color:#ef4444;"><i class="fas fa-times-circle"></i> Not quite.</strong> The answer is <strong>O(1)</strong> on average because a hash function maps keys directly to array buckets.';
+        function bindThemeMenu() {
+            const btn = document.getElementById('landingThemeBtn');
+            const menu = document.getElementById('themeDropdown');
+            if (!btn || !menu) return;
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                menu.classList.toggle('open');
+            });
+            menu.querySelectorAll('.theme-opt').forEach(opt => {
+                opt.addEventListener('click', () => {
+                    applyLandingTheme(opt.dataset.theme);
+                    menu.classList.remove('open');
+                });
+            });
+            document.addEventListener('click', () => menu.classList.remove('open'));
+        }
+
+        // Hero Preview Tabs
+        document.querySelectorAll('.preview-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.preview-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.preview-pane').forEach(p => p.classList.remove('active'));
+                tab.classList.add('active');
+                const pane = document.getElementById(tab.dataset.pane);
+                if (pane) pane.classList.add('active');
+            });
+        });
+
+        // Logged-in state updates nav + hero + bottom CTAs
+        if (localStorage.getItem('token')) {
+            const navActions = document.getElementById('navActions');
+            const themeWrap = navActions.querySelector('.theme-menu-wrap').outerHTML;
+            navActions.innerHTML = `${themeWrap}<a href="/student/dashboard.html" class="btn btn-primary"><i class="fas fa-home"></i> Go to Dashboard</a>`;
+            const heroCtas = document.getElementById('heroCtas');
+            if (heroCtas) {
+                heroCtas.innerHTML = `<a href="/student/dashboard.html" class="btn btn-primary"><i class="fas fa-home"></i> Open Student Dashboard</a>`;
+            }
+            const bottomCtas = document.getElementById('bottomCtas');
+            if (bottomCtas) {
+                bottomCtas.innerHTML = `<a href="/student/dashboard.html" class="btn btn-primary"><i class="fas fa-home"></i> Go to Dashboard</a>`;
             }
         }
+
+        applyLandingTheme(localStorage.getItem('theme') || 'light');
+        bindThemeMenu();
     </script>
 </body>
 </html>
