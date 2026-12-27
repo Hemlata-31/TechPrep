@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flip Cards — TechPrep Academy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .fc-toolbar {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.25rem;
+        }
+        .deck-pills { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        .deck-pill {
+            padding: 0.45rem 0.9rem; border-radius: 99px; font-size: 0.85rem; font-weight: 600;
+            border: 1px solid var(--border); background: var(--bg-card); color: var(--text-secondary);
+            cursor: pointer; transition: all 0.2s;
+        }
+        .deck-pill:hover { border-color: var(--primary); color: var(--text-primary); }
+        .deck-pill.active {
+            background: rgba(20, 184, 166, 0.16); border-color: var(--primary); color: var(--primary);
+        }
+        .fc-controls-row {
+            display: flex; gap: 0.65rem; flex-wrap: wrap; align-items: center; margin-bottom: 1rem;
+        }
+        .fc-controls-row input {
+            flex: 1; min-width: 210px; padding: 0.55rem 0.9rem; border-radius: 8px;
+            border: 1px solid var(--border); background: var(--bg-card); color: var(--text-primary);
+            font-size: 0.9rem;
+        }
+        .mastery-bar-wrap {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+            padding: 0.9rem 1.15rem; margin-bottom: 1.25rem;
+            display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+        }
+        .mastery-track {
+            flex: 1; min-width: 180px; height: 9px; border-radius: 99px;
+            background: var(--border-light); overflow: hidden;
+        }
+        .mastery-fill {
+            height: 100%; width: 0%; border-radius: 99px;
+            background: linear-gradient(90deg, var(--primary), #10b981);
+            transition: width 0.3s ease;
+        }
+
+        .fc-stage { max-width: 720px; margin: 0 auto; }
+        .fc-scene { perspective: 1100px; height: 300px; cursor: pointer; margin-bottom: 1.15rem; }
+        .fc-card {
+            width: 100%; height: 100%; position: relative;
+            transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(.4,.2,.2,1);
+        }
+        .fc-card.flipped { transform: rotateY(180deg); }
+        .fc-face {
+            position: absolute; inset: 0; backface-visibility: hidden;
+            border-radius: 18px; border: 1.5px solid var(--border);
+            background: var(--bg-card); box-shadow: var(--shadow-hover);
+            padding: 2rem; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; text-align: center;
+        }
+        .fc-back {
+            transform: rotateY(180deg);
+            border-color: var(--primary);
+        }
+        .fc-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 4px 12px; border-radius: 99px; font-size: 0.76rem; font-weight: 700;
+            background: rgba(20, 184, 166, 0.14); color: var(--primary); margin-bottom: 0.9rem;
+        }
+        .fc-front-title { font-size: 1.25rem; font-weight: 700; line-height: 1.45; color: var(--text-primary); }
+        .fc-hint { font-size: 0.8rem; color: var(--text-secondary); margin-top: 1.1rem; }
+        .fc-answer {
+            font-size: 1.06rem; font-weight: 600; line-height: 1.6; color: var(--text-primary);
+            white-space: pre-line; max-width: 600px;
+        }
+        .fc-example {
+            font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.85rem;
+            padding: 0.55rem 0.9rem; border-radius: 8px; background: var(--bg-main);
+            border-left: 3px solid var(--primary); max-width: 600px;
+        }
+        .fc-actions {
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 0.75rem; flex-wrap: wrap;
+        }
+        .kbd-tip {
+            text-align: center; font-size: 0.78rem; color: var(--text-secondary); margin-top: 1rem;
+        }
+        .custom-modal {
+            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+            z-index: 200; align-items: center; justify-content: center; padding: 1rem;
+        }
+        .custom-modal.open { display: flex; }
+        .custom-modal-card {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+            padding: 1.5rem; width: 100%; max-width: 480px;
+        }
+        .custom-modal-card label { display: block; font-size: 0.85rem; font-weight: 600; margin: 0.75rem 0 0.3rem; }
+        .custom-modal-card input, .custom-modal-card textarea, .custom-modal-card select {
+            width: 100%; padding: 0.55rem 0.75rem; border-radius: 8px;
+            border: 1px solid var(--border); background: var(--input-bg); color: var(--text-primary);
+            font-family: inherit; font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <h2>TechPrep</h2>
+            <nav>
+                <ul>
+                    <li><a href="/student/dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="/student/flip-cards.html" class="active"><i class="fas fa-clone"></i> Flip Cards</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="page-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+                <div>
+                    <h1><i class="fas fa-clone" style="color:var(--primary);"></i> Flip Cards</h1>
+                    <p>Quick-revision flashcards for Aptitude formulas, DSA patterns, Core CS, and Company PYQs</p>
+                </div>
+                <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+                    <button class="btn btn-outline btn-small" onclick="openCustomModal()"><i class="fas fa-plus"></i> Add Custom Card</button>
+                    <button class="btn btn-outline btn-small" onclick="shuffleDeck()"><i class="fas fa-random"></i> Shuffle</button>
+                </div>
+            </header>
+
+            <div class="fc-toolbar">
+                <div class="deck-pills" id="deckPills">
+                    <button class="deck-pill active" data-deck="ALL">All Decks</button>
+                    <button class="deck-pill" data-deck="Aptitude">Aptitude</button>
+                    <button class="deck-pill" data-deck="DSA">DSA &amp; Algo</button>
+                    <button class="deck-pill" data-deck="Core CS">Core CS</button>
+                    <button class="deck-pill" data-deck="Reasoning & Verbal">Reasoning &amp; Verbal</button>
+                    <button class="deck-pill" data-deck="Company">Company Prep</button>
+                    <button class="deck-pill" data-deck="Custom">My Cards</button>
+                </div>
+            </div>
+
+            <div class="fc-controls-row">
+                <input type="text" id="fcSearch" placeholder="Search formulas, algorithms, concepts...">
+                <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.86rem; cursor:pointer;">
+                    <input type="checkbox" id="unmasteredOnly"> Unmastered only
+                </label>
+                <button class="btn btn-outline btn-small" onclick="resetMastery()" title="Clear mastered progress">
+                    <i class="fas fa-undo"></i> Reset
+                </button>
+            </div>
+
+            <div class="mastery-bar-wrap">
+                <div style="font-size:0.88rem; font-weight:700;">
+                    Mastery: <span id="masteryText" style="color:var(--primary);">0 / 0</span>
+                </div>
+                <div class="mastery-track"><div class="mastery-fill" id="masteryFill"></div></div>
+                <div id="cardStatusBadge" style="font-size:0.8rem; font-weight:600; color:var(--text-secondary);"></div>
+            </div>
+
+            <div class="fc-stage">
+                <div class="fc-scene" onclick="flipCard()">
+                    <div class="fc-card" id="fcCard">
+                        <div class="fc-face">
+                            <span class="fc-badge" id="fcCategoryFront">Deck</span>
+                            <div class="fc-front-title" id="fcFrontText">Loading...</div>
+                            <div class="fc-hint"><i class="fas fa-sync-alt"></i> Click card or press Space to flip</div>
+                        </div>
+                        <div class="fc-face fc-back">
+                            <span class="fc-badge" id="fcCategoryBack">Answer</span>
+                            <div class="fc-answer" id="fcBackText"></div>
+                            <div class="fc-example" id="fcExampleText"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fc-actions">
+                    <div style="display:flex; gap:0.5rem; align-items:center;">
+                        <button class="btn btn-outline btn-small" onclick="moveCard(-1)"><i class="fas fa-chevron-left"></i> Prev</button>
+                        <span id="fcCounter" style="font-size:0.9rem; font-weight:700; min-width:65px; text-align:center;">0 / 0</span>
+                        <button class="btn btn-outline btn-small" onclick="moveCard(1)">Next <i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    <div style="display:flex; gap:0.6rem;">
+                        <button class="btn btn-outline btn-small" style="border-color:#f59e0b; color:#d97706;" onclick="markCard('review')">
+                            <i class="fas fa-redo"></i> Review Again
+                        </button>
+                        <button class="btn btn-small" style="background:#10b981; border-color:#10b981;" onclick="markCard('gotit')">
+                            <i class="fas fa-check"></i> Got It
+                        </button>
+                    </div>
+                </div>
+
+                <div class="kbd-tip">
+                    Shortcuts: <strong>Space</strong> = Flip &nbsp;·&nbsp; <strong>← / →</strong> = Prev / Next &nbsp;·&nbsp; <strong>G</strong> = Got It &nbsp;·&nbsp; <strong>R</strong> = Review Again
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="custom-modal" id="customModal">
+        <div class="custom-modal-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h3><i class="fas fa-plus-circle" style="color:var(--primary);"></i> Add Custom Flip Card</h3>
+                <button class="btn btn-outline btn-small" onclick="closeCustomModal()">✕</button>
+            </div>
+            <label>Category / Tag</label>
+            <input type="text" id="customTag" value="My Notes" placeholder="e.g. DP Trick, OS Formula">
+            <label>Front (Question / Prompt)</label>
+            <textarea id="customFront" rows="2" placeholder="What do you want to recall?"></textarea>
+            <label>Back (Answer / Formula)</label>
+            <textarea id="customBack" rows="3" placeholder="Write the concise answer or formula..."></textarea>
+            <label>Example (Optional)</label>
+            <input type="text" id="customExample" placeholder="Short example or tip">
+            <div style="display:flex; justify-content:flex-end; gap:0.6rem; margin-top:1.1rem;">
+                <button class="btn btn-outline btn-small" onclick="closeCustomModal()">Cancel</button>
+                <button class="btn btn-small" onclick="saveCustomCard()">Save Card</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/student-flip-cards.js"></script>
+</body>
+</html>

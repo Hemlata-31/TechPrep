@@ -198,6 +198,7 @@ function initStudentSidebar() {
         { href: '/student/visualizer.html', icon: 'fas fa-project-diagram', label: 'Visualizer', active: path.includes('/visualizer.html') },
         { href: '/student/company-prep.html', icon: 'fas fa-building', label: 'Company Prep', active: path.includes('/company-prep.html') },
         { href: '/student/notes.html', icon: 'fas fa-book-open', label: 'Study Notes', active: path.includes('/notes.html') },
+        { href: '/student/flip-cards.html', icon: 'fas fa-clone', label: 'Flip Cards', active: path.includes('/flip-cards.html') },
         { href: '/student/mistakes.html', icon: 'fas fa-redo-alt', label: 'Mistake Journal', active: path.includes('/mistakes.html') },
         { href: '/student/progress.html', icon: 'fas fa-chart-line', label: 'Progress', active: path.includes('/progress.html') },
         { href: '/student/leaderboard.html', icon: 'fas fa-trophy', label: 'Leaderboard', active: path.includes('/leaderboard.html') },
