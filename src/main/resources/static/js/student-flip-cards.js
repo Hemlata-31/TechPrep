@@ -239,8 +239,9 @@ function saveCustomCard() {
     applyFilters(false);
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-    if (!checkAuth()) return;
+document.addEventListener('DOMContentLoaded', async () => {
+    const user = await checkAuth();
+    if (!user) return;
     initStudentSidebar();
 
     document.querySelectorAll('.deck-pill').forEach(pill => {
@@ -266,3 +267,4 @@ document.addEventListener('DOMContentLoaded', () => {
 
     applyFilters(false);
 });
+

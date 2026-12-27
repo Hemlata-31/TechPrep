@@ -240,53 +240,64 @@
         .features-grid {
             display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem;
         }
-        .feature-flip {
-            perspective: 1000px;
-            height: 200px;
-            cursor: pointer;
+        .feature-card {
+            background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+            padding: 1.45rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem;
+            transition: transform 0.2s, border-color 0.2s;
         }
-        .feature-flip-inner {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            transform-style: preserve-3d;
-            transition: transform 0.55s cubic-bezier(.4,.2,.2,1);
-        }
-        .feature-flip:hover .feature-flip-inner,
-        .feature-flip.flipped .feature-flip-inner {
-            transform: rotateY(180deg);
-        }
-        .feature-face {
-            position: absolute;
-            inset: 0;
-            backface-visibility: hidden;
-            background: var(--surface);
-            border: 1.5px solid var(--border);
-            border-radius: 14px;
-            padding: 1.4rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-        }
-        .feature-back {
-            transform: rotateY(180deg);
-            border-color: var(--primary);
-            align-items: flex-start;
-            justify-content: space-between;
-            text-align: left;
-        }
+        .feature-card:hover { transform: translateY(-2px); border-color: var(--primary); }
         .feature-icon {
-            width: 48px; height: 48px; border-radius: 12px;
+            width: 44px; height: 44px; border-radius: 11px;
             display: inline-flex; align-items: center; justify-content: center;
-            font-size: 1.2rem; margin-bottom: 0.85rem;
+            font-size: 1.12rem; margin-bottom: 0.8rem;
             background: rgba(20, 184, 166, 0.12); color: var(--primary);
         }
-        .feature-face h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.35rem; }
-        .feature-flip-hint { font-size: 0.76rem; color: var(--muted); display: inline-flex; align-items: center; gap: 5px; }
-        .feature-back p { font-size: 0.88rem; color: var(--muted); line-height: 1.55; }
-        .feature-back-link { font-size: 0.82rem; font-weight: 700; color: var(--primary); display: inline-flex; align-items: center; gap: 5px; }
+        .feature-card h3 { font-size: 1.04rem; font-weight: 700; margin-bottom: 0.4rem; }
+        .feature-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.55; }
+        .feature-link { font-size: 0.84rem; font-weight: 700; color: var(--primary); display: inline-flex; align-items: center; gap: 5px; }
+
+        /* Try-First Mini Quiz */
+        .quiz-card {
+            max-width: 780px; margin: 0 auto; background: var(--surface);
+            border: 1px solid var(--border); border-radius: 16px; padding: 1.75rem;
+        }
+        .quiz-top { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1rem; flex-wrap: wrap; }
+        .quiz-tag {
+            font-size: 0.76rem; font-weight: 700; padding: 0.25rem 0.7rem; border-radius: 99px;
+            background: rgba(20, 184, 166, 0.12); color: var(--primary);
+        }
+        .quiz-q { font-size: 1.04rem; font-weight: 600; margin-bottom: 1.1rem; }
+        .quiz-opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.7rem; margin-bottom: 1rem; }
+        .quiz-opt {
+            display: flex; align-items: center; gap: 10px; padding: 0.75rem 0.95rem;
+            border: 1.5px solid var(--border); border-radius: 10px; background: var(--surface);
+            color: var(--text); cursor: pointer; text-align: left; font-size: 0.9rem; transition: all 0.2s;
+        }
+        .quiz-opt:hover { border-color: var(--primary); background: var(--surface-soft); }
+        .quiz-opt.correct { border-color: #10b981; background: rgba(16, 185, 129, 0.12); color: #10b981; font-weight: 600; }
+        .quiz-opt.wrong { border-color: #ef4444; background: rgba(239, 68, 68, 0.12); color: #ef4444; }
+        .quiz-key {
+            width: 24px; height: 24px; border-radius: 50%; background: var(--surface-soft);
+            display: inline-flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 0.78rem; flex-shrink: 0;
+        }
+        .quiz-feedback {
+            display: none; padding: 0.85rem 1rem; border-radius: 10px;
+            background: var(--surface-soft); font-size: 0.88rem; margin-bottom: 1rem;
+        }
+        .quiz-nav { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+
+        /* Trust / About Card */
+        .trust-grid {
+            max-width: 1120px; margin: 0 auto 1.5rem; padding: 0 1.5rem;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;
+        }
+        .trust-card {
+            background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+            padding: 1.4rem 1.5rem;
+        }
+        .trust-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.45rem; display: flex; align-items: center; gap: 8px; }
+        .trust-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
 
         /* Bottom CTA */
         .cta-banner {
@@ -312,7 +323,7 @@
             .nav-links { display: none; }
         }
         @media (max-width: 580px) {
-            .features-grid, .stats-grid { grid-template-columns: 1fr; }
+            .features-grid, .stats-grid, .quiz-opts, .trust-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -345,10 +356,10 @@
         <div>
             <span class="pill"><i class="fas fa-sparkles"></i> All-in-One Placement &amp; DSA Platform</span>
             <h1>Master Aptitude, CS Core &amp; <span>DSA Coding</span> in One Place.</h1>
-            <p>Practice Aptitude, Reasoning, Verbal, Core CS, Company PYQs, and LeetCode-style DSA problems with a live code runner, step-by-step visualizer, and downloadable PDF notes.</p>
+            <p>Practice Aptitude, Reasoning, Verbal, Core CS, company-pattern questions, and LeetCode-style DSA problems with a live code runner, step-by-step visualizer, and downloadable PDF notes.</p>
             <div class="hero-ctas" id="heroCtas">
                 <a href="/register.html" class="btn btn-primary"><i class="fas fa-rocket"></i> Start Practicing Free</a>
-                <a href="/login.html" class="btn btn-ghost"><i class="fas fa-sign-in-alt"></i> Log in</a>
+                <a href="#try-quiz" class="btn btn-ghost"><i class="fas fa-play"></i> Try 3 Questions Free</a>
             </div>
             <div class="hero-meta">
                 <span><i class="fas fa-check-circle"></i> Java · Python · C++ Runner</span>
@@ -367,7 +378,7 @@
                 <div class="preview-tabs">
                     <button class="preview-tab active" data-pane="pane-code">Coding Arena</button>
                     <button class="preview-tab" data-pane="pane-viz">Visualizer</button>
-                    <button class="preview-tab" data-pane="pane-pyq">Company PYQs</button>
+                    <button class="preview-tab" data-pane="pane-pyq">Company-Pattern</button>
                 </div>
             </div>
 
@@ -410,7 +421,7 @@
 
             <div class="preview-footer">
                 <span class="status-ok"><i class="fas fa-check-circle"></i> Live Execution · Instant Feedback</span>
-                <span style="color:#94a3b8;">40+ DSA · 250 PYQs</span>
+                <span style="color:#94a3b8;">40 DSA · 250 Company-Pattern</span>
             </div>
         </div>
     </section>
@@ -427,7 +438,7 @@
             </div>
             <div class="stat-item">
                 <div class="stat-num">250</div>
-                <div class="stat-label">Company-Wise PYQs</div>
+                <div class="stat-label">Company-Pattern Questions</div>
             </div>
             <div class="stat-item">
                 <div class="stat-num">14+</div>
@@ -437,7 +448,7 @@
     </div>
 
     <div class="company-strip" id="companies">
-        <span class="company-strip-label">Prepare for Top Recruiters (50 PYQs each):</span>
+        <span class="company-strip-label">Company-pattern tracks (50 questions each):</span>
         <span class="company-badge">TCS</span>
         <span class="company-badge">Accenture</span>
         <span class="company-badge">Infosys</span>
@@ -451,105 +462,80 @@
             <p>Complete preparation across Aptitude, Reasoning, Core CS, Company Tracks, and DSA Coding.</p>
         </div>
         <div class="features-grid">
-            <div class="feature-flip" onclick="this.classList.toggle('flipped')">
-                <div class="feature-flip-inner">
-                    <div class="feature-face">
-                        <span class="feature-icon"><i class="fas fa-code"></i></span>
-                        <h3>DSA Coding Arena</h3>
-                        <span class="feature-flip-hint"><i class="fas fa-sync-alt"></i> Hover or tap to flip</span>
-                    </div>
-                    <div class="feature-face feature-back">
-                        <div>
-                            <h3 style="color:var(--primary);">DSA Coding Arena</h3>
-                            <p>Solve 40 classic interview problems in Java, Python, or C++ with Problem Decoder hints and live test cases.</p>
-                        </div>
-                        <a href="/register.html" class="feature-back-link" onclick="event.stopPropagation()">Start Coding <i class="fas fa-arrow-right"></i></a>
-                    </div>
+            <div class="feature-card">
+                <div>
+                    <span class="feature-icon"><i class="fas fa-code"></i></span>
+                    <h3>DSA Coding Arena</h3>
+                    <p>Solve 40 classic interview problems in Java, Python, or C++ with Problem Decoder hints and live test cases.</p>
                 </div>
+                <a href="/register.html" class="feature-link">Start Coding <i class="fas fa-arrow-right"></i></a>
             </div>
 
-            <div class="feature-flip" onclick="this.classList.toggle('flipped')">
-                <div class="feature-flip-inner">
-                    <div class="feature-face">
-                        <span class="feature-icon" style="color:#6366f1; background:rgba(99,102,241,0.12);"><i class="fas fa-project-diagram"></i></span>
-                        <h3>Code &amp; Algo Visualizer</h3>
-                        <span class="feature-flip-hint"><i class="fas fa-sync-alt"></i> Hover or tap to flip</span>
-                    </div>
-                    <div class="feature-face feature-back">
-                        <div>
-                            <h3 style="color:#6366f1;">Code &amp; Algo Visualizer</h3>
-                            <p>Trace your own Java, Python, or C++ code step-by-step and watch sorting, graphs, and DP come alive.</p>
-                        </div>
-                        <a href="/register.html" class="feature-back-link" onclick="event.stopPropagation()">Try Visualizer <i class="fas fa-arrow-right"></i></a>
-                    </div>
+            <div class="feature-card">
+                <div>
+                    <span class="feature-icon" style="color:#6366f1; background:rgba(99,102,241,0.12);"><i class="fas fa-project-diagram"></i></span>
+                    <h3>Code &amp; Algo Visualizer</h3>
+                    <p>Trace your own Java, Python, or C++ code step-by-step and watch sorting, graphs, and DP come alive.</p>
                 </div>
+                <a href="/register.html" class="feature-link">Try Visualizer <i class="fas fa-arrow-right"></i></a>
             </div>
 
-            <div class="feature-flip" onclick="this.classList.toggle('flipped')">
-                <div class="feature-flip-inner">
-                    <div class="feature-face">
-                        <span class="feature-icon" style="color:#0ea5e9; background:rgba(14,165,233,0.12);"><i class="fas fa-building"></i></span>
-                        <h3>Company-Wise Prep</h3>
-                        <span class="feature-flip-hint"><i class="fas fa-sync-alt"></i> Hover or tap to flip</span>
-                    </div>
-                    <div class="feature-face feature-back">
-                        <div>
-                            <h3 style="color:#0ea5e9;">Company-Wise Prep</h3>
-                            <p>Practice 250 real-style placement questions tailored for TCS, Accenture, Infosys, Wipro, and Capgemini.</p>
-                        </div>
-                        <a href="/register.html" class="feature-back-link" onclick="event.stopPropagation()">Explore Companies <i class="fas fa-arrow-right"></i></a>
-                    </div>
+            <div class="feature-card">
+                <div>
+                    <span class="feature-icon" style="color:#0ea5e9; background:rgba(14,165,233,0.12);"><i class="fas fa-building"></i></span>
+                    <h3>Company-Wise Prep</h3>
+                    <p>Practice 250 company-pattern questions tailored for TCS, Accenture, Infosys, Wipro, and Capgemini.</p>
                 </div>
+                <a href="/register.html" class="feature-link">Explore Tracks <i class="fas fa-arrow-right"></i></a>
             </div>
 
-            <div class="feature-flip" onclick="this.classList.toggle('flipped')">
-                <div class="feature-flip-inner">
-                    <div class="feature-face">
-                        <span class="feature-icon" style="color:#10b981; background:rgba(16,185,129,0.12);"><i class="fas fa-calculator"></i></span>
-                        <h3>Aptitude, Reasoning &amp; Verbal</h3>
-                        <span class="feature-flip-hint"><i class="fas fa-sync-alt"></i> Hover or tap to flip</span>
-                    </div>
-                    <div class="feature-face feature-back">
-                        <div>
-                            <h3 style="color:#10b981;">Aptitude, Reasoning &amp; Verbal</h3>
-                            <p>Master Percentages, Boats &amp; Trains, Syllogisms, Puzzles, Grammar, and Para Jumbles with solutions.</p>
-                        </div>
-                        <a href="/register.html" class="feature-back-link" onclick="event.stopPropagation()">Practice MCQs <i class="fas fa-arrow-right"></i></a>
-                    </div>
+            <div class="feature-card">
+                <div>
+                    <span class="feature-icon" style="color:#10b981; background:rgba(16,185,129,0.12);"><i class="fas fa-calculator"></i></span>
+                    <h3>Aptitude, Reasoning &amp; Verbal</h3>
+                    <p>Master Percentages, Boats &amp; Trains, Syllogisms, Puzzles, Grammar, and Para Jumbles with explanations.</p>
                 </div>
+                <a href="/register.html" class="feature-link">Practice MCQs <i class="fas fa-arrow-right"></i></a>
             </div>
 
-            <div class="feature-flip" onclick="this.classList.toggle('flipped')">
-                <div class="feature-flip-inner">
-                    <div class="feature-face">
-                        <span class="feature-icon" style="color:#f59e0b; background:rgba(245,158,11,0.12);"><i class="fas fa-file-pdf"></i></span>
-                        <h3>Study Notes, PDFs &amp; Flip Cards</h3>
-                        <span class="feature-flip-hint"><i class="fas fa-sync-alt"></i> Hover or tap to flip</span>
-                    </div>
-                    <div class="feature-face feature-back">
-                        <div>
-                            <h3 style="color:#f59e0b;">Study Notes, PDFs &amp; Flip Cards</h3>
-                            <p>Download 14+ formula cheat-sheet PDFs, revise Core CS (OS, DBMS, CN, OOPs), and drill 56+ Flip Cards.</p>
-                        </div>
-                        <a href="/register.html" class="feature-back-link" onclick="event.stopPropagation()">Open Notes &amp; Cards <i class="fas fa-arrow-right"></i></a>
-                    </div>
+            <div class="feature-card">
+                <div>
+                    <span class="feature-icon" style="color:#f59e0b; background:rgba(245,158,11,0.12);"><i class="fas fa-file-pdf"></i></span>
+                    <h3>Study Notes, PDFs &amp; Flip Cards</h3>
+                    <p>Download 14+ formula cheat-sheet PDFs, revise Core CS (OS, DBMS, CN, OOPs), and drill 56+ Flip Cards.</p>
                 </div>
+                <a href="/register.html" class="feature-link">Open Notes &amp; Cards <i class="fas fa-arrow-right"></i></a>
             </div>
 
-            <div class="feature-flip" onclick="this.classList.toggle('flipped')">
-                <div class="feature-flip-inner">
-                    <div class="feature-face">
-                        <span class="feature-icon" style="color:#ec4899; background:rgba(236,72,153,0.12);"><i class="fas fa-trophy"></i></span>
-                        <h3>Mock Tests, Streaks &amp; Ranks</h3>
-                        <span class="feature-flip-hint"><i class="fas fa-sync-alt"></i> Hover or tap to flip</span>
-                    </div>
-                    <div class="feature-face feature-back">
-                        <div>
-                            <h3 style="color:#ec4899;">Mock Tests, Streaks &amp; Ranks</h3>
-                            <p>Take full-length timed mock exams, review mistakes, track analytics, and climb the live Leaderboard.</p>
-                        </div>
-                        <a href="/register.html" class="feature-back-link" onclick="event.stopPropagation()">View Ranks <i class="fas fa-arrow-right"></i></a>
-                    </div>
+            <div class="feature-card">
+                <div>
+                    <span class="feature-icon" style="color:#ec4899; background:rgba(236,72,153,0.12);"><i class="fas fa-trophy"></i></span>
+                    <h3>Mock Tests, Streaks &amp; Ranks</h3>
+                    <p>Take full-length timed mock exams, review mistakes, track analytics, and climb the live Leaderboard.</p>
+                </div>
+                <a href="/register.html" class="feature-link">View Leaderboard <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="try-quiz" style="padding-top:0.5rem;">
+        <div class="section-head">
+            <h2>Try a Quick 3-Question Quiz — No Login Needed</h2>
+            <p>Test how TechPrep questions and instant explanations work before creating an account.</p>
+        </div>
+        <div class="quiz-card">
+            <div class="quiz-top">
+                <span class="quiz-tag" id="quizTag">Aptitude</span>
+                <span style="font-size:0.84rem; font-weight:700; color:var(--muted);" id="quizProgress">Question 1 of 3 · Score: 0</span>
+            </div>
+            <div class="quiz-q" id="quizQuestion"></div>
+            <div class="quiz-opts" id="quizOptions"></div>
+            <div class="quiz-feedback" id="quizFeedback"></div>
+            <div class="quiz-nav">
+                <button type="button" class="btn btn-ghost" id="quizPrevBtn" onclick="moveDemoQuiz(-1)">Prev</button>
+                <div style="display:flex; gap:0.6rem; align-items:center;">
+                    <a href="/register.html" class="btn btn-primary" id="quizSignupBtn" style="display:none;"><i class="fas fa-rocket"></i> Sign up to unlock 1,000+ more</a>
+                    <button type="button" class="btn btn-ghost" id="quizNextBtn" onclick="moveDemoQuiz(1)">Next <i class="fas fa-arrow-right"></i></button>
                 </div>
             </div>
         </div>
@@ -559,12 +545,23 @@
         <div class="cta-inner">
             <div>
                 <h2>Ready to crack your next placement drive?</h2>
-                <p>Create a free account in seconds and start solving Aptitude, DSA, and Company PYQs today.</p>
+                <p>Create a free account in seconds and start solving Aptitude, DSA, and company-pattern questions today.</p>
             </div>
             <div style="display:flex; gap:0.75rem; flex-wrap:wrap;" id="bottomCtas">
                 <a href="/register.html" class="btn btn-primary"><i class="fas fa-rocket"></i> Create Free Account</a>
                 <a href="/login.html" class="btn btn-ghost">Log in</a>
             </div>
+        </div>
+    </div>
+
+    <div class="trust-grid" id="about">
+        <div class="trust-card">
+            <h3><i class="fas fa-user-check" style="color:var(--primary);"></i> About TechPrep Academy</h3>
+            <p>Built by <strong>Hemlata Kumawat</strong> as an open, free placement preparation platform for students practicing Aptitude, Core CS, and DSA coding. Questions, source code, and updates are maintained on <a href="https://github.com/Hemlata-31/TechPrep" target="_blank" rel="noopener" style="color:var(--primary); font-weight:600;">GitHub (Hemlata-31/TechPrep)</a>.</p>
+        </div>
+        <div class="trust-card">
+            <h3><i class="fas fa-shield-alt" style="color:#6366f1;"></i> Privacy &amp; Account Safety</h3>
+            <p>We only store your name, email, and practice scores to track your progress and streaks. Passwords are encrypted with BCrypt, we never send spam or sell data, and you can try the demo quiz without signing up.</p>
         </div>
     </div>
 
@@ -639,8 +636,83 @@
             }
         }
 
+        const DEMO_QUIZ = [
+            {
+                tag: 'Aptitude · Trains',
+                q: 'A 150 m long train crosses a pole in 15 seconds. What is its speed in km/h?',
+                opts: ['30 km/h', '36 km/h', '42 km/h', '54 km/h'],
+                ans: 1,
+                expl: 'Speed = 150 / 15 = 10 m/s. Converting to km/h: 10 × 18/5 = 36 km/h.'
+            },
+            {
+                tag: 'DSA · Time Complexity',
+                q: 'Why does the HashMap approach for Two Sum run in O(n) average time instead of O(n²)?',
+                opts: ['Sorting takes O(n)', 'HashMap lookup is O(1) on average', 'Binary search is used', 'Arrays are contiguous'],
+                ans: 1,
+                expl: 'For each element x, checking if (target - x) exists in a HashMap takes O(1) average time.'
+            },
+            {
+                tag: 'Core CS · Operating Systems',
+                q: 'Which of the following is NOT one of the 4 Coffman conditions required for a deadlock?',
+                opts: ['Mutual Exclusion', 'Hold and Wait', 'Preemption', 'Circular Wait'],
+                ans: 2,
+                expl: 'The 4th condition is NO Preemption (resources cannot be forcibly taken away), not Preemption.'
+            }
+        ];
+
+        let quizIdx = 0;
+        const quizAnswers = new Array(DEMO_QUIZ.length).fill(null);
+
+        function renderDemoQuiz() {
+            const item = DEMO_QUIZ[quizIdx];
+            const score = quizAnswers.filter((a, i) => a === DEMO_QUIZ[i].ans).length;
+            document.getElementById('quizTag').textContent = item.tag;
+            document.getElementById('quizProgress').textContent = `Question ${quizIdx + 1} of ${DEMO_QUIZ.length} · Score: ${score}`;
+            document.getElementById('quizQuestion').textContent = item.q;
+
+            const keys = ['A', 'B', 'C', 'D'];
+            const picked = quizAnswers[quizIdx];
+            document.getElementById('quizOptions').innerHTML = item.opts.map((opt, idx) => {
+                let cls = 'quiz-opt';
+                if (picked !== null) {
+                    if (idx === item.ans) cls += ' correct';
+                    else if (idx === picked) cls += ' wrong';
+                }
+                return `<button type="button" class="${cls}" onclick="pickDemoOpt(${idx})"><span class="quiz-key">${keys[idx]}</span> ${opt}</button>`;
+            }).join('');
+
+            const fb = document.getElementById('quizFeedback');
+            if (picked !== null) {
+                fb.style.display = 'block';
+                const ok = picked === item.ans;
+                fb.innerHTML = `<strong style="color:${ok ? '#10b981' : '#ef4444'};">${ok ? 'Correct!' : 'Not quite.'}</strong> ${item.expl}`;
+            } else {
+                fb.style.display = 'none';
+            }
+
+            document.getElementById('quizPrevBtn').disabled = quizIdx === 0;
+            const isLast = quizIdx === DEMO_QUIZ.length - 1;
+            document.getElementById('quizNextBtn').style.display = isLast ? 'none' : 'inline-flex';
+            document.getElementById('quizSignupBtn').style.display = isLast ? 'inline-flex' : 'none';
+        }
+
+        function pickDemoOpt(idx) {
+            if (quizAnswers[quizIdx] !== null) return;
+            quizAnswers[quizIdx] = idx;
+            renderDemoQuiz();
+        }
+
+        function moveDemoQuiz(delta) {
+            const next = quizIdx + delta;
+            if (next >= 0 && next < DEMO_QUIZ.length) {
+                quizIdx = next;
+                renderDemoQuiz();
+            }
+        }
+
         applyLandingTheme(localStorage.getItem('theme') || 'light');
         bindThemeMenu();
+        renderDemoQuiz();
     </script>
 </body>
 </html>

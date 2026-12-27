@@ -17,10 +17,12 @@ const api = {
             });
 
             if (response.status === 401 || response.status === 403) {
-                // Unauthorized, redirect to login
-                localStorage.removeItem('token');
-                window.location.href = '/login.html';
-                throw new Error('Unauthorized');
+                const isAuthEndpoint = cleanEndpoint.startsWith('/auth/') || cleanEndpoint.startsWith('auth/');
+                if (!isAuthEndpoint) {
+                    localStorage.removeItem('token');
+                    window.location.href = '/login.html';
+                    throw new Error('Unauthorized');
+                }
             }
 
             const isJson = response.headers.get('content-type')?.includes('application/json');

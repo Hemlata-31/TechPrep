@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.*;
@@ -22,6 +23,7 @@ public class MistakeController {
 
     @PreAuthorize("hasRole('STUDENT')")
     @GetMapping
+    @Transactional(readOnly = true)
     public ResponseEntity<List<MistakeDto>> getMyMistakes(Authentication authentication) {
         User user = userRepository.findByEmail(authentication.getName())
                 .orElseThrow(() -> new RuntimeException("User not found"));
